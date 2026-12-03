@@ -1,0 +1,5 @@
+{
+  "final_text_len": 34017,
+  "spend_total": 1.65,
+  "head": "I'll start by listing all responses for this panel/run, then fetch each one individually. Let me pull the first batch.Good \u2014 all 40 IDs in one shot. Now I'll fetch all 40 responses in parallel.All 40 responses retrieved. Note that every respondent in this run was shown only the **c00** message block (the `ROT` variable is `null` for all, meaning the rotation variable was not assigned, and all data keys present are `post_c00`, `cred_c00`, `open_c00`). No other message blocks (`n00`, `p01`, `m01`\u2013`m14`) appear in any response \u2014 those fields are absent/null for all 40 respondents.\n\nHere is the co"
+}

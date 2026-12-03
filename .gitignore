@@ -1,0 +1,31 @@
+# secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+.claude/settings.local.json
+.streamlit/secrets.toml
+
+# caches, build junk, backups
+cache/
+__pycache__/
+*.pyc
+.DS_Store
+*.json-E
+.backups/
+
+# local demo state (recreated by agent.reset_demo())
+results/state.json
+results/triage.json
+results/alerts.json
+results/demo_epoch.json
+results/validation_approved_*.json
+results/real/state.json
+results/real/triage.json
+results/real/alerts.json
+results/**/*.log
+
+# live mode data (real swept documents; test fixtures in tests/fixtures/live/ ARE committed)
+/data/*
+!/data/geo/
+results/live/

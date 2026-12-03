@@ -1,0 +1,117 @@
+{
+  "demographics": {
+    "location": {
+      "query": "zip code tabulation area:78701"
+    },
+    "age": {
+      "under18": 193,
+      "age18to24": 752,
+      "age25to34": 3143,
+      "age35to44": 1881,
+      "age45to54": 1711,
+      "age55to64": 1771,
+      "age65to74": 840,
+      "age75andOver": 368,
+      "medianAge": 41.5,
+      "totalPopulation": 10659
+    },
+    "race": {
+      "totalPopulation": 10659,
+      "white": 7313,
+      "blackOrAfricanAmerican": 270,
+      "americanIndianAndAlaskaNative": 6,
+      "asian": 746,
+      "nativeHawaiianAndPacificIslander": 14,
+      "otherRace": 16,
+      "twoOrMoreRaces": 532,
+      "hispanicOrLatino": 1762
+    },
+    "gender": {
+      "totalPopulation": 10659,
+      "male": 6066,
+      "female": 4593
+    },
+    "education": {
+      "totalPopulation25AndOver": 9714,
+      "lessThanHighSchool": 303,
+      "highSchoolGraduate": 513,
+      "someCollege": 879,
+      "associateDegree": 223,
+      "bachelorsDegree": 4624,
+      "graduateDegree": 3172
+    },
+    "income": {
+      "totalHouseholds": 6667,
+      "medianHouseholdIncome": 148049,
+      "meanHouseholdIncome": 1334900700,
+      "lessThan10k": 345,
+      "_10kTo15k": 177,
+      "_15kTo25k": 211,
+      "_25kTo35k": 195,
+      "_35kTo50k": 334,
+      "_50kTo75k": 466,
+      "_75kTo100k": 625,
+      "_100kTo150k": 1206,
+      "_150kTo200k": 1012,
+      "_200kOrMore": 2096
+    },
+    "metadata": {
+      "source": "US Census Bureau",
+      "year": "2022",
+      "surveyType": "ACS 5-Year Estimates"
+    }
+  },
+  "metadata": {
+    "location": "78701",
+    "country": "United States",
+    "source": "Census",
+    "confidence": "high",
+    "responseTime": 11358
+  },
+  "aiInsights": {
+    "summary": "## 1. KEY INSIGHTS\n\n- **Highly educated population:** Among residents age 25 and older, approximately 80% have at least a bachelor\u2019s degree, including about 33% with a graduate degree. This is substantially above the national pattern and suggests a professional, knowledge-oriented population.\n- **High-income households:** Median household income is $148,049, and approximately 31% of households earn at least $200,000 annually. The income distribution indicates both significant affluence and a sma",
+    "insights": "## 1. KEY INSIGHTS\n\n- **Highly educated population:** Among residents age 25 and older, approximately 80% have at least a bachelor\u2019s degree, including about 33% with a graduate degree. This is substantially above the national pattern and suggests a professional, knowledge-oriented population.\n- **High-income households:** Median household income is $148,049, and approximately 31% of households earn at least $200,000 annually. The income distribution indicates both significant affluence and a smaller lower-income segment.\n- **Working-age concentration:** About 63% of residents are between ages 25 and 64, while only about 5% are under 18. This is consistent with a central-city, employment-oriented ZIP code rather than a family-dominated suburban area.\n- **Predominantly White but meaningfully diverse:** Approximately 69% of residents are White, 16.5% Hispanic or Latino, 7.0% Asian, and 5.0% multiracial. The Hispanic or Latino category may overlap with racial categories, as it is measured separately in Census data.\n- **Male-skewed population:** Men represent approximately 57% of residents and women approximately 43%, an unusual imbalance that may reflect the area\u2019s employment, downtown, or housing composition.\n- **Likely urban policy orientation:** The combination of high education, high income, and a dense Austin ZIP code is generally associated with stronger interest in education, transportation, civil rights, immigration, and urban infrastructure. Research finds that urban, highly educated, and affluent voters increasingly form a constituency supportive of infrastructure, transportation, education, childcare, and research investment.[1][2]\n\n## 2. AGREES WITH\n\nThese are demographic-based hypotheses, not direct measurements of residents\u2019 political views. They describe posi",
+    "insightsList": [
+      {
+        "category": "Education",
+        "insight": "Approximately 80% of residents age 25 and older have at least a bachelor\u2019s degree, with about 33% holding a graduate degree, indicating a highly educated, professional population.",
+        "priority": "high"
+      },
+      {
+        "category": "Income",
+        "insight": "Median household income is $148,049, with about 31% of households earning at least $200,000 annually, reflecting significant affluence and a smaller lower-income segment.",
+        "priority": "high"
+      },
+      {
+        "category": "Age Distribution",
+        "insight": "About 63% of residents are between ages 25 and 64, and only about 5% are under 18, showing a concentration of working-age adults and few children, typical of a central-city, employment-oriented area.",
+        "priority": "high"
+      },
+      {
+        "category": "Diversity",
+        "insight": "The population is predominantly White (69%) but includes meaningful diversity: 16.5% Hispanic or Latino, 7.0% Asian, and 5.0% multiracial.",
+        "priority": "medium"
+      },
+      {
+        "category": "Gender Balance",
+        "insight": "There is a male-skewed population, with men representing about 57% and women 43%, an unusual imbalance likely related to employment or housing patterns in the area.",
+        "priority": "medium"
+      }
+    ],
+    "agreesWithList": [
+      "Expanded public transportation and walkable-city investment",
+      "Housing development and zoning reform",
+      "Universal healthcare access",
+      "Climate action and clean-energy investment",
+      "Immigration reform and expanded legal pathways"
+    ],
+    "disagreesWithList": [
+      "Broad restrictions on housing density",
+      "Large reductions in public transportation funding",
+      "Restrictive immigration enforcement policies",
+      "Rollback of civil-rights protections",
+      "Eliminating climate and clean-energy programs"
+    ]
+  },
+  "_note": "Derived from the real cached Austin 78701 demographics response (aiInsights trimmed). Mock use only."
+}

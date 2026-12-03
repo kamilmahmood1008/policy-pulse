@@ -1,0 +1,42 @@
+{
+  "item_id": "austin-str-cap",
+  "created_at": "2026-12-02T06:33:29.605441+00:00",
+  "llm_mock": true,
+  "synthetic_basis": true,
+  "predictions": [
+    {
+      "candidate_id": "r01",
+      "predicted_rank": 1,
+      "direction_of_lift": "positive",
+      "confidence": "medium",
+      "segments_real_may_differ": [
+        "tenure=renter: real renters may discount a host's story more than synthetic ones do",
+        "age=18-34: thin in the synthetic data and the weakest segment"
+      ],
+      "rationale": "A local host asking for an amendment is the most natural-sounding ask, but synthetic respondents tend to be more agreeable to first-person stories than real ones."
+    },
+    {
+      "candidate_id": "r02",
+      "predicted_rank": 2,
+      "direction_of_lift": "positive",
+      "confidence": "medium",
+      "segments_real_may_differ": [
+        "tenure=owner: the fairness frame may read as special pleading to owners who do not host"
+      ],
+      "rationale": "The fairness framing is robust across segments in the simulation, though real respondents may see the exemption argument as self-serving."
+    },
+    {
+      "candidate_id": "r03",
+      "predicted_rank": 3,
+      "direction_of_lift": "flat",
+      "confidence": "low",
+      "segments_real_may_differ": [
+        "income=<75k: lower-income renters may not trust a fee-based fix",
+        "tenure=renter: a fee does not touch rent concerns"
+      ],
+      "rationale": "The enforcement-fee idea is plausible, but a real cohort may find it weaker than the synthetic one because it does not address housing costs."
+    }
+  ],
+  "caveat": "These predictions largely restate the synthetic ranking and were made before any real data; they are not evidence of real-world support.",
+  "note": "Pre-registered before any real-respondent data. Do not edit."
+}

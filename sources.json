@@ -1,0 +1,161 @@
+{
+  "_note": "Source registry. Scenario mode reads every market from the 'mock' source. Live mode (the 'live' block) sweeps real public sources and is stored separately under data/live and results/live. Social listening is out of scope (major platforms are closed or paid; Reddit's API terms restrict commercial use).",
+  "default": [
+    "mock"
+  ],
+  "adapters": {
+    "legistar": "Live mode: council matters and upcoming agendas via the Legistar web API (Austin, Denver, Nashville).",
+    "news_rss": "Live mode: Google News RSS keyword queries for all 8 markets."
+  },
+  "markets": {},
+  "live": {
+    "sweep_every_hours": 4,
+    "lookback_days": 30,
+    "legistar_lookback_days": 365,
+    "keywords": [
+      "short-term rental",
+      "short term rental",
+      "STR",
+      "vacation rental",
+      "Airbnb",
+      "VRBO",
+      "home-sharing",
+      "homestay",
+      "transient rental",
+      "night cap",
+      "rental registration"
+    ],
+    "markets": {
+      "austin": {
+        "city": "Austin, TX",
+        "legistar": "austintexas",
+        "news_terms": [
+          "Austin"
+        ],
+        "exclude_terms": [
+          "Austin Peay"
+        ],
+        "local_publishers": [
+          "Austin American-Statesman",
+          "KXAN",
+          "KVUE",
+          "Austin Monitor",
+          "Community Impact",
+          "KUT"
+        ]
+      },
+      "denver": {
+        "city": "Denver, CO",
+        "legistar": "denver",
+        "news_terms": [
+          "Denver"
+        ],
+        "local_publishers": [
+          "Denver Post",
+          "Denverite",
+          "Denver Gazette",
+          "9News"
+        ]
+      },
+      "nashville": {
+        "city": "Nashville, TN",
+        "legistar": "nashville",
+        "news_terms": [
+          "Nashville",
+          "Metro Council"
+        ],
+        "local_publishers": [
+          "The Tennessean",
+          "WSMV",
+          "WKRN",
+          "WZTV",
+          "News Channel 5",
+          "Nashville Banner"
+        ]
+      },
+      "bar-harbor": {
+        "city": "Bar Harbor, ME",
+        "legistar": null,
+        "news_terms": [
+          "Bar Harbor"
+        ],
+        "agenda_note": "Town council agendas: town website (no API).",
+        "local_publishers": [
+          "Bangor Daily News",
+          "Mount Desert Islander",
+          "Bar Harbor Story"
+        ]
+      },
+      "asheville": {
+        "city": "Asheville, NC",
+        "legistar": null,
+        "news_terms": [
+          "Asheville",
+          "Buncombe"
+        ],
+        "agenda_note": "City council agendas: city website (no Legistar client).",
+        "local_publishers": [
+          "Asheville Citizen Times",
+          "Blue Ridge Public Radio",
+          "828 News Now",
+          "Asheville Watchdog"
+        ]
+      },
+      "new-orleans": {
+        "city": "New Orleans, LA",
+        "legistar": null,
+        "news_terms": [
+          "New Orleans",
+          "NOLA"
+        ],
+        "agenda_note": "City council: council.nola.gov (no Legistar client found).",
+        "local_publishers": [
+          "NOLA.com",
+          "The Lens",
+          "WWL",
+          "WDSU",
+          "Verite News"
+        ]
+      },
+      "san-diego": {
+        "city": "San Diego, CA",
+        "legistar": null,
+        "news_terms": [
+          "San Diego"
+        ],
+        "agenda_note": "No Legistar client found.",
+        "local_publishers": [
+          "San Diego Union-Tribune",
+          "Voice of San Diego",
+          "KPBS",
+          "Times of San Diego",
+          "cbs8.com",
+          "NBC 7 San Diego",
+          "FOX 5 San Diego"
+        ]
+      },
+      "portland": {
+        "city": "Portland, OR",
+        "legistar": null,
+        "news_terms": [
+          "Portland"
+        ],
+        "agenda_note": "No Legistar client found.",
+        "local_publishers": [
+          "The Oregonian",
+          "OregonLive",
+          "Willamette Week",
+          "KGW",
+          "KOIN",
+          "Portland Tribune",
+          "OPB"
+        ],
+        "exclude_terms": [
+          "Maine",
+          "Portland, ME",
+          "Trail Blazers"
+        ]
+      }
+    }
+  }
+}

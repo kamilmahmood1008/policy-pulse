@@ -1,0 +1,14 @@
+{
+  "status": "built",
+  "message": "Mock survey built (no real call made).",
+  "questions": [
+    "baseline",
+    "post_<cid>",
+    "cred_<cid>",
+    "open_<cid>",
+    "concern",
+    "d_tenure",
+    "d_age",
+    "d_income"
+  ]
+}

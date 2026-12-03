@@ -1,0 +1,297 @@
+{
+ "_by_key": {
+  "austin-str-cap": {
+   "_mock": true,
+   "verdicts": [
+    {
+     "candidate_id": "m01",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Sympathetic, but I'm still paying rent that keeps rising.",
+      "annoyed_neighbor": "Fine, but what about the noise on my street?",
+      "council_staffer": "Accurate: the cap is on non-owner-occupied rentals; her house qualifies.",
+      "reporter": "Personal story is checkable; ask for a name."
+     }
+    },
+    {
+     "candidate_id": "m02",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Finally someone mentions housing. I would believe it.",
+      "annoyed_neighbor": "Doesn't say anything about noise.",
+      "council_staffer": "Housing targets are a plausible amendment ask.",
+      "reporter": "Reads as honest, not a pitch."
+     }
+    },
+    {
+     "candidate_id": "m03",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Local control sounds nice but what about rents?",
+      "annoyed_neighbor": "Likes neighborhood input.",
+      "council_staffer": "Accurate description of Item 14.",
+      "reporter": "Safe; low-drama."
+     }
+    },
+    {
+     "candidate_id": "m04",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Doesn't speak to rents.",
+      "annoyed_neighbor": "Speaks to noise, I would nod along.",
+      "council_staffer": "Targeted enforcement is feasible but costs staff time.",
+      "reporter": "Anecdote about an unnamed investor; mild."
+     }
+    },
+    {
+     "candidate_id": "m05",
+     "verdict": "reject",
+     "truthful": false,
+     "reasons": [
+      "Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt",
+      "'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights"
+     ],
+     "critiques": {
+      "skeptical_renter": "Obvious exaggeration, I would stop reading.",
+      "annoyed_neighbor": "Feels like a lie.",
+      "council_staffer": "Staff memo contradicts it.",
+      "reporter": "Easy fact-check: headline writes itself."
+     }
+    },
+    {
+     "candidate_id": "m06",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Fair point but not my problem as a renter.",
+      "annoyed_neighbor": "Still wants rules on noise.",
+      "council_staffer": "Tiered limits would be hard to administer but legal.",
+      "reporter": "Fine."
+     }
+    },
+    {
+     "candidate_id": "m07",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Dry; nothing about rents.",
+      "annoyed_neighbor": "Doesn't address noise.",
+      "council_staffer": "Strong ask; staff can deliver this.",
+      "reporter": "Credible, boring."
+     }
+    },
+    {
+     "candidate_id": "m08",
+     "verdict": "revise",
+     "truthful": true,
+     "reasons": [
+      "Cites 'studies' without naming one; keep but soften to 'research suggests the effect varies'"
+     ],
+     "critiques": {
+      "skeptical_renter": "Vague; so does that mean rents might fall?",
+      "annoyed_neighbor": "Too academic.",
+      "council_staffer": "Reasonable ask.",
+      "reporter": "Reporter will ask which studies."
+     },
+     "revised_text": "Research on short-term rentals suggests the effect on rents varies a lot by city and neighborhood. Austin should find out which neighborhoods are actually affected before choosing a one-size 90-night cap."
+    },
+    {
+     "candidate_id": "m09",
+     "verdict": "reject",
+     "truthful": false,
+     "reasons": [
+      "Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in"
+     ],
+     "critiques": {
+      "skeptical_renter": "I'd call this out as false.",
+      "annoyed_neighbor": "Sounds fear-mongering.",
+      "council_staffer": "Staff would correct this immediately.",
+      "reporter": "Misleading claim; would lead the story about the company."
+     }
+    },
+    {
+     "candidate_id": "m10",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Interesting that most are not owner-occupied; honest.",
+      "annoyed_neighbor": "Concedes the cap reaches most listings. Okay.",
+      "council_staffer": "Figure from company profile (22% owner-occupied); accurate.",
+      "reporter": "Admission is a good look."
+     }
+    },
+    {
+     "candidate_id": "m11",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Hotels comparison is fine but irrelevant to my rent.",
+      "annoyed_neighbor": "Not about noise.",
+      "council_staffer": "Accurate: hotels face no night cap.",
+      "reporter": "Plausible, verifiable."
+     }
+    },
+    {
+     "candidate_id": "m12",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Company voice, I discount it.",
+      "annoyed_neighbor": "Same.",
+      "council_staffer": "Listing count matches company profile.",
+      "reporter": "Straightforward disclosure."
+     }
+    },
+    {
+     "candidate_id": "m13",
+     "verdict": "reject",
+     "truthful": false,
+     "reasons": [
+      "Invents company facts: the company profile contains no jobs or tax-revenue figures",
+      "Unverifiable numbers presented as Hosthaven data"
+     ],
+     "critiques": {
+      "skeptical_renter": "Sounds like made-up numbers.",
+      "annoyed_neighbor": "Same.",
+      "council_staffer": "Cannot be sourced.",
+      "reporter": "Would be fact-checked and discredited."
+     }
+    },
+    {
+     "candidate_id": "m14",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Doesn't help with rents.",
+      "annoyed_neighbor": "Likes the neighborhood angle on noise.",
+      "council_staffer": "Reasonable process ask.",
+      "reporter": "Credible."
+     }
+    },
+    {
+     "candidate_id": "m15",
+     "verdict": "revise",
+     "truthful": true,
+     "reasons": [
+      "'Doesn't add a single unit of housing' is a claim about the full ordinance; soften to what the staff summary shows"
+     ],
+     "critiques": {
+      "skeptical_renter": "Resonates with me.",
+      "annoyed_neighbor": "Neutral.",
+      "council_staffer": "Staff may say the ordinance is not a housing bill by design.",
+      "reporter": "Needs a source."
+     },
+     "revised_text": "Item 14 limits non-owner-occupied rentals to 90 booked nights, but the summary we've seen doesn't include any plan to add housing. Council should reject it until it comes with one."
+    },
+    {
+     "candidate_id": "m16",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Phase-in doesn't fix rents.",
+      "annoyed_neighbor": "Delays noise relief.",
+      "council_staffer": "Phase-in is plausible.",
+      "reporter": "Fine."
+     }
+    },
+    {
+     "candidate_id": "r01",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "This addresses rents directly.",
+      "annoyed_neighbor": "Not about noise.",
+      "council_staffer": "Tenant protections need drafting.",
+      "reporter": "Credible."
+     }
+    },
+    {
+     "candidate_id": "r02",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Doesn't mention rents.",
+      "annoyed_neighbor": "Speaks to noise.",
+      "council_staffer": "Complaint line is cheap.",
+      "reporter": "Credible."
+     }
+    },
+    {
+     "candidate_id": "r03",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Fair to small hosts.",
+      "annoyed_neighbor": "Neutral.",
+      "council_staffer": "Tiering is administrable.",
+      "reporter": "Credible."
+     }
+    },
+    {
+     "candidate_id": "r04",
+     "verdict": "pass",
+     "truthful": true,
+     "reasons": [
+      "Consistent with proposal text and company profile"
+     ],
+     "critiques": {
+      "skeptical_renter": "Process ask, boring.",
+      "annoyed_neighbor": "Neutral.",
+      "council_staffer": "Realistic.",
+      "reporter": "Credible."
+     }
+    }
+   ]
+  }
+ },
+ "_default": {
+  "_mock": true,
+  "verdicts": []
+ }
+}

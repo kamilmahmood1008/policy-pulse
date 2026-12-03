@@ -1,0 +1,124 @@
+{
+ "allocations": [
+  {
+   "item_id": "austin-str-cap",
+   "city": "Austin, TX",
+   "scores": {
+    "impact": {
+     "score": 5,
+     "evidence": "About 2,400 listings, 5.9% of Hosthaven's listings and roughly $44M a year; owner-occupied share only 22%, so most listings are capped."
+    },
+    "urgency": {
+     "score": 5,
+     "evidence": "Vote Dec 8 (6 days), Item 14, two sponsors."
+    },
+    "uncertainty": {
+     "score": 4,
+     "evidence": "News is mixed and social mentions are up 3x; the outcome is not clear."
+    }
+   },
+   "decision_at_stake": "Whether Maya opposes the cap outright or pushes a specific amendment, and which message hosts and allies use in the next 6 days.",
+   "outcome": "research_now",
+   "approved_usdc": 5.05,
+   "justification": "Largest exposure, closest vote, and genuine uncertainty. Research can still change the recommended amendment and message; $5.05 funds three survey rounds at $1.60 (screen, refine, amendment retest) plus the $0.25 deck before Dec 8.",
+   "feasibility": "Yes. Synthetic rounds take minutes; the real cohort cannot finish before the vote, so it stays a plan.",
+   "recheck_trigger": null
+  },
+  {
+   "item_id": "denver-str-licensing",
+   "city": "Denver, CO",
+   "scores": {
+    "impact": {
+     "score": 3,
+     "evidence": "1,100 listings, 2.7% of listings, about $20M a year; fee and inspection costs, not a cap."
+    },
+    "urgency": {
+     "score": 2,
+     "evidence": "Hearing Jan 6, about five weeks out."
+    },
+    "uncertainty": {
+     "score": 3,
+     "evidence": "Draft text is published but opinion is untested."
+    }
+   },
+   "decision_at_stake": "Whether to push back on the fee schedule or negotiate on inspections before the hearing.",
+   "outcome": "keep_monitoring",
+   "approved_usdc": 0.0,
+   "justification": "Moderate impact with five weeks to act, but the remaining budget cannot fund both Austin and Denver. Concentrate it on Austin and keep Denver on monitoring until the hearing nears or budget is replenished.",
+   "feasibility": "Yes, there are five weeks.",
+   "recheck_trigger": {
+    "text": "Re-evaluate when the hearing is within 14 days, or if budget is replenished.",
+    "condition": {
+     "type": "vote_within_days",
+     "value": 14
+    }
+   }
+  },
+  {
+   "item_id": "bar-harbor-moratorium",
+   "city": "Bar Harbor, ME",
+   "scores": {
+    "impact": {
+     "score": 1,
+     "evidence": "About 35 listings, 0.09% of listings, under $1M a year."
+    },
+    "urgency": {
+     "score": 5,
+     "evidence": "Select board vote in 3 days."
+    },
+    "uncertainty": {
+     "score": 2,
+     "evidence": "One article and a small supportive Facebook group."
+    }
+   },
+   "decision_at_stake": "Whether the local lead should show up or send a statement. Research cannot change that in 3 days.",
+   "outcome": "keep_monitoring",
+   "approved_usdc": 0.0,
+   "justification": "Tiny exposure, and a panel grounded in a town of about 5,500 is a thin basis. A full run costs the same as Austin's while protecting far fewer listings. Send the local lead a brief alert instead.",
+   "feasibility": "Not useful: the vote comes before research could change any decision.",
+   "recheck_trigger": {
+    "text": "Re-evaluate if social mentions reach 5x normal volume or a statewide group picks it up.",
+    "condition": {
+     "type": "social_volume_multiple",
+     "value": 5.0
+    }
+   },
+   "brief_alert_note": "Brief alert sent to the local lead: vote in 3 days, no research spend."
+  },
+  {
+   "item_id": "asheville-str-study",
+   "city": "Asheville, NC",
+   "scores": {
+    "impact": {
+     "score": 1,
+     "evidence": "About 60 listings, 0.15% of listings."
+    },
+    "urgency": {
+     "score": 1,
+     "evidence": "No agenda item, no date."
+    },
+    "uncertainty": {
+     "score": 5,
+     "evidence": "Nothing is known: no text, no timeline."
+    }
+   },
+   "decision_at_stake": "None yet. There is nothing to oppose or amend.",
+   "outcome": "keep_monitoring",
+   "approved_usdc": 0.0,
+   "justification": "High uncertainty alone does not justify spend when no proposal exists. Research has nothing to test.",
+   "feasibility": "Not applicable.",
+   "recheck_trigger": {
+    "text": "Re-evaluate when draft text is published or a vote date is set.",
+    "condition": {
+     "type": "draft_text_published"
+    }
+   }
+  }
+ ],
+ "budget": {
+  "available": 6.0,
+  "allocated": 5.05,
+  "remaining": 0.95
+ },
+ "summary": "Spend $5.05 on Austin (closest vote, largest exposure; covers screen, refine, amendment retest and deck). Denver stays on monitoring with a 14-day re-check trigger because the budget cannot cover both; Bar Harbor and Asheville also stay on monitoring. Mock data; the feed is fictional."
+}

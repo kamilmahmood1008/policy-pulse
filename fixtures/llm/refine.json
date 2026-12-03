@@ -1,0 +1,100 @@
+{
+ "_by_key": {
+  "austin-str-cap": {
+   "_mock": true,
+   "refined": [
+    {
+     "parent_id": "m02",
+     "text": "Renters tell us a cap alone won't bring rents down, and they're right to ask. I've rented in Austin for fifteen years; what I want is any cap tied to new housing and tenant protections. Council should amend Item 14 to include both.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "amend"
+     },
+     "addresses": [
+      "Rent increases / housing affordability"
+     ],
+     "rationale": "Leads with rent worries raised by renters; keeps the housing frame and the resident messenger that worked."
+    },
+    {
+     "parent_id": "m04",
+     "text": "Party houses and late-night noise are real problems on my block. A 90-night cap doesn't fix a bad host, but a 24-hour complaint line with fines for repeat violations does. Council should amend Item 14 to add that and go after the worst properties first.",
+     "dims": {
+      "frame": "neighborhood",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "amend"
+     },
+     "addresses": [
+      "Noise and neighborhood disruption"
+     ],
+     "rationale": "Answers the noise objection with a concrete mechanism."
+    },
+    {
+     "parent_id": "m06",
+     "text": "I'm a small host and I'd accept registration, noise rules and fines if I break them. What I can't accept is the same 90-night limit as a 20-unit investor. Council should amend Item 14 to tier the limit by how many units an owner holds.",
+     "dims": {
+      "frame": "fairness",
+      "messenger": "local_host",
+      "evidence": "story",
+      "ask": "amend"
+     },
+     "addresses": [
+      "Fairness to small hosts",
+      "Owners' property rights"
+     ],
+     "rationale": "Concedes accountability before asking, which owners said was missing."
+    },
+    {
+     "parent_id": "m03",
+     "text": "Item 14 depends on registration and fines, so somebody has to enforce it. Before choosing a one-size cap, council should ask staff for published enforcement costs and a neighborhood-by-neighborhood map of complaints.",
+     "dims": {
+      "frame": "local_control",
+      "messenger": "city_economist",
+      "evidence": "none",
+      "ask": "study"
+     },
+     "addresses": [
+      "Enforcement cost and feasibility"
+     ],
+     "rationale": "Turns the enforcement-cost objection into the ask."
+    }
+   ]
+  }
+ },
+ "_default": {
+  "_mock": true,
+  "refined": [
+   {
+    "parent_id": "m02",
+    "text": "Residents worry about rents and noise. Council should amend the proposal to pair any new rules with housing measures and a complaint line for problem properties.",
+    "dims": {
+     "frame": "housing",
+     "messenger": "longtime_resident",
+     "evidence": "none",
+     "ask": "amend"
+    },
+    "addresses": [
+     "Rent increases / housing affordability",
+     "Noise and neighborhood disruption"
+    ],
+    "rationale": "Addresses the two most common objections."
+   },
+   {
+    "parent_id": "m05",
+    "text": "A small host who follows the rules shouldn't pay or be limited like a large operator. Council should scale requirements to the number of units an owner holds.",
+    "dims": {
+     "frame": "fairness",
+     "messenger": "local_host",
+     "evidence": "none",
+     "ask": "amend"
+    },
+    "addresses": [
+     "Fairness to small hosts"
+    ],
+    "rationale": "Targets the fairness objection."
+   }
+  ]
+ }
+}

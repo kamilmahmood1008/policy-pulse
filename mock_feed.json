@@ -1,0 +1,237 @@
+{
+  "_note": "FICTIONAL scenarios inspired by real local debates. Mock data: no real scraping. Intended real sources: council agenda sites, local news APIs, social media listening.",
+  "as_of": "2026-12-02",
+  "items": [
+    {
+      "id": "austin-str-cap",
+      "city": "Austin, TX",
+      "proposal": {
+        "title": "Short-term rental 90-night annual cap",
+        "summary": "Limits non-owner-occupied short-term rentals to 90 booked nights per calendar year, with a registration requirement and fines for violations. Owner-occupied rentals are exempt.",
+        "vote_date": null,
+        "status": "Draft ordinance circulating; not yet on an agenda",
+        "type": "cap",
+        "stage": "drafted",
+        "process": {
+          "body": "Austin City Council",
+          "committee": "Housing and Planning Committee",
+          "hearing_date": "2026-12-04",
+          "public_comment_deadline": "2026-12-07",
+          "sponsors": "Two council members (fictional sponsors)",
+          "amendment_window": "Amendments can be offered until the Dec 8 vote",
+          "disclosure": "City of Austin lobbyist registration may be required for paid advocacy; confirm with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No agenda item yet; a sponsor memo is circulating among council offices.",
+          "intensity": 2,
+          "direction": "negative"
+        },
+        "news": {
+          "summary": "4 local stories this week mention a possible night cap.",
+          "intensity": 2,
+          "direction": "mixed",
+          "count": 4
+        },
+        "social": {
+          "summary": "Mentions slightly above normal (about 1.3x).",
+          "intensity": 2,
+          "direction": "negative",
+          "volume_multiple": 1.3
+        }
+      }
+    },
+    {
+      "id": "denver-str-licensing",
+      "city": "Denver, CO",
+      "proposal": {
+        "title": "Stricter short-term rental licensing and fee increase",
+        "summary": "Raises the annual license fee, adds inspection requirements, and tightens the primary-residence rule. Hearing scheduled in about five weeks.",
+        "vote_date": "2027-01-06",
+        "status": "Committee hearing scheduled",
+        "type": "licensing",
+        "stage": "hearing_scheduled",
+        "process": {
+          "body": "Denver City Council",
+          "committee": "Land Use, Transportation and Infrastructure Committee",
+          "hearing_date": "2027-01-06",
+          "public_comment_deadline": "2027-01-05",
+          "sponsors": "One council member (fictional)",
+          "amendment_window": "Committee markup",
+          "disclosure": "Denver lobbyist registration may apply; confirm with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "Hearing noticed for early January; draft text published.",
+          "intensity": 3,
+          "direction": "negative"
+        },
+        "news": {
+          "summary": "Three stories this month; neutral tone, focus on the fee schedule.",
+          "intensity": 2,
+          "direction": "mixed",
+          "count": 3
+        },
+        "social": {
+          "summary": "Modest chatter, mostly host groups comparing fees.",
+          "intensity": 2,
+          "direction": "negative",
+          "volume_multiple": 1.2
+        }
+      }
+    },
+    {
+      "id": "bar-harbor-moratorium",
+      "city": "Bar Harbor, ME",
+      "proposal": {
+        "title": "Moratorium on new short-term rental registrations",
+        "summary": "Pauses new short-term rental registrations for 12 months while the town reviews seasonal housing for workers. Existing registrations unaffected.",
+        "vote_date": "2026-12-05",
+        "status": "Select board vote in 3 days",
+        "type": "moratorium",
+        "stage": "on_agenda",
+        "process": {
+          "body": "Bar Harbor Select Board",
+          "committee": null,
+          "hearing_date": "2026-12-05",
+          "public_comment_deadline": "2026-12-05",
+          "sponsors": "No sponsor named",
+          "amendment_window": "At the meeting",
+          "disclosure": "Maine lobbying disclosure may apply to paid advocacy; confirm with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "On the select board agenda; no sponsor named.",
+          "intensity": 4,
+          "direction": "negative"
+        },
+        "news": {
+          "summary": "One article in the local paper, framed around seasonal worker housing.",
+          "intensity": 2,
+          "direction": "mixed",
+          "count": 1
+        },
+        "social": {
+          "summary": "Active town Facebook group but small in absolute terms: a few dozen comments, mostly supportive of the pause.",
+          "intensity": 2,
+          "direction": "negative",
+          "volume_multiple": 1.0
+        }
+      }
+    },
+    {
+      "id": "asheville-str-study",
+      "city": "Asheville, NC",
+      "proposal": {
+        "title": "Council member proposes study of short-term rental impacts",
+        "summary": "A council member said in a meeting that the city should study short-term rental impacts. No text, no timeline, no vote scheduled.",
+        "vote_date": null,
+        "status": "Floated, no formal item",
+        "type": "study",
+        "stage": "floated",
+        "process": {
+          "body": "Asheville City Council",
+          "committee": null,
+          "hearing_date": null,
+          "public_comment_deadline": null,
+          "sponsors": "One council member (fictional)",
+          "amendment_window": "Not yet",
+          "disclosure": "North Carolina lobbying rules may apply; confirm with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No agenda item.",
+          "intensity": 1,
+          "direction": "neutral"
+        },
+        "news": {
+          "summary": "A single mention in a meeting recap.",
+          "intensity": 1,
+          "direction": "neutral",
+          "count": 1
+        },
+        "social": {
+          "summary": "Quiet.",
+          "intensity": 1,
+          "direction": "neutral",
+          "volume_multiple": 1.0
+        }
+      }
+    }
+  ],
+  "later_events": [
+    {
+      "_note": "Simulated clock: Austin's item is posted to the agenda on Dec 2 (this is the canonical demo scenario).",
+      "id": "austin-agenda-posted",
+      "item_id": "austin-str-cap",
+      "date": "2026-12-02",
+      "update": {
+        "proposal": {
+          "vote_date": "2026-12-08",
+          "status": "On council agenda (Item 14), two sponsors",
+          "stage": "on_agenda"
+        },
+        "signals": {
+          "agenda": {
+            "summary": "Item 14 on Tuesday's agenda, sponsored by two council members; staff memo attached.",
+            "intensity": 5,
+            "direction": "negative"
+          },
+          "news": {
+            "summary": "14 local stories this week. Coverage frames it mostly around housing affordability and neighborhood noise; two op-eds from hosts argue it hurts small owners.",
+            "intensity": 4,
+            "direction": "mixed",
+            "count": 14
+          },
+          "social": {
+            "summary": "Mentions up ~3x in 5 days. Neighbors cite noise and rent increases; hosts organizing a speaker sign-up.",
+            "intensity": 4,
+            "direction": "negative",
+            "volume_multiple": 3.0
+          }
+        }
+      },
+      "fires": []
+    },
+    {
+      "_note": "Used to demonstrate re-check triggers firing. Applied by Watch when simulating 'time passing'.",
+      "id": "asheville-draft-published",
+      "item_id": "asheville-str-study",
+      "update": {
+        "proposal": {
+          "vote_date": "2027-01-20",
+          "status": "Draft ordinance published; vote set",
+          "stage": "drafted"
+        }
+      },
+      "fires": [
+        "draft_text_published",
+        "vote_date_set"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "id": "bar-harbor-social-spike",
+      "item_id": "bar-harbor-moratorium",
+      "update": {
+        "signals": {
+          "social": {
+            "summary": "Mentions up 5x after the local paper ran a follow-up; two hosts' groups mobilizing.",
+            "intensity": 4,
+            "direction": "negative",
+            "volume_multiple": 5.0
+          }
+        }
+      },
+      "fires": [
+        "social_volume_multiple"
+      ],
+      "date": "2026-12-03"
+    }
+  ],
+  "demo_start": "2026-12-01"
+}

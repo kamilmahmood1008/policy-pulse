@@ -1,0 +1,119 @@
+{
+  "_note": "CANNED mock output, not real Claude output. Realistic reasoning for the demo scenario.",
+  "allocations": [
+    {
+      "item_id": "austin-str-cap",
+      "city": "Austin, TX",
+      "scores": {
+        "impact": {
+          "score": 5,
+          "evidence": "About 2,400 Hosthaven listings (5.9% of the company) and ~$44.4M annual revenue; only 22% are owner-occupied, so most fall under the 90-night cap."
+        },
+        "urgency": {
+          "score": 5,
+          "evidence": "Item 14 on the agenda with two sponsors; vote in 6 days (Dec 8)."
+        },
+        "uncertainty": {
+          "score": 4,
+          "evidence": "14 local stories (framed on affordability and noise) and social up ~3x in 5 days show attention, but chatter is not opinion; how renters vs owners would respond to our arguments is unknown."
+        }
+      },
+      "decision_at_stake": "Which message and which compromise amendment to bring to council members and hosts before the vote: oppose outright, or back a specific amendment (for example a higher night cap or a registration-only alternative).",
+      "outcome": "research_now",
+      "approved_usdc": 5.05,
+      "justification": "Largest exposure in the portfolio (~2,400 listings) with a vote in 6 days, 14 news stories and 3x social volume. The decision (which message and amendment to push) is still open and a panel result can change it, so I am approving the full per-city cap ($5.05, all-in: three survey rounds at $1.60 each (screen, refine, amendment retest) plus the $0.25 briefing deck).",
+      "feasibility": "Yes: a synthetic panel round finishes in minutes, well inside the 6 days. A real-respondent cohort (24-48h or more) will not finish in time, so it stays a recruitment plan.",
+      "recheck_trigger": null
+    },
+    {
+      "item_id": "denver-str-licensing",
+      "city": "Denver, CO",
+      "scores": {
+        "impact": {
+          "score": 3,
+          "evidence": "About 1,100 listings (2.7% of the company) and ~$20.4M revenue; fee hike and inspections raise costs but do not cap nights, and 41% are owner-occupied."
+        },
+        "urgency": {
+          "score": 2,
+          "evidence": "Committee hearing Jan 6, about 35 days away; draft text already published."
+        },
+        "uncertainty": {
+          "score": 3,
+          "evidence": "3 neutral stories and 1.2x social; little mobilization yet, so opinion is unclear but not volatile."
+        }
+      },
+      "decision_at_stake": "Whether to prepare a fee-and-inspection comment letter now and which argument to lead with, versus waiting for the hearing.",
+      "outcome": "keep_monitoring",
+      "approved_usdc": 0.0,
+      "justification": "Meaningful footprint (~1,100 listings) and a published draft, but the hearing is 35 days out and the rule is a cost increase, not a cap. With $6.00 in the research budget, funding Austin in full ($5.05) leaves $0.95, less than one survey round ($1.60), so budget (not merit) is the constraint: Denver stays on monitoring until the hearing is close or budget is replenished.",
+      "feasibility": "Yes: five weeks is ample; a light synthetic run finishes in minutes once the hearing is within 14 days or budget frees up.",
+      "recheck_trigger": {
+        "text": "Re-evaluate when the Denver hearing is within 14 days, or if budget is replenished.",
+        "condition": {
+          "type": "vote_within_days",
+          "value": 14
+        }
+      }
+    },
+    {
+      "item_id": "bar-harbor-moratorium",
+      "city": "Bar Harbor, ME",
+      "scores": {
+        "impact": {
+          "score": 2,
+          "evidence": "Only ~35 listings (0.09% of the company), ~$0.65M revenue; the pause affects new registrations only, existing ones are unaffected."
+        },
+        "urgency": {
+          "score": 5,
+          "evidence": "Select board vote in 3 days (Dec 5)."
+        },
+        "uncertainty": {
+          "score": 2,
+          "evidence": "One local article and a few dozen mostly supportive town Facebook comments at 1.0x volume; the town is small and sentiment appears one-sided."
+        }
+      },
+      "decision_at_stake": "Whether the local lead should show up or submit a statement at the vote. A panel would not change that: a full run costs the same as for Austin but protects ~35 listings versus ~2,400.",
+      "outcome": "keep_monitoring",
+      "approved_usdc": 0.0,
+      "justification": "Urgent (vote in 3 days) but tiny: 35 listings against 2,400 in Austin, and a town of about 5,500 people gives a thin basis for a grounded synthetic panel. No research spend; send a brief alert to the local lead so they can attend or submit a statement. Revisit if social attention surges.",
+      "feasibility": "A panel could technically finish in time, but the result would be weak for a town this small and could not change the decision; a brief alert can go out today.",
+      "recheck_trigger": {
+        "text": "Re-evaluate if social mentions reach 3x baseline (hosts mobilizing) or the vote slips to a later date.",
+        "condition": {
+          "type": "social_volume_multiple",
+          "value": 3.0
+        }
+      }
+    },
+    {
+      "item_id": "asheville-str-study",
+      "city": "Asheville, NC",
+      "scores": {
+        "impact": {
+          "score": 1,
+          "evidence": "About 60 listings (0.15% of the company), ~$1.1M revenue; nothing proposed yet to affect them."
+        },
+        "urgency": {
+          "score": 1,
+          "evidence": "No agenda item, no text, no vote date."
+        },
+        "uncertainty": {
+          "score": 5,
+          "evidence": "A study was floated in one meeting; 1 news mention, social quiet at 1.0x. Whether it becomes a real proposal is unknown."
+        }
+      },
+      "decision_at_stake": "None yet: there is no text to oppose or amend, so research cannot change any decision Maya can take today.",
+      "outcome": "keep_monitoring",
+      "approved_usdc": 0.0,
+      "justification": "High uncertainty, but nothing to test: no text, no timeline, no vote, and only ~60 listings. Spending would measure opinion on a proposal that does not exist. Wait for a draft or a vote date.",
+      "feasibility": "Not applicable: no vote date; there is time to run research once a draft appears.",
+      "recheck_trigger": {
+        "text": "Re-evaluate as soon as draft ordinance text is published (a vote date will usually follow).",
+        "condition": {
+          "type": "draft_text_published"
+        }
+      }
+    }
+  ],
+  "summary": "Austin gets the full per-city cap ($5.05 all-in, including the deck): it is the largest exposure (~2,400 listings), the vote is 6 days out, and the decision is still open. That leaves $0.95 of the $6.00 research budget, which cannot fund Denver's light research ($1.60), so Denver stays on monitoring because of budget (re-check within 14 days of the hearing or when budget is replenished). Bar Harbor is tiny (35 listings, thin panel) so a brief alert is enough; Asheville has no proposal yet. Allocated $5.05, $0.95 held in reserve."
+}

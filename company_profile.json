@@ -1,0 +1,56 @@
+{
+  "_note": "FICTIONAL company profile for the demo persona (Maya, local policy lead). Numbers are illustrative.",
+  "company": "Hosthaven (fictional short-term rental platform)",
+  "total_listings": 41000,
+  "avg_annual_revenue_per_listing_usd": 18500,
+  "cities": {
+    "Austin, TX": {
+      "listings": 2400,
+      "share_of_company_listings": 0.0585,
+      "annual_revenue_usd": 44400000,
+      "owner_occupied_share": 0.22
+    },
+    "Denver, CO": {
+      "listings": 1100,
+      "share_of_company_listings": 0.0268,
+      "annual_revenue_usd": 20350000,
+      "owner_occupied_share": 0.41
+    },
+    "Bar Harbor, ME": {
+      "listings": 35,
+      "share_of_company_listings": 0.0009,
+      "annual_revenue_usd": 647500,
+      "owner_occupied_share": 0.3
+    },
+    "Asheville, NC": {
+      "listings": 60,
+      "share_of_company_listings": 0.0015,
+      "annual_revenue_usd": 1110000,
+      "owner_occupied_share": 0.35
+    },
+    "New Orleans, LA": {
+      "listings": 1500,
+      "share_of_company_listings": 0.0366,
+      "annual_revenue_usd": 27750000,
+      "owner_occupied_share": 0.18
+    },
+    "Nashville, TN": {
+      "listings": 900,
+      "share_of_company_listings": 0.022,
+      "annual_revenue_usd": 16650000,
+      "owner_occupied_share": 0.25
+    },
+    "San Diego, CA": {
+      "listings": 1300,
+      "share_of_company_listings": 0.0317,
+      "annual_revenue_usd": 24050000,
+      "owner_occupied_share": 0.33
+    },
+    "Portland, OR": {
+      "listings": 700,
+      "share_of_company_listings": 0.0171,
+      "annual_revenue_usd": 12950000,
+      "owner_occupied_share": 0.38
+    }
+  }
+}

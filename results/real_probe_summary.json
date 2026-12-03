@@ -1,0 +1,15 @@
+{
+  "candidates": 14,
+  "n": 40,
+  "spent_before": 0.05,
+  "ok": true,
+  "survey_id": "6be51ee5-6f32-48a4-9e67-da6d7870ba65",
+  "panel_id": "01a23580-9750-7b16-bfa2-e1d30171eafb",
+  "records": 0,
+  "spend_usdc": 1.1,
+  "spent_after": 1.15,
+  "cache_files": [
+    "panel_7979c1cc1592e7e1.json",
+    "tool_survey_48f1c94a7121a770.json"
+  ]
+}

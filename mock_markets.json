@@ -1,0 +1,43 @@
+{
+  "_note": "FICTIONAL demo data. Map coordinates for every watched market, plus 4 watchlist-only markets that are scored and mapped but never investigated in this demo. Signals are simulated, not scraped.",
+  "coords": {
+    "Austin, TX": [30.2672, -97.7431],
+    "Denver, CO": [39.7392, -104.9903],
+    "Bar Harbor, ME": [44.3876, -68.2039],
+    "Asheville, NC": [35.5951, -82.5515],
+    "New Orleans, LA": [29.9511, -90.0715],
+    "Nashville, TN": [36.1627, -86.7816],
+    "San Diego, CA": [32.7157, -117.1611],
+    "Portland, OR": [45.5152, -122.6784]
+  },
+  "watchlist_items": [
+    {
+      "id": "new-orleans-str-cap", "city": "New Orleans, LA", "watchlist_only": true,
+      "proposal": {"title": "Per-block limit on whole-unit short-term rental permits", "summary": "Draft would cap whole-unit permits per residential block face.", "vote_date": null, "status": "Draft circulating", "type": "cap", "stage": "drafted"},
+      "signals": {"agenda": {"summary": "No agenda item yet.", "intensity": 2, "direction": "negative"},
+                  "news": {"summary": "6 stories this month.", "intensity": 3, "direction": "mixed", "count": 6},
+                  "social": {"summary": "Mentions about 1.8x normal.", "intensity": 3, "direction": "negative", "volume_multiple": 1.8}}
+    },
+    {
+      "id": "nashville-str-licensing", "city": "Nashville, TN", "watchlist_only": true,
+      "proposal": {"title": "Permit renewal and inspection changes", "summary": "Adds annual inspections for non-owner-occupied permits.", "vote_date": "2027-01-13", "status": "Hearing scheduled", "type": "licensing", "stage": "hearing_scheduled"},
+      "signals": {"agenda": {"summary": "Hearing noticed for January.", "intensity": 3, "direction": "negative"},
+                  "news": {"summary": "2 stories.", "intensity": 2, "direction": "neutral", "count": 2},
+                  "social": {"summary": "Quiet.", "intensity": 1, "direction": "neutral", "volume_multiple": 1.0}}
+    },
+    {
+      "id": "san-diego-str-licensing", "city": "San Diego, CA", "watchlist_only": true,
+      "proposal": {"title": "Council member asks staff to review license tiers", "summary": "Informal request to review license tiers; no text.", "vote_date": null, "status": "Floated", "type": "licensing", "stage": "floated"},
+      "signals": {"agenda": {"summary": "No agenda item.", "intensity": 1, "direction": "neutral"},
+                  "news": {"summary": "1 mention.", "intensity": 1, "direction": "neutral", "count": 1},
+                  "social": {"summary": "Quiet.", "intensity": 1, "direction": "neutral", "volume_multiple": 1.0}}
+    },
+    {
+      "id": "portland-str-study", "city": "Portland, OR", "watchlist_only": true,
+      "proposal": {"title": "Short-term rental code update expected next year", "summary": "Staff expected to bring a code update in Q1; no text.", "vote_date": null, "status": "Floated", "type": "licensing", "stage": "floated"},
+      "signals": {"agenda": {"summary": "No agenda item.", "intensity": 1, "direction": "neutral"},
+                  "news": {"summary": "1 story.", "intensity": 1, "direction": "neutral", "count": 1},
+                  "social": {"summary": "Quiet.", "intensity": 1, "direction": "neutral", "volume_multiple": 1.0}}
+    }
+  ]
+}

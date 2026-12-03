@@ -1,0 +1,15 @@
+{
+  "_note": "SEEDED / illustrative portfolio rows for cities the agent has not researched. Fictional status data for the portfolio view only. Never present as research findings.",
+  "cities": [
+    {"city": "Portland, OR",     "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: ordinance draft expected Q1"},
+    {"city": "Nashville, TN",    "outcome": "light_research",  "approved_usdc": 0.6, "status": "seeded: light research completed last month"},
+    {"city": "New Orleans, LA",  "outcome": "research_now",    "approved_usdc": 2.2, "status": "seeded: full run completed, amendment under review"},
+    {"city": "Denver Metro (CO)", "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: hearing in 5 weeks"},
+    {"city": "Savannah, GA",     "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: no formal item"},
+    {"city": "San Diego, CA",    "outcome": "light_research",  "approved_usdc": 0.6, "status": "seeded: light research completed"},
+    {"city": "Boston, MA",       "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: state bill may preempt"},
+    {"city": "Honolulu, HI",     "outcome": "research_now",    "approved_usdc": 2.4, "status": "seeded: full run completed"},
+    {"city": "Chicago, IL",      "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: committee hearing TBD"},
+    {"city": "Santa Fe, NM",     "outcome": "keep_monitoring", "approved_usdc": 0.0, "status": "monitoring: study proposed"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "amendments": [
+    {
+      "text": "Raise the annual cap from 90 to 180 booked nights for a host who lives in Austin and registers only one short-term rental. Hosts with two or more rentals stay at 90 nights.",
+      "policy_change": "Cap of 180 booked nights (instead of 90) for Austin-resident hosts with exactly one registered short-term rental; 90 nights for multi-unit hosts.",
+      "dims": {"ask": "amend", "frame": "fairness", "messenger": "local_host"},
+      "truthful": true,
+      "truth_check": "Accurately describes a higher cap for single-unit resident hosts; limitation: it still halves the booked nights available to those hosts compared with no cap and does nothing for investors with several units.",
+      "message_addendum": "I ask the council to amend Item 14 to allow 180 nights for Austin residents who host one home, and keep 90 nights for multi-unit operators.",
+      "expected_tradeoff": "Likely gains with owners and lower-income hosts; may cost some support among renters who worry any higher cap keeps more units off the long-term market."
+    },
+    {
+      "text": "Grandfather hosts who registered before the ordinance takes effect for 3 years, while new registrations are subject to the 90-night cap. Pair it with a registration fee that funds a 24-hour complaint line and fines for repeat violations.",
+      "policy_change": "3-year grandfathering of existing registered hosts from the 90-night cap; new registrations capped at 90 nights; a registration fee funds enforcement and a 24-hour complaint response.",
+      "dims": {"ask": "amend", "frame": "neighborhood", "messenger": "longtime_resident"},
+      "truthful": true,
+      "truth_check": "Accurately describes a 3-year phase-in for current hosts plus an enforcement fee; limitation: after 3 years existing hosts face the cap, and it does not stop new entrants from being limited.",
+      "message_addendum": "I ask the council to amend Item 14 so current registered hosts get three years to adjust, with a registration fee that pays for fast action on noise complaints.",
+      "expected_tradeoff": "Likely gains with owners, older residents and neighbors worried about noise; renters may see it as delaying the housing benefit of the cap."
+    }
+  ]
+}

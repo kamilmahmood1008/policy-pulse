@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "num_respondents": 0,
+  "run": {
+    "status": "completed",
+    "progress": 1.0
+  },
+  "respondents": [],
+  "note": "Mock panel; use mock_panel.simulate_panel for respondents."
+}

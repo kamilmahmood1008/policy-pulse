@@ -1,0 +1,7 @@
+anthropic==2.16.0
+eth-account==0.14.0
+httpx==0.29.0
+python-dotenv==1.2.4
+streamlit==1.68.0
+web3==8.0.0
+x402==2.29.0

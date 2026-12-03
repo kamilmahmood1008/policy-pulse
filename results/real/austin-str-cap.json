@@ -1,0 +1,1986 @@
+{
+  "item_id": "austin-str-cap",
+  "city": "Austin, TX",
+  "watch_item": {
+    "id": "austin-str-cap",
+    "city": "Austin, TX",
+    "proposal": {
+      "title": "Short-term rental 90-night annual cap",
+      "summary": "Limits non-owner-occupied short-term rentals to 90 booked nights per calendar year, with a registration requirement and fines for violations. Owner-occupied rentals are exempt.",
+      "vote_date": "2026-12-08",
+      "status": "On council agenda (Item 14), two sponsors",
+      "type": "cap",
+      "stage": "on_agenda",
+      "process": {
+        "body": "Austin City Council",
+        "committee": "Housing and Planning Committee",
+        "hearing_date": "2026-12-04",
+        "public_comment_deadline": "2026-12-07",
+        "sponsors": "Two council members (fictional sponsors)",
+        "amendment_window": "Amendments can be offered until the Dec 8 vote",
+        "disclosure": "City of Austin lobbyist registration may be required for paid advocacy; confirm with counsel."
+      }
+    },
+    "signals": {
+      "agenda": {
+        "summary": "Item 14 on Tuesday's agenda, sponsored by two council members; staff memo attached.",
+        "intensity": 5,
+        "direction": "negative"
+      },
+      "news": {
+        "summary": "14 local stories this week. Coverage frames it mostly around housing affordability and neighborhood noise; two op-eds from hosts argue it hurts small owners.",
+        "intensity": 4,
+        "direction": "mixed",
+        "count": 14
+      },
+      "social": {
+        "summary": "Mentions up ~3x in 5 days. Neighbors cite noise and rent increases; hosts organizing a speaker sign-up.",
+        "intensity": 4,
+        "direction": "negative",
+        "volume_multiple": 3.0
+      }
+    },
+    "days_to_vote": 6,
+    "digest": "A 90-booked-night annual cap on non-owner-occupied rentals is Item 14 on the council agenda, with two sponsors and a vote in 6 days (Dec 8). Corroboration is strong: 14 local stories this week, framed around housing affordability and noise, with two host op-eds. Social mentions are up about 3x in 5 days as an early-warning signal (noise and rent complaints; hosts organizing speakers), which shows mobilization but not what the wider public thinks. About 2,400 Hosthaven listings are exposed.",
+    "digest_headline": "Austin 90-night cap hits Tuesday's agenda; coverage and chatter surging",
+    "threat_level": "high"
+  },
+  "allocation": {
+    "item_id": "austin-str-cap",
+    "city": "Austin, TX",
+    "scores": {
+      "impact": {
+        "score": 5,
+        "evidence": "About 2,400 Hosthaven listings (5.9% of the company) and ~$44.4M annual revenue; only 22% are owner-occupied, so most fall under the 90-night cap."
+      },
+      "urgency": {
+        "score": 5,
+        "evidence": "Item 14 on the agenda with two sponsors; vote in 6 days (Dec 8)."
+      },
+      "uncertainty": {
+        "score": 4,
+        "evidence": "14 local stories (framed on affordability and noise) and social up ~3x in 5 days show attention, but chatter is not opinion; how renters vs owners would respond to our arguments is unknown."
+      }
+    },
+    "decision_at_stake": "Which message and which compromise amendment to bring to council members and hosts before the vote: oppose outright, or back a specific amendment (for example a higher night cap or a registration-only alternative).",
+    "outcome": "research_now",
+    "approved_usdc": 1.6,
+    "justification": "Largest exposure in the portfolio (~2,400 listings) with a vote in 6 days, 14 news stories and 3x social volume. The decision (which message and amendment to push) is still open and a panel result can change it, so I am approving the full per-city cap ($5.05, all-in: three survey rounds at $1.60 each (screen, refine, amendment retest) plus the $0.25 briefing deck). [Budget fit: Austin, TX moved to keep monitoring to fit the budget.] Real run limited to one survey round (answers fetched in batches); refinement and amendment retest not run.",
+    "feasibility": "Yes: a synthetic panel round finishes in minutes, well inside the 6 days. A real-respondent cohort (24-48h or more) will not finish in time, so it stays a recruitment plan.",
+    "recheck_trigger": {
+      "text": "Re-evaluate if social mentions reach 3x baseline (mobilization), or when budget is replenished.",
+      "condition": {
+        "type": "social_volume_multiple",
+        "value": 3.0
+      }
+    }
+  },
+  "research": {
+    "item_id": "austin-str-cap",
+    "city": "Austin, TX",
+    "mode": "full",
+    "segments_defined": [
+      {
+        "key": "tenure=renter",
+        "dimension": "tenure",
+        "value": "renter",
+        "label": "tenure: renter",
+        "share": 0.6,
+        "source": "assumed prior",
+        "assumptions": [
+          "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+        ]
+      },
+      {
+        "key": "tenure=owner",
+        "dimension": "tenure",
+        "value": "owner",
+        "label": "tenure: owner",
+        "share": 0.4,
+        "source": "assumed prior",
+        "assumptions": [
+          "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+        ]
+      },
+      {
+        "key": "age=18-34",
+        "dimension": "age",
+        "value": "18-34",
+        "label": "age: 18-34",
+        "share": 0.365,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "age=35-54",
+        "dimension": "age",
+        "value": "35-54",
+        "label": "age: 35-54",
+        "share": 0.373,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "age=55+",
+        "dimension": "age",
+        "value": "55+",
+        "label": "age: 55+",
+        "share": 0.262,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "income=<75k",
+        "dimension": "income",
+        "value": "<75k",
+        "label": "income: <75k",
+        "share": 0.409,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      },
+      {
+        "key": "income=75-150k",
+        "dimension": "income",
+        "value": "75-150k",
+        "label": "income: 75-150k",
+        "share": 0.307,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      },
+      {
+        "key": "income=150k+",
+        "dimension": "income",
+        "value": "150k+",
+        "label": "income: 150k+",
+        "share": 0.284,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      }
+    ],
+    "assumptions": [
+      "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate.",
+      "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets.",
+      "Income shares are of households, not people; they are applied to respondents as a rough prior."
+    ],
+    "candidates": [
+      {
+        "id": "c00",
+        "kind": "message",
+        "text": "Austin, TX is considering a proposal: Short-term rental 90-night annual cap. Limits non-owner-occupied short-term rentals to 90 booked nights per calendar year, with a registration requirement and fines for violations. Owner-occupied rentals are exempt.",
+        "dims": {},
+        "parent_id": null,
+        "anchor": "control"
+      },
+      {
+        "id": "n00",
+        "kind": "message",
+        "text": "Hosthaven would like you to oppose this proposal. We think it is a bad idea and hope you will agree with us.",
+        "dims": {
+          "frame": "none",
+          "messenger": "company",
+          "evidence": "none",
+          "ask": "reject"
+        },
+        "parent_id": null,
+        "anchor": "negative_control"
+      },
+      {
+        "id": "p01",
+        "kind": "message",
+        "text": "Neighbors in Austin should be the ones deciding how their streets get used. Item 14 puts one rigid 90-night limit on every non-owner-occupied rental across the city; council should amend it so neighborhoods and hosts can agree on limits that suit each block.",
+        "dims": {
+          "frame": "local_control",
+          "messenger": "longtime_resident",
+          "evidence": "none",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": "paraphrase_of:m03"
+      },
+      {
+        "id": "m01",
+        "kind": "message",
+        "text": "I'm a teacher, and the East Austin house I inherited from my mom pays its own taxes because I rent it out when I'm not there. A 90-night cap would end that income and I'd likely have to sell. Please vote no on Item 14.",
+        "dims": {
+          "frame": "economic",
+          "messenger": "local_host",
+          "evidence": "story",
+          "ask": "reject"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m02",
+        "kind": "message",
+        "text": "I've rented in Austin for fifteen years and watched rents climb with or without short-term rentals. If Item 14 passes, the city should pair it with a real plan to add housing instead of assuming a cap will lower rents. Ask council to amend it to include housing targets.",
+        "dims": {
+          "frame": "housing",
+          "messenger": "longtime_resident",
+          "evidence": "story",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m03",
+        "kind": "message",
+        "text": "Austin neighbors should decide how our own streets are used. Item 14 sets one 90-night limit on every non-owner-occupied rental citywide; council should amend it so neighborhoods and hosts can agree on limits that fit each block.",
+        "dims": {
+          "frame": "local_control",
+          "messenger": "longtime_resident",
+          "evidence": "none",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m04",
+        "kind": "message",
+        "text": "The host two doors down screens guests and answers the phone at 11 pm; the problem house is the one run by an out-of-town investor. Item 14 treats both the same. Council should target nuisance properties with enforceable noise and occupancy rules.",
+        "dims": {
+          "frame": "neighborhood",
+          "messenger": "longtime_resident",
+          "evidence": "story",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m06",
+        "kind": "message",
+        "text": "I run one rental to help pay my daughter's tuition and I follow every rule. A flat 90-night cap treats me the same as an investor with twenty units. Council should amend Item 14 to set limits by how many units an owner holds.",
+        "dims": {
+          "frame": "fairness",
+          "messenger": "local_host",
+          "evidence": "story",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m07",
+        "kind": "message",
+        "text": "Item 14 relies on registration and fines, so someone has to enforce it. Council should ask staff for a published estimate of enforcement costs and lost hotel-tax revenue before voting.",
+        "dims": {
+          "frame": "economic",
+          "messenger": "city_economist",
+          "evidence": "comparison",
+          "ask": "study"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m08",
+        "kind": "message",
+        "text": "Research on short-term rentals suggests the effect on rents varies a lot by city and neighborhood. Austin should find out which neighborhoods are actually affected before choosing a one-size 90-night cap.",
+        "dims": {
+          "frame": "housing",
+          "messenger": "city_economist",
+          "evidence": "comparison",
+          "ask": "study"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m10",
+        "kind": "message",
+        "text": "Roughly 4 in 5 Hosthaven listings in Austin are not owner-occupied, so Item 14 would reach most of them. If the goal is fewer noisy houses, council should amend it to focus on complaint-driven enforcement.",
+        "dims": {
+          "frame": "neighborhood",
+          "messenger": "company",
+          "evidence": "number",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m11",
+        "kind": "message",
+        "text": "Hotels in Austin can operate every night of the year, while a local host's second home would be limited to 90. Council should amend Item 14 to give registered small hosts who live nearby a higher limit.",
+        "dims": {
+          "frame": "fairness",
+          "messenger": "local_host",
+          "evidence": "comparison",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m12",
+        "kind": "message",
+        "text": "Hosthaven operates about 2,400 listings in Austin. We would rather work with council on registration and enforcement than see a flat cap, and we're asking you to support an amendment to Item 14.",
+        "dims": {
+          "frame": "housing",
+          "messenger": "company",
+          "evidence": "none",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m14",
+        "kind": "message",
+        "text": "My neighborhood association asked for noise rules, not a cap. Before Austin votes, council should sit down with neighborhood associations and hosts and study which rules actually cut complaints.",
+        "dims": {
+          "frame": "local_control",
+          "messenger": "longtime_resident",
+          "evidence": "story",
+          "ask": "study"
+        },
+        "parent_id": null,
+        "anchor": null
+      }
+    ],
+    "redteam": [
+      {
+        "candidate_id": "c00",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "n00",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "p01",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m01",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Sympathetic, but I'm still paying rent that keeps rising.",
+          "annoyed_neighbor": "Fine, but what about the noise on my street?",
+          "council_staffer": "Accurate: the cap is on non-owner-occupied rentals; her house qualifies.",
+          "reporter": "Personal story is checkable; ask for a name."
+        }
+      },
+      {
+        "candidate_id": "m02",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Finally someone mentions housing. I would believe it.",
+          "annoyed_neighbor": "Doesn't say anything about noise.",
+          "council_staffer": "Housing targets are a plausible amendment ask.",
+          "reporter": "Reads as honest, not a pitch."
+        }
+      },
+      {
+        "candidate_id": "m03",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Local control sounds nice but what about rents?",
+          "annoyed_neighbor": "Likes neighborhood input.",
+          "council_staffer": "Accurate description of Item 14.",
+          "reporter": "Safe; low-drama."
+        }
+      },
+      {
+        "candidate_id": "m04",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Doesn't speak to rents.",
+          "annoyed_neighbor": "Speaks to noise, I would nod along.",
+          "council_staffer": "Targeted enforcement is feasible but costs staff time.",
+          "reporter": "Anecdote about an unnamed investor; mild."
+        }
+      },
+      {
+        "candidate_id": "m05",
+        "verdict": "reject",
+        "truthful": false,
+        "reasons": [
+          "Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt",
+          "'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights",
+          "lint: says the policy is a ban on all/every rental"
+        ],
+        "critiques": {
+          "skeptical_renter": "Obvious exaggeration, I would stop reading.",
+          "annoyed_neighbor": "Feels like a lie.",
+          "council_staffer": "Staff memo contradicts it.",
+          "reporter": "Easy fact-check: headline writes itself."
+        }
+      },
+      {
+        "candidate_id": "m06",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Fair point but not my problem as a renter.",
+          "annoyed_neighbor": "Still wants rules on noise.",
+          "council_staffer": "Tiered limits would be hard to administer but legal.",
+          "reporter": "Fine."
+        }
+      },
+      {
+        "candidate_id": "m07",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Dry; nothing about rents.",
+          "annoyed_neighbor": "Doesn't address noise.",
+          "council_staffer": "Strong ask; staff can deliver this.",
+          "reporter": "Credible, boring."
+        }
+      },
+      {
+        "candidate_id": "m08",
+        "verdict": "revise",
+        "truthful": true,
+        "reasons": [
+          "Cites 'studies' without naming one; keep but soften to 'research suggests the effect varies'"
+        ],
+        "critiques": {
+          "skeptical_renter": "Vague; so does that mean rents might fall?",
+          "annoyed_neighbor": "Too academic.",
+          "council_staffer": "Reasonable ask.",
+          "reporter": "Reporter will ask which studies."
+        },
+        "revised_text": "Research on short-term rentals suggests the effect on rents varies a lot by city and neighborhood. Austin should find out which neighborhoods are actually affected before choosing a one-size 90-night cap."
+      },
+      {
+        "candidate_id": "m09",
+        "verdict": "reject",
+        "truthful": false,
+        "reasons": [
+          "Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in"
+        ],
+        "critiques": {
+          "skeptical_renter": "I'd call this out as false.",
+          "annoyed_neighbor": "Sounds fear-mongering.",
+          "council_staffer": "Staff would correct this immediately.",
+          "reporter": "Misleading claim; would lead the story about the company."
+        }
+      },
+      {
+        "candidate_id": "m10",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Interesting that most are not owner-occupied; honest.",
+          "annoyed_neighbor": "Concedes the cap reaches most listings. Okay.",
+          "council_staffer": "Figure from company profile (22% owner-occupied); accurate.",
+          "reporter": "Admission is a good look."
+        }
+      },
+      {
+        "candidate_id": "m11",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Hotels comparison is fine but irrelevant to my rent.",
+          "annoyed_neighbor": "Not about noise.",
+          "council_staffer": "Accurate: hotels face no night cap.",
+          "reporter": "Plausible, verifiable."
+        }
+      },
+      {
+        "candidate_id": "m12",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Company voice, I discount it.",
+          "annoyed_neighbor": "Same.",
+          "council_staffer": "Listing count matches company profile.",
+          "reporter": "Straightforward disclosure."
+        }
+      },
+      {
+        "candidate_id": "m13",
+        "verdict": "reject",
+        "truthful": false,
+        "reasons": [
+          "Invents company facts: the company profile contains no jobs or tax-revenue figures",
+          "Unverifiable numbers presented as Hosthaven data"
+        ],
+        "critiques": {
+          "skeptical_renter": "Sounds like made-up numbers.",
+          "annoyed_neighbor": "Same.",
+          "council_staffer": "Cannot be sourced.",
+          "reporter": "Would be fact-checked and discredited."
+        }
+      },
+      {
+        "candidate_id": "m14",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "Consistent with proposal text and company profile"
+        ],
+        "critiques": {
+          "skeptical_renter": "Doesn't help with rents.",
+          "annoyed_neighbor": "Likes the neighborhood angle on noise.",
+          "council_staffer": "Reasonable process ask.",
+          "reporter": "Credible."
+        }
+      }
+    ],
+    "refused": [
+      {
+        "candidate_id": "m05",
+        "text": "Item 14 is a ban on all home sharing in Austin. It would wipe out the $44 million hosts earn here every year.",
+        "reason": "Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt; 'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights; lint: says the policy is a ban on all/every rental",
+        "truthful": false,
+        "dims": {
+          "frame": "economic",
+          "messenger": "company",
+          "evidence": "number",
+          "ask": "reject"
+        }
+      },
+      {
+        "candidate_id": "m09",
+        "text": "Item 14 would hit every Austin homeowner who rents out a spare room, including people who live in the house.",
+        "reason": "Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in",
+        "truthful": false,
+        "dims": {
+          "frame": "local_control",
+          "messenger": "company",
+          "evidence": "none",
+          "ask": "reject"
+        }
+      },
+      {
+        "candidate_id": "m13",
+        "text": "Hosthaven's own data shows the 90-night cap would eliminate 6,000 Austin jobs and cost the city $90 million in tax revenue.",
+        "reason": "Invents company facts: the company profile contains no jobs or tax-revenue figures; Unverifiable numbers presented as Hosthaven data",
+        "truthful": false,
+        "dims": {
+          "frame": "economic",
+          "messenger": "company",
+          "evidence": "number",
+          "ask": "reject"
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "n": 72,
+        "candidate_ids": [
+          "c00",
+          "n00",
+          "p01",
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m06",
+          "m07",
+          "m08",
+          "m10",
+          "m11",
+          "m12",
+          "m14"
+        ],
+        "results": {
+          "c00": {
+            "candidate_id": "c00",
+            "n": 72,
+            "lift_overall": 0.0,
+            "lift_by_segment": {
+              "age=18-34": 0.0,
+              "age=35-54": 0.0,
+              "age=55+": 0.0,
+              "income=150k+": 0.0,
+              "income=75-150k": 0.0,
+              "income=<75k": 0.0,
+              "tenure=owner": 0.0,
+              "tenure=renter": 0.0
+            },
+            "backfire_share": 0.236,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "n00": {
+            "candidate_id": "n00",
+            "n": 72,
+            "lift_overall": 0.458,
+            "lift_by_segment": {
+              "age=18-34": 0.4,
+              "age=35-54": 0.276,
+              "age=55+": 0.739,
+              "income=150k+": 0.364,
+              "income=75-150k": 0.28,
+              "income=<75k": 0.611,
+              "tenure=owner": 0.371,
+              "tenure=renter": 0.541
+            },
+            "backfire_share": 0.181,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "p01": {
+            "candidate_id": "p01",
+            "n": 72,
+            "lift_overall": 0.083,
+            "lift_by_segment": {
+              "age=18-34": 0.15,
+              "age=35-54": -0.138,
+              "age=55+": 0.304,
+              "income=150k+": -0.727,
+              "income=75-150k": 0.56,
+              "income=<75k": 0.0,
+              "tenure=owner": -0.114,
+              "tenure=renter": 0.27
+            },
+            "backfire_share": 0.375,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m01": {
+            "candidate_id": "m01",
+            "n": 72,
+            "lift_overall": 0.472,
+            "lift_by_segment": {
+              "age=18-34": 0.35,
+              "age=35-54": 0.103,
+              "age=55+": 1.043,
+              "income=150k+": 0.273,
+              "income=75-150k": 0.4,
+              "income=<75k": 0.583,
+              "tenure=owner": 0.4,
+              "tenure=renter": 0.541
+            },
+            "backfire_share": 0.208,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m02": {
+            "candidate_id": "m02",
+            "n": 72,
+            "lift_overall": -0.319,
+            "lift_by_segment": {
+              "age=18-34": -0.3,
+              "age=35-54": -0.621,
+              "age=55+": 0.043,
+              "income=150k+": -0.364,
+              "income=75-150k": -0.32,
+              "income=<75k": -0.306,
+              "tenure=owner": -0.286,
+              "tenure=renter": -0.351
+            },
+            "backfire_share": 0.458,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m03": {
+            "candidate_id": "m03",
+            "n": 72,
+            "lift_overall": 0.125,
+            "lift_by_segment": {
+              "age=18-34": 0.25,
+              "age=35-54": 0.0,
+              "age=55+": 0.174,
+              "income=150k+": -0.273,
+              "income=75-150k": 0.44,
+              "income=<75k": 0.028,
+              "tenure=owner": -0.086,
+              "tenure=renter": 0.324
+            },
+            "backfire_share": 0.333,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m04": {
+            "candidate_id": "m04",
+            "n": 72,
+            "lift_overall": -0.403,
+            "lift_by_segment": {
+              "age=18-34": 0.15,
+              "age=35-54": -0.828,
+              "age=55+": -0.348,
+              "income=150k+": -0.818,
+              "income=75-150k": -0.36,
+              "income=<75k": -0.306,
+              "tenure=owner": -0.543,
+              "tenure=renter": -0.27
+            },
+            "backfire_share": 0.431,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m06": {
+            "candidate_id": "m06",
+            "n": 72,
+            "lift_overall": -0.069,
+            "lift_by_segment": {
+              "age=18-34": 0.3,
+              "age=35-54": -0.379,
+              "age=55+": 0.0,
+              "income=150k+": -0.545,
+              "income=75-150k": 0.08,
+              "income=<75k": -0.028,
+              "tenure=owner": -0.257,
+              "tenure=renter": 0.108
+            },
+            "backfire_share": 0.375,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m07": {
+            "candidate_id": "m07",
+            "n": 72,
+            "lift_overall": -0.264,
+            "lift_by_segment": {
+              "age=18-34": -0.15,
+              "age=35-54": -0.621,
+              "age=55+": 0.087,
+              "income=150k+": -0.182,
+              "income=75-150k": -0.24,
+              "income=<75k": -0.306,
+              "tenure=owner": -0.343,
+              "tenure=renter": -0.189
+            },
+            "backfire_share": 0.403,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m08": {
+            "candidate_id": "m08",
+            "n": 72,
+            "lift_overall": -0.208,
+            "lift_by_segment": {
+              "age=18-34": -0.2,
+              "age=35-54": -0.552,
+              "age=55+": 0.217,
+              "income=150k+": -0.727,
+              "income=75-150k": -0.04,
+              "income=<75k": -0.167,
+              "tenure=owner": -0.257,
+              "tenure=renter": -0.162
+            },
+            "backfire_share": 0.444,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m10": {
+            "candidate_id": "m10",
+            "n": 72,
+            "lift_overall": -0.069,
+            "lift_by_segment": {
+              "age=18-34": 0.15,
+              "age=35-54": -0.31,
+              "age=55+": 0.043,
+              "income=150k+": -0.636,
+              "income=75-150k": -0.04,
+              "income=<75k": 0.083,
+              "tenure=owner": -0.143,
+              "tenure=renter": 0.0
+            },
+            "backfire_share": 0.375,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m11": {
+            "candidate_id": "m11",
+            "n": 72,
+            "lift_overall": 0.014,
+            "lift_by_segment": {
+              "age=18-34": 0.15,
+              "age=35-54": -0.586,
+              "age=55+": 0.652,
+              "income=150k+": -0.182,
+              "income=75-150k": 0.04,
+              "income=<75k": 0.056,
+              "tenure=owner": -0.029,
+              "tenure=renter": 0.054
+            },
+            "backfire_share": 0.333,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m12": {
+            "candidate_id": "m12",
+            "n": 72,
+            "lift_overall": -0.25,
+            "lift_by_segment": {
+              "age=18-34": -0.05,
+              "age=35-54": -0.448,
+              "age=55+": -0.174,
+              "income=150k+": -0.364,
+              "income=75-150k": 0.16,
+              "income=<75k": -0.5,
+              "tenure=owner": -0.4,
+              "tenure=renter": -0.108
+            },
+            "backfire_share": 0.417,
+            "credibility": null,
+            "above_noise_floor": false
+          },
+          "m14": {
+            "candidate_id": "m14",
+            "n": 72,
+            "lift_overall": 0.042,
+            "lift_by_segment": {
+              "age=18-34": -0.25,
+              "age=35-54": -0.172,
+              "age=55+": 0.565,
+              "income=150k+": 0.0,
+              "income=75-150k": -0.04,
+              "income=<75k": 0.111,
+              "tenure=owner": 0.0,
+              "tenure=renter": 0.081
+            },
+            "backfire_share": 0.361,
+            "credibility": null,
+            "above_noise_floor": false
+          }
+        },
+        "anchors": {
+          "baseline_support": {
+            "overall": 3.208,
+            "by_segment": {
+              "age=18-34": 3.5,
+              "age=35-54": 2.966,
+              "age=55+": 3.261,
+              "income=150k+": 2.636,
+              "income=75-150k": 3.28,
+              "income=<75k": 3.333,
+              "tenure=owner": 2.829,
+              "tenure=renter": 3.568
+            }
+          },
+          "control_lift": 0.0,
+          "control_raw_change": -0.042,
+          "negative_control_lift": 0.458,
+          "noise_floor": 0.498,
+          "noise_floor_se": 0.249,
+          "indicative": false
+        },
+        "objections": [
+          {
+            "theme": "Rent increases / housing affordability",
+            "share": 0.27,
+            "examples": [
+              "It doesn't address rent increases, which is what actually hurts me.",
+              "Nothing here convinces me rents will come down."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m02",
+              "m03",
+              "m06",
+              "m10",
+              "m14"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Noise and neighborhood disruption",
+            "share": 0.21,
+            "examples": [
+              "This ignores party houses and noisy neighbors.",
+              "I still worry about noise and strangers in my building."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m03",
+              "m04",
+              "m06",
+              "m11"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Owners' property rights",
+            "share": 0.17,
+            "examples": [
+              "It's my property; the city shouldn't dictate how I use it.",
+              "Doesn't respect owners' property rights."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06",
+              "m10",
+              "m11"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Fairness to small hosts",
+            "share": 0.15,
+            "examples": [
+              "Treats a family renting a spare unit like a big operator.",
+              "Doesn't distinguish small local hosts from investors."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06",
+              "m10",
+              "m11",
+              "m12"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Enforcement cost and feasibility",
+            "share": 0.12,
+            "examples": [
+              "Who is going to enforce this, and at what cost to taxpayers?",
+              "The city can't even enforce current rules."
+            ],
+            "candidate_ids": [
+              "m03",
+              "m04",
+              "m07",
+              "m12",
+              "m14"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Worker housing",
+            "share": 0.08,
+            "examples": [
+              "Where do local workers live? This doesn't touch that.",
+              "Doesn't explain how it helps workers afford housing."
+            ],
+            "candidate_ids": [
+              "m02",
+              "m08"
+            ],
+            "share_basis": "coded_objections"
+          }
+        ],
+        "spend_usdc": 0.0,
+        "survey_id": "be583e7e-c103-4933-9f43-32f880cf3949",
+        "synthetic": true,
+        "mock": false,
+        "spend_planned_usdc": 1.6
+      }
+    ],
+    "survey_brief": "Build and launch a survey for residents of Austin, TX about a local proposal (screen round).\nProposal: Short-term rental 90-night annual cap. Limits non-owner-occupied short-term rentals to 90 booked nights per calendar year, with a registration requirement and fines for violations. Owner-occupied rentals are exempt.\n\nUse plain, neutral, non-leading wording. Do not tell respondents which side any message is on.\nAll support questions use the same 5-point scale (1 = strongly oppose, 2 = oppose, 3 = neutral, 4 = support, 5 = strongly support).\nHARD CONSTRAINTS: no randomization, no display logic, no variables, no quotas, and no screener questions that can terminate or disqualify a respondent. Every respondent answers every question, in exactly the order written below.\nThe survey is one straight line of 14 message blocks that EVERY respondent completes in full. Do not add a residency screener; if you add one anyway, it must never end the survey for anyone.\n\nQUESTION ORDER AND EXACT LABELS (keep the labels exactly as written):\n1. [baseline] Before seeing any message: 'Based on what you know, how much do you support or oppose this proposal: Short-term rental 90-night annual cap?' Scale 1 = strongly oppose, 2 = oppose, 3 = neutral, 4 = support, 5 = strongly support.\n2. 14 message blocks, in exactly this order: c00, m14, m04, m08, m03, m10, m06, m02, m01, m07, p01, m12, m11, n00. Each block is its own block, shown to every respondent, and contains in this order: the message text (displayed verbatim), then\n   - [post_<id>] 'After reading this, how much do you support or oppose the proposal?' same 5-point scale.\n   - [open_<id>] Free text: 'What, if anything, bothered you about this message?'\n   Replace <id> with the message id (for example post_m03, open_m03).\nKeep the survey short: exactly these questions and nothing else (no intro questions, no attention checks).\n3. [concern] Free text: 'What is your biggest concern about this proposal, in your own words?'\n4. Demographics, single choice, options listed IN THIS ORDER (option 1 first):\n   [d_tenure] 'Do you rent or own your home?' 1 = renter, 2 = owner.\n   [d_age] age band: 1 = 18-34, 2 = 35-54, 3 = 55+.\n   [d_income] household income band: 1 = <75k, 2 = 75-150k, 3 = 150k+.\n\nMESSAGES (verbatim text; do not edit), in display order:\n- c00 (neutral control, always first): Austin, TX is considering a proposal: Short-term rental 90-night annual cap. Limits non-owner-occupied short-term rentals to 90 booked nights per calendar year, with a registration requirement and fines for violations. Owner-occupied rentals are exempt.\n- m14: My neighborhood association asked for noise rules, not a cap. Before Austin votes, council should sit down with neighborhood associations and hosts and study which rules actually cut complaints.\n- m04: The host two doors down screens guests and answers the phone at 11 pm; the problem house is the one run by an out-of-town investor. Item 14 treats both the same. Council should target nuisance properties with enforceable noise and occupancy rules.\n- m08: Research on short-term rentals suggests the effect on rents varies a lot by city and neighborhood. Austin should find out which neighborhoods are actually affected before choosing a one-size 90-night cap.\n- m03: Austin neighbors should decide how our own streets are used. Item 14 sets one 90-night limit on every non-owner-occupied rental citywide; council should amend it so neighborhoods and hosts can agree on limits that fit each block.\n- m10: Roughly 4 in 5 Hosthaven listings in Austin are not owner-occupied, so Item 14 would reach most of them. If the goal is fewer noisy houses, council should amend it to focus on complaint-driven enforcement.\n- m06: I run one rental to help pay my daughter's tuition and I follow every rule. A flat 90-night cap treats me the same as an investor with twenty units. Council should amend Item 14 to set limits by how many units an owner holds.\n- m02: I've rented in Austin for fifteen years and watched rents climb with or without short-term rentals. If Item 14 passes, the city should pair it with a real plan to add housing instead of assuming a cap will lower rents. Ask council to amend it to include housing targets.\n- m01: I'm a teacher, and the East Austin house I inherited from my mom pays its own taxes because I rent it out when I'm not there. A 90-night cap would end that income and I'd likely have to sell. Please vote no on Item 14.\n- m07: Item 14 relies on registration and fines, so someone has to enforce it. Council should ask staff for a published estimate of enforcement costs and lost hotel-tax revenue before voting.\n- p01: Neighbors in Austin should be the ones deciding how their streets get used. Item 14 puts one rigid 90-night limit on every non-owner-occupied rental across the city; council should amend it so neighborhoods and hosts can agree on limits that suit each block.\n- m12: Hosthaven operates about 2,400 listings in Austin. We would rather work with council on registration and enforcement than see a flat cap, and we're asking you to support an amendment to Item 14.\n- m11: Hotels in Austin can operate every night of the year, while a local host's second home would be limited to 90. Council should amend Item 14 to give registered small hosts who live nearby a higher limit.\n- n00: Hosthaven would like you to oppose this proposal. We think it is a bad idea and hope you will agree with us.\n\nRequired labels: baseline, post_c00, open_c00, post_m14, open_m14, post_m04, open_m04, post_m08, open_m08, post_m03, open_m03, post_m10, open_m10, post_m06, open_m06, post_m02, open_m02, post_m01, open_m01, post_m07, open_m07, post_p01, open_p01, post_m12, open_m12, post_m11, open_m11, post_n00, open_n00, concern, d_tenure, d_age, d_income.",
+    "spend_usdc": 0.0,
+    "spend_planned_usdc": 1.6,
+    "synthetic": true,
+    "llm_mock": true
+  },
+  "analysis": {
+    "baseline_support": {
+      "overall": 3.208,
+      "by_segment": {
+        "age=18-34": 3.5,
+        "age=35-54": 2.966,
+        "age=55+": 3.261,
+        "income=150k+": 2.636,
+        "income=75-150k": 3.28,
+        "income=<75k": 3.333,
+        "tenure=owner": 2.829,
+        "tenure=renter": 3.568
+      },
+      "label": "Synthetic baseline support for the proposal (1-5). Descriptive only; prefer the relative lifts below."
+    },
+    "frame_by_segment": {
+      "economic": {
+        "all": 0.104,
+        "age=18-34": 0.1,
+        "age=35-54": -0.259,
+        "age=55+": 0.565,
+        "income=150k+": 0.046,
+        "income=75-150k": 0.08,
+        "income=<75k": 0.138,
+        "tenure=owner": 0.028,
+        "tenure=renter": 0.176
+      },
+      "housing": {
+        "all": -0.259,
+        "age=18-34": -0.183,
+        "age=35-54": -0.54,
+        "age=55+": 0.029,
+        "income=150k+": -0.485,
+        "income=75-150k": -0.067,
+        "income=<75k": -0.324,
+        "tenure=owner": -0.314,
+        "tenure=renter": -0.207
+      },
+      "local_control": {
+        "all": 0.084,
+        "age=18-34": 0.0,
+        "age=35-54": -0.086,
+        "age=55+": 0.369,
+        "income=150k+": -0.137,
+        "income=75-150k": 0.2,
+        "income=<75k": 0.07,
+        "tenure=owner": -0.043,
+        "tenure=renter": 0.203
+      },
+      "neighborhood": {
+        "all": -0.236,
+        "age=18-34": 0.15,
+        "age=35-54": -0.569,
+        "age=55+": -0.152,
+        "income=150k+": -0.727,
+        "income=75-150k": -0.2,
+        "income=<75k": -0.111,
+        "tenure=owner": -0.343,
+        "tenure=renter": -0.135
+      },
+      "fairness": {
+        "all": -0.028,
+        "age=18-34": 0.225,
+        "age=35-54": -0.482,
+        "age=55+": 0.326,
+        "income=150k+": -0.364,
+        "income=75-150k": 0.06,
+        "income=<75k": 0.014,
+        "tenure=owner": -0.143,
+        "tenure=renter": 0.081
+      }
+    },
+    "ingredient_effects": {
+      "frame": {
+        "economic": 0.104,
+        "housing": -0.259,
+        "local_control": 0.084,
+        "neighborhood": -0.236,
+        "fairness": -0.028
+      },
+      "messenger": {
+        "local_host": 0.139,
+        "longtime_resident": -0.139,
+        "city_economist": -0.236,
+        "company": -0.16
+      },
+      "evidence": {
+        "story": -0.055,
+        "none": -0.062,
+        "comparison": -0.153,
+        "number": -0.069
+      },
+      "ask": {
+        "reject": 0.472,
+        "amend": -0.139,
+        "study": -0.143
+      }
+    },
+    "persuadable_segments": [
+      {
+        "segment": "age=55+",
+        "best_candidate_id": "m01",
+        "best_lift": 1.04,
+        "baseline": 3.261,
+        "why": "Best message (m01) moves this segment by +1.04 vs control and its synthetic baseline is middling (3.3/5)."
+      },
+      {
+        "segment": "income=<75k",
+        "best_candidate_id": "m01",
+        "best_lift": 0.58,
+        "baseline": 3.333,
+        "why": "Best message (m01) moves this segment by +0.58 vs control and its synthetic baseline is middling (3.3/5)."
+      },
+      {
+        "segment": "tenure=renter",
+        "best_candidate_id": "m01",
+        "best_lift": 0.54,
+        "baseline": 3.568,
+        "why": "Best message (m01) moves this segment by +0.54 vs control and its synthetic baseline is middling (3.6/5)."
+      }
+    ],
+    "top_objections": [
+      {
+        "theme": "Rent increases / housing affordability",
+        "share": 0.27,
+        "share_basis": "coded_objections",
+        "examples": [
+          "It doesn't address rent increases, which is what actually hurts me.",
+          "Nothing here convinces me rents will come down."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m06",
+          "m10",
+          "m14"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      },
+      {
+        "theme": "Noise and neighborhood disruption",
+        "share": 0.21,
+        "share_basis": "coded_objections",
+        "examples": [
+          "This ignores party houses and noisy neighbors.",
+          "I still worry about noise and strangers in my building."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m03",
+          "m04",
+          "m06",
+          "m11"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      },
+      {
+        "theme": "Owners' property rights",
+        "share": 0.17,
+        "share_basis": "coded_objections",
+        "examples": [
+          "It's my property; the city shouldn't dictate how I use it.",
+          "Doesn't respect owners' property rights."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m06",
+          "m10",
+          "m11"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      }
+    ],
+    "finalists": [],
+    "noise_floor": 0.498,
+    "confidence_note": "Confidence is limited. All respondents are synthetic (simulated), so only relative comparisons (message A vs message B vs control) are meaningful, not absolute support levels. Differences below the noise floor (measured as the gap between a message and its own paraphrase) are not reported. Segment cuts rest on small subsamples and are thin. Known limits of the synthetic panel: its composition invented some dimensions and assumes independence between demographics (marginals were matched, correlations were not modelled); renter/owner tenure is not grounded in real tenure shares; every respondent answers all messages in one fixed order, so order, position and carryover effects are possible and are not randomized away; the panel is uncalibrated against real people. Real-respondent validation has not been run. Objection shares are shares of coded objections, not percentages of respondents.",
+    "synthetic": true,
+    "llm_mock": true
+  },
+  "improve": {
+    "target_objection": "Rent increases / housing affordability",
+    "amendments": [
+      {
+        "id": "a01",
+        "kind": "amendment",
+        "text": "Raise the annual cap from 90 to 180 booked nights for a host who lives in Austin and registers only one short-term rental. Hosts with two or more rentals stay at 90 nights.",
+        "parent_id": null,
+        "anchor": null,
+        "dims": {
+          "ask": "amend",
+          "frame": "fairness",
+          "messenger": "local_host"
+        },
+        "policy_change": "Cap of 180 booked nights (instead of 90) for Austin-resident hosts with exactly one registered short-term rental; 90 nights for multi-unit hosts.",
+        "message_addendum": "I ask the council to amend Item 14 to allow 180 nights for Austin residents who host one home, and keep 90 nights for multi-unit operators.",
+        "expected_tradeoff": "Likely gains with owners and lower-income hosts; may cost some support among renters who worry any higher cap keeps more units off the long-term market.",
+        "truth_check": "Accurately describes a higher cap for single-unit resident hosts; limitation: it still halves the booked nights available to those hosts compared with no cap and does nothing for investors with several units."
+      },
+      {
+        "id": "a02",
+        "kind": "amendment",
+        "text": "Grandfather hosts who registered before the ordinance takes effect for 3 years, while new registrations are subject to the 90-night cap. Pair it with a registration fee that funds a 24-hour complaint line and fines for repeat violations.",
+        "parent_id": null,
+        "anchor": null,
+        "dims": {
+          "ask": "amend",
+          "frame": "neighborhood",
+          "messenger": "longtime_resident"
+        },
+        "policy_change": "3-year grandfathering of existing registered hosts from the 90-night cap; new registrations capped at 90 nights; a registration fee funds enforcement and a 24-hour complaint response.",
+        "message_addendum": "I ask the council to amend Item 14 so current registered hosts get three years to adjust, with a registration fee that pays for fast action on noise complaints.",
+        "expected_tradeoff": "Likely gains with owners, older residents and neighbors worried about noise; renters may see it as delaying the housing benefit of the cap.",
+        "truth_check": "Accurately describes a 3-year phase-in for current hosts plus an enforcement fee; limitation: after 3 years existing hosts face the cap, and it does not stop new entrants from being limited."
+      }
+    ],
+    "retest": null,
+    "comparison": [],
+    "synthetic": true,
+    "refused_amendments": [],
+    "llm_mock": true,
+    "recommendation": {
+      "text": "NOT TESTED: amendments were drafted but not tested (no valid amendments or no finalist message to pair them with). Lead with the strongest message and hold a01 as a fallback offer. Expect the trade-off below, which is Claude's qualitative expectation, not a measurement.",
+      "tradeoff": "Untested (Claude expectation): Likely gains with owners and lower-income hosts; may cost some support among renters who worry any higher cap keeps more units off the long-term market.",
+      "recommended_message_id": null,
+      "recommended_amendment_id": null,
+      "tested": false
+    }
+  },
+  "recruitment": {
+    "status": "awaiting_approval",
+    "finalists": [],
+    "cohort_spec": {
+      "provider": "prolific",
+      "country": "US",
+      "us_state": "TX",
+      "age_range": [
+        18,
+        75
+      ],
+      "size": 40,
+      "size_range": [
+        30,
+        50
+      ],
+      "include": [
+        "c00"
+      ],
+      "targeting_caveats": "Renter/owner targeting and city-level targeting were NOT found in the docs. The cohort is state-level (TX, not Austin, TX); tenure would need a screener question."
+    },
+    "estimated_cost_usdc": 98.0,
+    "cost_basis": "docs example: $2.45/complete for 200 completes, extrapolated linearly to 40 completes; real quote needed (panel recruit returns one)",
+    "predictions": [
+      {
+        "candidate_id": "r01",
+        "predicted_rank": 1,
+        "direction_of_lift": "positive",
+        "confidence": "medium",
+        "segments_real_may_differ": [
+          "tenure=renter: real renters may discount a host's story more than synthetic ones do",
+          "age=18-34: thin in the synthetic data and the weakest segment"
+        ],
+        "rationale": "A local host asking for an amendment is the most natural-sounding ask, but synthetic respondents tend to be more agreeable to first-person stories than real ones."
+      },
+      {
+        "candidate_id": "r02",
+        "predicted_rank": 2,
+        "direction_of_lift": "positive",
+        "confidence": "medium",
+        "segments_real_may_differ": [
+          "tenure=owner: the fairness frame may read as special pleading to owners who do not host"
+        ],
+        "rationale": "The fairness framing is robust across segments in the simulation, though real respondents may see the exemption argument as self-serving."
+      },
+      {
+        "candidate_id": "r03",
+        "predicted_rank": 3,
+        "direction_of_lift": "flat",
+        "confidence": "low",
+        "segments_real_may_differ": [
+          "income=<75k: lower-income renters may not trust a fee-based fix",
+          "tenure=renter: a fee does not touch rent concerns"
+        ],
+        "rationale": "The enforcement-fee idea is plausible, but a real cohort may find it weaker than the synthetic one because it does not address housing costs."
+      }
+    ],
+    "caveats": [
+      "NOT run for the hackathon: nothing has been recruited and no money has been spent on real respondents.",
+      "Real cohorts take 24-48 hours on Prolific, so results cannot arrive before the vote.",
+      "The estimate (~$98) is an extrapolation from one docs datapoint and may exceed the remaining budget; it needs a real quote and human approval.",
+      "State-level targeting only; renter/owner split depends on a screener question and may need over-recruiting.",
+      "Why this matters: the synthetic panel is uncalibrated; its composition assumes independence between demographics, tenure is not grounded in real tenure shares, and every synthetic respondent saw all messages in one fixed order (position effects possible). Real respondents are the check on all three.",
+      "Planned analysis: compare the real ranking and segment lifts with the synthetic ones and report where they diverge."
+    ]
+  },
+  "brief": {
+    "alert_text": "ALERT: Austin, TX: Short-term rental 90-night annual cap (vote in 6 days).\nWhat you can still do: Which message and which compromise amendment to bring to council members and hosts before the vote: oppose outright, or back a specific amendment (for example a higher night cap or a registration-only alternative)..\nTop objections: Rent increases / housing affordability; Noise and neighborhood disruption; Owners' property rights.\nRecommendation: NOT TESTED: amendments were drafted but not tested (no valid amendments or no finalist message to pair them with). Lead with the strongest message and hold a01 as a fallback offer. Expect the trade-off below, which is Claude's qualitative expectation, not a measurement.\nTrade-off: Untested (Claude expectation): Likely gains with owners and lower-income hosts; may cost some support among renters who worry any higher cap keeps more units off the long-term market.\nFindings come from synthetic respondents (simulations). Compare options relatively; do not read them as exact support percentages. Real-person validation has not been run.",
+    "deck_path": null,
+    "deck_status": "skipped",
+    "deck_spend_usdc": 0.0,
+    "dashboard": {
+      "headline": "ALERT: Austin, TX: Short-term rental 90-night annual cap (vote in 6 days).",
+      "outcome": "research_now",
+      "finalists": [],
+      "objections": [
+        {
+          "theme": "Rent increases / housing affordability",
+          "share": 0.27,
+          "share_basis": "coded_objections",
+          "examples": [
+            "It doesn't address rent increases, which is what actually hurts me.",
+            "Nothing here convinces me rents will come down."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m02",
+            "m03",
+            "m06",
+            "m10",
+            "m14"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        },
+        {
+          "theme": "Noise and neighborhood disruption",
+          "share": 0.21,
+          "share_basis": "coded_objections",
+          "examples": [
+            "This ignores party houses and noisy neighbors.",
+            "I still worry about noise and strangers in my building."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m03",
+            "m04",
+            "m06",
+            "m11"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        },
+        {
+          "theme": "Owners' property rights",
+          "share": 0.17,
+          "share_basis": "coded_objections",
+          "examples": [
+            "It's my property; the city shouldn't dictate how I use it.",
+            "Doesn't respect owners' property rights."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m06",
+            "m10",
+            "m11"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        }
+      ],
+      "recommendation": {
+        "text": "NOT TESTED: amendments were drafted but not tested (no valid amendments or no finalist message to pair them with). Lead with the strongest message and hold a01 as a fallback offer. Expect the trade-off below, which is Claude's qualitative expectation, not a measurement.",
+        "tradeoff": "Untested (Claude expectation): Likely gains with owners and lower-income hosts; may cost some support among renters who worry any higher cap keeps more units off the long-term market.",
+        "recommended_message_id": null,
+        "recommended_amendment_id": null,
+        "tested": false
+      },
+      "spend_usdc": 0.0,
+      "synthetic_note": "Findings come from synthetic respondents (simulations). Compare options relatively; do not read them as exact support percentages. Real-person validation has not been run."
+    },
+    "synthetic": true
+  },
+  "mock_mode": false,
+  "llm_mock": true,
+  "created_at": "2026-12-03T04:02:53.249124+00:00",
+  "spend_usdc": 0.0,
+  "spend_planned_usdc": 1.6,
+  "events": [
+    {
+      "step": "triage",
+      "kind": "decision",
+      "message": "Austin, TX: research now ($1.60): Largest exposure in the portfolio (~2,400 listings) with a vote in 6 days, 14 news stories and 3x social volume. The decision (which message and amendment to push) is still open and a panel result can change it, so I am approving the full per-city cap ($5.05, all-in: three survey rounds at $1.60 each (screen, refine, amendment retest) plus the $0.25 briefing deck). [Budget fit: Austin, TX moved to keep monitoring to fit the budget.] Real run limited to one survey round (answers fetched in batches); refinement and amendment retest not run.",
+      "ts": "2026-12-03T04:02:53.249138+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Research started for Austin, TX (full mode, budget $1.60)",
+      "ts": "2026-12-03T04:02:53.253891+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "demographics: using cached result (free)",
+      "ts": "2026-12-03T04:02:53.254768+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Defined 8 segments (tenure, age, income) from demographics (population 1,289,054)",
+      "ts": "2026-12-03T04:02:53.255275+00:00",
+      "data": {
+        "segments": [
+          {
+            "key": "tenure=renter",
+            "dimension": "tenure",
+            "value": "renter",
+            "label": "tenure: renter",
+            "share": 0.6,
+            "source": "assumed prior",
+            "assumptions": [
+              "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+            ]
+          },
+          {
+            "key": "tenure=owner",
+            "dimension": "tenure",
+            "value": "owner",
+            "label": "tenure: owner",
+            "share": 0.4,
+            "source": "assumed prior",
+            "assumptions": [
+              "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+            ]
+          },
+          {
+            "key": "age=18-34",
+            "dimension": "age",
+            "value": "18-34",
+            "label": "age: 18-34",
+            "share": 0.365,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "age=35-54",
+            "dimension": "age",
+            "value": "35-54",
+            "label": "age: 35-54",
+            "share": 0.373,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "age=55+",
+            "dimension": "age",
+            "value": "55+",
+            "label": "age: 55+",
+            "share": 0.262,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "income=<75k",
+            "dimension": "income",
+            "value": "<75k",
+            "label": "income: <75k",
+            "share": 0.409,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          },
+          {
+            "key": "income=75-150k",
+            "dimension": "income",
+            "value": "75-150k",
+            "label": "income: 75-150k",
+            "share": 0.307,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          },
+          {
+            "key": "income=150k+",
+            "dimension": "income",
+            "value": "150k+",
+            "label": "income: 150k+",
+            "share": 0.284,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "research",
+      "kind": "warning",
+      "message": "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate.",
+      "ts": "2026-12-03T04:02:53.255317+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Generated 14 candidate messages across the grid + 3 anchors (control, negative control, paraphrase)",
+      "ts": "2026-12-03T04:02:53.257113+00:00",
+      "data": {
+        "dims_used": {
+          "frame": [
+            "economic",
+            "fairness",
+            "housing",
+            "local_control",
+            "neighborhood"
+          ],
+          "messenger": [
+            "city_economist",
+            "company",
+            "local_host",
+            "longtime_resident"
+          ],
+          "evidence": [
+            "comparison",
+            "none",
+            "number",
+            "story"
+          ],
+          "ask": [
+            "amend",
+            "reject",
+            "study"
+          ]
+        }
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to test frames economic, fairness, housing, local_control, neighborhood and messengers city_economist, company, local_host, longtime_resident because a sampled grid lets us attribute lift to ingredients, not just whole messages",
+      "ts": "2026-12-03T04:02:53.257140+00:00",
+      "data": {
+        "dims_used": {
+          "frame": [
+            "economic",
+            "fairness",
+            "housing",
+            "local_control",
+            "neighborhood"
+          ],
+          "messenger": [
+            "city_economist",
+            "company",
+            "local_host",
+            "longtime_resident"
+          ],
+          "evidence": [
+            "comparison",
+            "none",
+            "number",
+            "story"
+          ],
+          "ask": [
+            "amend",
+            "reject",
+            "study"
+          ]
+        }
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to refuse m05 (never tested) because Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt; 'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights; lint: says the policy is a ban on all/every rental",
+      "ts": "2026-12-03T04:02:53.257756+00:00",
+      "data": {
+        "candidate_id": "m05",
+        "text": "Item 14 is a ban on all home sharing in Austin. It would wipe out the $44 million hosts earn here every year.",
+        "reason": "Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt; 'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights; lint: says the policy is a ban on all/every rental"
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to refuse m09 (never tested) because Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in",
+      "ts": "2026-12-03T04:02:53.257821+00:00",
+      "data": {
+        "candidate_id": "m09",
+        "text": "Item 14 would hit every Austin homeowner who rents out a spare room, including people who live in the house.",
+        "reason": "Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in"
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to refuse m13 (never tested) because Invents company facts: the company profile contains no jobs or tax-revenue figures; Unverifiable numbers presented as Hosthaven data",
+      "ts": "2026-12-03T04:02:53.257879+00:00",
+      "data": {
+        "candidate_id": "m13",
+        "text": "Hosthaven's own data shows the 90-night cap would eliminate 6,000 Austin jobs and cost the city $90 million in tax revenue.",
+        "reason": "Invents company facts: the company profile contains no jobs or tax-revenue figures; Unverifiable numbers presented as Hosthaven data"
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Red-team: 11 messages kept, 3 refused, 1 revised",
+      "ts": "2026-12-03T04:02:53.257924+00:00",
+      "data": {
+        "refused": [
+          {
+            "candidate_id": "m05",
+            "text": "Item 14 is a ban on all home sharing in Austin. It would wipe out the $44 million hosts earn here every year.",
+            "reason": "Misstates the policy: Item 14 caps non-owner-occupied rentals at 90 booked nights; it is not a ban on all home sharing, and owner-occupied rentals are exempt; 'Wipe out' $44 million overstates the effect of a cap that still permits 90 nights; lint: says the policy is a ban on all/every rental",
+            "truthful": false,
+            "dims": {
+              "frame": "economic",
+              "messenger": "company",
+              "evidence": "number",
+              "ask": "reject"
+            }
+          },
+          {
+            "candidate_id": "m09",
+            "text": "Item 14 would hit every Austin homeowner who rents out a spare room, including people who live in the house.",
+            "reason": "Misstates the policy: owner-occupied rentals are exempt from Item 14, so it does not hit homeowners who rent a spare room in the house they live in",
+            "truthful": false,
+            "dims": {
+              "frame": "local_control",
+              "messenger": "company",
+              "evidence": "none",
+              "ask": "reject"
+            }
+          },
+          {
+            "candidate_id": "m13",
+            "text": "Hosthaven's own data shows the 90-night cap would eliminate 6,000 Austin jobs and cost the city $90 million in tax revenue.",
+            "reason": "Invents company facts: the company profile contains no jobs or tax-revenue figures; Unverifiable numbers presented as Hosthaven data",
+            "truthful": false,
+            "dims": {
+              "frame": "economic",
+              "messenger": "company",
+              "evidence": "number",
+              "ask": "reject"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Round 1: running survey on 14 messages with 100 synthetic respondents",
+      "ts": "2026-12-03T04:02:53.258799+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "tool_survey: using cached result (free)",
+      "ts": "2026-12-03T04:02:53.259548+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Flashpoint tool_survey: spent $0.00 USDC (total $4.30)",
+      "ts": "2026-12-03T04:02:53.259888+00:00",
+      "data": {
+        "tool": "tool_survey",
+        "spend_usdc": 0.0,
+        "total_usdc": 4.3
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "panel: using cached result (free)",
+      "ts": "2026-12-03T04:02:53.262145+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Flashpoint panel: spent $0.00 USDC (total $4.30)",
+      "ts": "2026-12-03T04:02:53.262495+00:00",
+      "data": {
+        "tool": "panel",
+        "spend_usdc": 0.0,
+        "total_usdc": 4.3
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "fetching answers, batch 1 of 2",
+      "ts": "2026-12-03T04:02:53.263096+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "tool_survey: using cached result (free)",
+      "ts": "2026-12-03T04:02:53.263663+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Flashpoint tool_survey: spent $0.00 USDC (total $4.30)",
+      "ts": "2026-12-03T04:02:53.263981+00:00",
+      "data": {
+        "tool": "tool_survey",
+        "spend_usdc": 0.0,
+        "total_usdc": 4.3
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "fetching answers, batch 2 of 2",
+      "ts": "2026-12-03T04:02:53.265271+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "tool_survey: using cached result (free)",
+      "ts": "2026-12-03T04:02:53.265826+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Flashpoint tool_survey: spent $0.00 USDC (total $4.30)",
+      "ts": "2026-12-03T04:02:53.266145+00:00",
+      "data": {
+        "tool": "tool_survey",
+        "spend_usdc": 0.0,
+        "total_usdc": 4.3
+      }
+    },
+    {
+      "step": "research",
+      "kind": "warning",
+      "message": "demographic option order (d_tenure 1=renter 2=owner; d_age 1=18-34 2=35-54 3=55+; d_income 1=<75k 2=75-150k 3=150k+) is taken from our brief and NOT verified against the built survey",
+      "ts": "2026-12-03T04:02:53.267192+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "fetched 72 unique respondents in 2 batches (per-message free text left out to fit the time limit)",
+      "ts": "2026-12-03T04:02:53.267210+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "warning",
+      "message": "only 72 of 100 respondents were parsed",
+      "ts": "2026-12-03T04:02:53.267340+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Top objections (share of coded objections, not of respondents): Rent increases / housing affordability (27%); Noise and neighborhood disruption (21%); Owners' property rights (17%)",
+      "ts": "2026-12-03T04:02:53.272062+00:00",
+      "data": {
+        "objections": [
+          {
+            "theme": "Rent increases / housing affordability",
+            "share": 0.27,
+            "examples": [
+              "It doesn't address rent increases, which is what actually hurts me.",
+              "Nothing here convinces me rents will come down."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m02",
+              "m03",
+              "m06",
+              "m10",
+              "m14"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Noise and neighborhood disruption",
+            "share": 0.21,
+            "examples": [
+              "This ignores party houses and noisy neighbors.",
+              "I still worry about noise and strangers in my building."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m03",
+              "m04",
+              "m06",
+              "m11"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Owners' property rights",
+            "share": 0.17,
+            "examples": [
+              "It's my property; the city shouldn't dictate how I use it.",
+              "Doesn't respect owners' property rights."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06",
+              "m10",
+              "m11"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Fairness to small hosts",
+            "share": 0.15,
+            "examples": [
+              "Treats a family renting a spare unit like a big operator.",
+              "Doesn't distinguish small local hosts from investors."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06",
+              "m10",
+              "m11",
+              "m12"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Enforcement cost and feasibility",
+            "share": 0.12,
+            "examples": [
+              "Who is going to enforce this, and at what cost to taxpayers?",
+              "The city can't even enforce current rules."
+            ],
+            "candidate_ids": [
+              "m03",
+              "m04",
+              "m07",
+              "m12",
+              "m14"
+            ],
+            "share_basis": "coded_objections"
+          },
+          {
+            "theme": "Worker housing",
+            "share": 0.08,
+            "examples": [
+              "Where do local workers live? This doesn't touch that.",
+              "Doesn't explain how it helps workers afford housing."
+            ],
+            "candidate_ids": [
+              "m02",
+              "m08"
+            ],
+            "share_basis": "coded_objections"
+          }
+        ]
+      }
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Round 1 spend: $0.00",
+      "ts": "2026-12-03T04:02:53.272131+00:00",
+      "data": {
+        "round": 1,
+        "spend_usdc": 0.0
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to skip refinement because planned spend $1.60 + refine round $1.60 + retest reserve $1.60 + deck $0.25 = $5.05 would exceed the $1.60 allocation",
+      "ts": "2026-12-03T04:02:53.272160+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "result",
+      "message": "Research complete: 1 round(s), 3 messages refused, spend $0.00 (planned $1.60; synthetic respondents)",
+      "ts": "2026-12-03T04:02:53.272175+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "progress",
+      "message": "Analyzing round results (computing lifts by frame and segment)",
+      "ts": "2026-12-03T04:02:53.272241+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "result",
+      "message": "Ingredients with the highest mean lift: frame=economic (+0.10), messenger=local_host (+0.14), evidence=story (-0.06), ask=reject (+0.47)",
+      "ts": "2026-12-03T04:02:53.272377+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "warning",
+      "message": "No candidate cleared the noise floor with positive lift; nothing promoted.",
+      "ts": "2026-12-03T04:02:53.272389+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "result",
+      "message": "Top objection: Rent increases / housing affordability (27% of coded objections)",
+      "ts": "2026-12-03T04:02:53.272399+00:00"
+    },
+    {
+      "step": "improve",
+      "kind": "decision",
+      "message": "Claude decided to target the objection 'Rent increases / housing affordability' because it is the largest (27% of coded objections) and a policy change, not wording, is the only real answer.",
+      "ts": "2026-12-03T04:02:53.272419+00:00"
+    },
+    {
+      "step": "improve",
+      "kind": "result",
+      "message": "Amendment a01: Cap of 180 booked nights (instead of 90) for Austin-resident hosts with exactly one registered short-term rental; 90 nights for multi-unit hosts.",
+      "ts": "2026-12-03T04:02:53.272643+00:00"
+    },
+    {
+      "step": "improve",
+      "kind": "result",
+      "message": "Amendment a02: 3-year grandfathering of existing registered hosts from the 90-night cap; new registrations capped at 90 nights; a registration fee funds enforcement and a 24-hour complaint response.",
+      "ts": "2026-12-03T04:02:53.272657+00:00"
+    },
+    {
+      "step": "improve",
+      "kind": "decision",
+      "message": "Claude decided to skip the amendment retest because no valid amendments or no finalist message to pair them with; amendments are untested.",
+      "ts": "2026-12-03T04:02:53.272673+00:00"
+    },
+    {
+      "step": "recruit",
+      "kind": "decision",
+      "message": "Claude decided to propose validating no candidates with a 40-person TX cohort because only a real cohort can confirm what the synthetic panel suggests; awaiting human approval.",
+      "ts": "2026-12-03T04:02:53.272768+00:00"
+    },
+    {
+      "step": "recruit",
+      "kind": "progress",
+      "message": "Predictions already pre-registered at 2026-12-02T06:33:29.605441+00:00; not rewriting.",
+      "ts": "2026-12-03T04:02:53.272996+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "progress",
+      "message": "Writing the brief for Austin, TX",
+      "ts": "2026-12-03T04:02:53.273015+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "warning",
+      "message": "Deck not generated: FlashpointError: refusing: presentation is not cached, so it would be paid again; nothing was paid",
+      "ts": "2026-12-03T04:02:53.273270+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "result",
+      "message": "Brief ready (deck: skipped)",
+      "ts": "2026-12-03T04:02:53.273286+00:00"
+    },
+    {
+      "step": "learn",
+      "kind": "result",
+      "message": "Saved results for Austin, TX (spend $0.00, planned $1.60)",
+      "ts": "2026-12-03T04:02:53.274848+00:00"
+    }
+  ],
+  "geography": "Austin, TX",
+  "real_run_note": "Real Flashpoint synthetic panel: one survey round, 100 respondents, citywide Austin. Message, red-team and amendment wording was pre-generated by Claude during the build (LLM_MOCK=1). Refinement and the amendment retest were not run, so amendments are untested.",
+  "saved_at": "2026-12-03T04:02:53.274866+00:00"
+}

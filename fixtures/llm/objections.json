@@ -1,0 +1,101 @@
+{
+ "_mock": true,
+ "themes": [
+  {
+   "theme": "Rent increases / housing affordability",
+   "share": 0.27,
+   "examples": [
+    "It doesn't address rent increases, which is what actually hurts me.",
+    "Nothing here convinces me rents will come down."
+   ],
+   "candidate_ids": [
+    "m01",
+    "m02",
+    "m03",
+    "m06",
+    "m10",
+    "m14"
+   ],
+   "share_basis": "coded_objections"
+  },
+  {
+   "theme": "Noise and neighborhood disruption",
+   "share": 0.21,
+   "examples": [
+    "This ignores party houses and noisy neighbors.",
+    "I still worry about noise and strangers in my building."
+   ],
+   "candidate_ids": [
+    "m01",
+    "m03",
+    "m04",
+    "m06",
+    "m11",
+    "m16"
+   ],
+   "share_basis": "coded_objections"
+  },
+  {
+   "theme": "Owners' property rights",
+   "share": 0.17,
+   "examples": [
+    "It's my property; the city shouldn't dictate how I use it.",
+    "Doesn't respect owners' property rights."
+   ],
+   "candidate_ids": [
+    "m01",
+    "m06",
+    "m10",
+    "m11",
+    "m16"
+   ],
+   "share_basis": "coded_objections"
+  },
+  {
+   "theme": "Fairness to small hosts",
+   "share": 0.15,
+   "examples": [
+    "Treats a family renting a spare unit like a big operator.",
+    "Doesn't distinguish small local hosts from investors."
+   ],
+   "candidate_ids": [
+    "m01",
+    "m06",
+    "m10",
+    "m11",
+    "m12"
+   ],
+   "share_basis": "coded_objections"
+  },
+  {
+   "theme": "Enforcement cost and feasibility",
+   "share": 0.12,
+   "examples": [
+    "Who is going to enforce this, and at what cost to taxpayers?",
+    "The city can't even enforce current rules."
+   ],
+   "candidate_ids": [
+    "m03",
+    "m04",
+    "m07",
+    "m12",
+    "m14"
+   ],
+   "share_basis": "coded_objections"
+  },
+  {
+   "theme": "Worker housing",
+   "share": 0.08,
+   "examples": [
+    "Where do local workers live? This doesn't touch that.",
+    "Doesn't explain how it helps workers afford housing."
+   ],
+   "candidate_ids": [
+    "m02",
+    "m08",
+    "m15"
+   ],
+   "share_basis": "coded_objections"
+  }
+ ]
+}

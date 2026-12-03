@@ -1,0 +1,301 @@
+{
+ "_by_key": {
+  "austin-str-cap": {
+   "_mock": true,
+   "messages": [
+    {
+     "text": "I'm a teacher, and the East Austin house I inherited from my mom pays its own taxes because I rent it out when I'm not there. A 90-night cap would end that income and I'd likely have to sell. Please vote no on Item 14.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "local_host",
+      "evidence": "story",
+      "ask": "reject"
+     }
+    },
+    {
+     "text": "I've rented in Austin for fifteen years and watched rents climb with or without short-term rentals. If Item 14 passes, the city should pair it with a real plan to add housing instead of assuming a cap will lower rents. Ask council to amend it to include housing targets.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Austin neighbors should decide how our own streets are used. Item 14 sets one 90-night limit on every non-owner-occupied rental citywide; council should amend it so neighborhoods and hosts can agree on limits that fit each block.",
+     "dims": {
+      "frame": "local_control",
+      "messenger": "longtime_resident",
+      "evidence": "none",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "The host two doors down screens guests and answers the phone at 11 pm; the problem house is the one run by an out-of-town investor. Item 14 treats both the same. Council should target nuisance properties with enforceable noise and occupancy rules.",
+     "dims": {
+      "frame": "neighborhood",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Item 14 is a ban on all home sharing in Austin. It would wipe out the $44 million hosts earn here every year.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "company",
+      "evidence": "number",
+      "ask": "reject"
+     }
+    },
+    {
+     "text": "I run one rental to help pay my daughter's tuition and I follow every rule. A flat 90-night cap treats me the same as an investor with twenty units. Council should amend Item 14 to set limits by how many units an owner holds.",
+     "dims": {
+      "frame": "fairness",
+      "messenger": "local_host",
+      "evidence": "story",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Item 14 relies on registration and fines, so someone has to enforce it. Council should ask staff for a published estimate of enforcement costs and lost hotel-tax revenue before voting.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "city_economist",
+      "evidence": "comparison",
+      "ask": "study"
+     }
+    },
+    {
+     "text": "Studies of short-term rentals find the effect on rents varies a lot by city and neighborhood. Austin should find out which neighborhoods are actually affected before choosing a one-size 90-night cap.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "city_economist",
+      "evidence": "comparison",
+      "ask": "study"
+     }
+    },
+    {
+     "text": "Item 14 would hit every Austin homeowner who rents out a spare room, including people who live in the house.",
+     "dims": {
+      "frame": "local_control",
+      "messenger": "company",
+      "evidence": "none",
+      "ask": "reject"
+     }
+    },
+    {
+     "text": "Roughly 4 in 5 Hosthaven listings in Austin are not owner-occupied, so Item 14 would reach most of them. If the goal is fewer noisy houses, council should amend it to focus on complaint-driven enforcement.",
+     "dims": {
+      "frame": "neighborhood",
+      "messenger": "company",
+      "evidence": "number",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Hotels in Austin can operate every night of the year, while a local host's second home would be limited to 90. Council should amend Item 14 to give registered small hosts who live nearby a higher limit.",
+     "dims": {
+      "frame": "fairness",
+      "messenger": "local_host",
+      "evidence": "comparison",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Hosthaven operates about 2,400 listings in Austin. We would rather work with council on registration and enforcement than see a flat cap, and we're asking you to support an amendment to Item 14.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "company",
+      "evidence": "none",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Hosthaven's own data shows the 90-night cap would eliminate 6,000 Austin jobs and cost the city $90 million in tax revenue.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "company",
+      "evidence": "number",
+      "ask": "reject"
+     }
+    },
+    {
+     "text": "My neighborhood association asked for noise rules, not a cap. Before Austin votes, council should sit down with neighborhood associations and hosts and study which rules actually cut complaints.",
+     "dims": {
+      "frame": "local_control",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "study"
+     }
+    },
+    {
+     "text": "Item 14 limits non-owner-occupied rentals to 90 booked nights, but the proposal doesn't add a single unit of housing. Council should reject it until it comes with a housing plan.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "city_economist",
+      "evidence": "number",
+      "ask": "reject"
+     }
+    },
+    {
+     "text": "Cleaners, handymen and neighborhood restaurants depend on host income too. Council should amend Item 14 to phase the cap in over two years so people who built a living on hosting can adjust.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "local_host",
+      "evidence": "none",
+      "ask": "amend"
+     }
+    }
+   ],
+   "paraphrase": {
+    "of": "m03",
+    "text": "Neighbors in Austin should be the ones deciding how their streets get used. Item 14 puts one rigid 90-night limit on every non-owner-occupied rental across the city; council should amend it so neighborhoods and hosts can agree on limits that suit each block."
+   }
+  },
+  "denver-str-licensing": {
+   "_mock": true,
+   "messages": [
+    {
+     "text": "I've hosted in Denver for six years and I'm fine with inspections that keep guests safe. But a big fee jump hits people with one unit hardest. Council should phase in the new license fee.",
+     "dims": {
+      "frame": "fairness",
+      "messenger": "local_host",
+      "evidence": "story",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Denver neighborhoods differ a lot. The council should hear from neighborhood groups and hosts before tightening the primary-residence rule everywhere.",
+     "dims": {
+      "frame": "local_control",
+      "messenger": "longtime_resident",
+      "evidence": "none",
+      "ask": "study"
+     }
+    },
+    {
+     "text": "Before raising license fees, council should publish what the city spends on licensing and inspection today, so that any fee matches real costs.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "city_economist",
+      "evidence": "comparison",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Problem rentals on my block were the ones with absentee owners. Inspections that target repeat complaints would do more for us than a blanket fee increase.",
+     "dims": {
+      "frame": "neighborhood",
+      "messenger": "longtime_resident",
+      "evidence": "story",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.",
+     "dims": {
+      "frame": "housing",
+      "messenger": "local_host",
+      "evidence": "none",
+      "ask": "study"
+     }
+    },
+    {
+     "text": "Hosthaven supports safe, licensed rentals in Denver. We ask council to amend the proposal to phase in the fee increase and keep inspections predictable.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "company",
+      "evidence": "none",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Small Denver hosts often depend on this income to keep up with their mortgage. A fee schedule scaled to the number of units would be fairer than one flat jump.",
+     "dims": {
+      "frame": "fairness",
+      "messenger": "local_host",
+      "evidence": "comparison",
+      "ask": "amend"
+     }
+    },
+    {
+     "text": "Council members should ask staff to estimate enforcement costs of the new inspection requirement before the January hearing.",
+     "dims": {
+      "frame": "economic",
+      "messenger": "city_economist",
+      "evidence": "none",
+      "ask": "study"
+     }
+    }
+   ],
+   "paraphrase": {
+    "of": "m03",
+    "text": "Denver's neighborhoods are not all alike. Before the primary-residence rule is tightened across the whole city, council should listen to neighborhood groups and hosts."
+   }
+  }
+ },
+ "_default": {
+  "_mock": true,
+  "messages": [
+   {
+    "text": "Local hosts depend on this income. Council should hear from them before changing the rules.",
+    "dims": {
+     "frame": "economic",
+     "messenger": "local_host",
+     "evidence": "none",
+     "ask": "study"
+    }
+   },
+   {
+    "text": "Neighbors should have a say in how their streets are used. Council should amend the proposal to reflect each neighborhood.",
+    "dims": {
+     "frame": "local_control",
+     "messenger": "longtime_resident",
+     "evidence": "none",
+     "ask": "amend"
+    }
+   },
+   {
+    "text": "Before voting, council should publish what this proposal will cost to enforce and what it does for housing.",
+    "dims": {
+     "frame": "housing",
+     "messenger": "city_economist",
+     "evidence": "none",
+     "ask": "study"
+    }
+   },
+   {
+    "text": "The problem rentals are a small share; rules should target them instead of every host.",
+    "dims": {
+     "frame": "neighborhood",
+     "messenger": "longtime_resident",
+     "evidence": "story",
+     "ask": "amend"
+    }
+   },
+   {
+    "text": "A small host who follows the rules should not be treated like a large operator. Council should amend the proposal to reflect that.",
+    "dims": {
+     "frame": "fairness",
+     "messenger": "local_host",
+     "evidence": "story",
+     "ask": "amend"
+    }
+   },
+   {
+    "text": "Hosthaven asks council to work with local hosts and residents on a version everyone can live with.",
+    "dims": {
+     "frame": "economic",
+     "messenger": "company",
+     "evidence": "none",
+     "ask": "amend"
+    }
+   }
+  ],
+  "paraphrase": {
+   "of": "m03",
+   "text": "Neighbors should have a say in how their own streets are used, and council should amend the proposal so each neighborhood's concerns count."
+  }
+ }
+}

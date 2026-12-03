@@ -1,0 +1,14 @@
+{
+  "finalist_why": {
+    "r01": "A local host speaking in their own voice and asking the council to amend (not reject) is the strongest combination, and it holds up in every segment; 18-34s are its weakest at a still-solid +0.69.",
+    "r02": "The fairness frame with a local-host messenger keeps its lead after refinement and is the most even across renters and owners; the 18-34 group again trails the rest.",
+    "r03": "A registration fee that funds enforcement answers the noise objection directly; it is credible to owners and renters alike, though weaker than the first two with younger respondents."
+  },
+  "persuadable_why": {
+    "tenure=renter": "Renters start near the middle on the proposal and respond most to the fairness and local-host messages, as long as the message does not lead with company revenue.",
+    "tenure=owner": "Owners are the least supportive at baseline but move almost as much as renters when the ask is to amend rather than reject.",
+    "income=<75k": "Lower-income respondents react well to local-host stories and badly to the economic frame, so the framing choice matters more here than elsewhere.",
+    "age=55+": "Older respondents respond to the local-control framing; they are the least likely to see the message as a company talking point."
+  },
+  "confidence_addendum": "The largest objection (small hosts losing mortgage income) is a substantive policy concern that no message fully answers; the amendment test in the next step addresses it directly."
+}

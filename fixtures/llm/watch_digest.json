@@ -1,0 +1,40 @@
+{
+  "_note": "CANNED mock output, not real Claude output.",
+  "_by_key": {
+    "austin-str-cap": {
+      "headline": "Austin 90-night cap hits Tuesday's agenda; coverage and chatter surging",
+      "digest": "A 90-booked-night annual cap on non-owner-occupied rentals is Item 14 on the council agenda, with two sponsors and a vote in 6 days (Dec 8). Corroboration is strong: 14 local stories this week, framed around housing affordability and noise, with two host op-eds. Social mentions are up about 3x in 5 days as an early-warning signal (noise and rent complaints; hosts organizing speakers), which shows mobilization but not what the wider public thinks. About 2,400 Hosthaven listings are exposed.",
+      "threat_level": "high"
+    },
+    "denver-str-licensing": {
+      "headline": "Denver licensing and fee hike: draft published, hearing in about five weeks",
+      "digest": "A committee hearing is noticed for Jan 6 (35 days out) on higher license fees, inspections and a tighter primary-residence rule, and draft text is already published. News is quiet (3 stories this month, neutral on the fee schedule) and social is modest (1.2x, host groups comparing fees). Roughly 1,100 listings are in scope, and there is time to act before the hearing.",
+      "threat_level": "medium"
+    },
+    "bar-harbor-moratorium": {
+      "headline": "Bar Harbor select board votes in 3 days on a 12-month registration pause",
+      "digest": "The select board votes Dec 5 on pausing new short-term rental registrations for 12 months; existing registrations are unaffected and no sponsor is named. Corroboration is thin (one local article, framed around seasonal worker housing) and the town Facebook group is small, a few dozen comments mostly favoring the pause, with social volume flat at 1.0x. Only about 35 Hosthaven listings are in this town, and the pause would not touch existing ones.",
+      "threat_level": "medium"
+    },
+    "asheville-str-study": {
+      "headline": "Asheville: a council member floated a study; nothing formal yet",
+      "digest": "A council member said in a meeting that the city should study short-term rental impacts. There is no agenda item, no text, no timeline and no vote date, so this is not yet a formal proposal. News (a single meeting-recap mention) and social (quiet, 1.0x) show no mobilization. About 60 Hosthaven listings are in the city.",
+      "threat_level": "watch"
+    },
+    "asheville-str-study:later": {
+      "headline": "Asheville: draft ordinance published and a vote set for Jan 20",
+      "digest": "What was a floated study is now a formal item: a draft ordinance has been published and a vote is set for Jan 20, 2027 (about 49 days out). This is the point where the agenda trigger is real. News and social have not yet moved, so there is time to reassess research spend. About 60 Hosthaven listings are in the city.",
+      "threat_level": "medium"
+    },
+    "bar-harbor-moratorium:later": {
+      "headline": "Bar Harbor: social mentions jump to 5x after a local paper follow-up",
+      "digest": "Mentions are up about 5x after the local paper ran a follow-up, and two hosts' groups are mobilizing. That is an early-warning signal of rising attention, not a measure of opinion. The footprint is still about 35 listings.",
+      "threat_level": "medium"
+    }
+  },
+  "_default": {
+    "headline": "Feed item updated",
+    "digest": "No fixture digest for this item; see the proposal and signals directly.",
+    "threat_level": "watch"
+  }
+}

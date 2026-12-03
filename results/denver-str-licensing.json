@@ -1,0 +1,1279 @@
+{
+  "item_id": "denver-str-licensing",
+  "city": "Denver, CO",
+  "watch_item": {
+    "id": "denver-str-licensing",
+    "city": "Denver, CO",
+    "proposal": {
+      "title": "Stricter short-term rental licensing and fee increase",
+      "summary": "Raises the annual license fee, adds inspection requirements, and tightens the primary-residence rule. Hearing scheduled in about five weeks.",
+      "vote_date": "2027-01-06",
+      "status": "Committee hearing scheduled"
+    },
+    "signals": {
+      "agenda": {
+        "summary": "Hearing noticed for early January; draft text published.",
+        "intensity": 3,
+        "direction": "negative"
+      },
+      "news": {
+        "summary": "Three stories this month; neutral tone, focus on the fee schedule.",
+        "intensity": 2,
+        "direction": "mixed",
+        "count": 3
+      },
+      "social": {
+        "summary": "Modest chatter, mostly host groups comparing fees.",
+        "intensity": 2,
+        "direction": "negative",
+        "volume_multiple": 1.2
+      }
+    },
+    "days_to_vote": 35,
+    "digest": "A committee hearing is noticed for Jan 6 (35 days out) on higher license fees, inspections and a tighter primary-residence rule, and draft text is already published. News is quiet (3 stories this month, neutral on the fee schedule) and social is modest (1.2x, host groups comparing fees). Roughly 1,100 listings are in scope, and there is time to act before the hearing.",
+    "digest_headline": "Denver licensing and fee hike: draft published, hearing in about five weeks",
+    "threat_level": "medium"
+  },
+  "allocation": {
+    "item_id": "denver-str-licensing",
+    "city": "Denver, CO",
+    "scores": {
+      "impact": {
+        "score": 3,
+        "evidence": "About 1,100 listings (2.7% of the company) and ~$20.4M revenue; fee hike and inspections raise costs but do not cap nights, and 41% are owner-occupied."
+      },
+      "urgency": {
+        "score": 2,
+        "evidence": "Committee hearing Jan 6, about 35 days away; draft text already published."
+      },
+      "uncertainty": {
+        "score": 3,
+        "evidence": "3 neutral stories and 1.2x social; little mobilization yet, so opinion is unclear but not volatile."
+      }
+    },
+    "decision_at_stake": "Whether to prepare a fee-and-inspection comment letter now and which argument to lead with, versus waiting for the hearing.",
+    "outcome": "light_research",
+    "approved_usdc": 1.1,
+    "justification": "Meaningful footprint (~1,100 listings) and a published draft, but the hearing is 35 days out and the rule is a cost increase, not a cap. A light run (demographics plus one small survey round, ~$1.10) tells us which argument to lead with and whether to escalate, while leaving budget for Austin.",
+    "feasibility": "Yes: five weeks is ample; a light synthetic run finishes in minutes and a fuller run can be added later if the draft hardens.",
+    "recheck_trigger": null
+  },
+  "research": {
+    "item_id": "denver-str-licensing",
+    "city": "Denver, CO",
+    "mode": "light",
+    "segments_defined": [
+      {
+        "key": "tenure=renter",
+        "dimension": "tenure",
+        "value": "renter",
+        "label": "tenure: renter",
+        "share": 0.6,
+        "source": "assumed prior",
+        "assumptions": [
+          "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+        ]
+      },
+      {
+        "key": "tenure=owner",
+        "dimension": "tenure",
+        "value": "owner",
+        "label": "tenure: owner",
+        "share": 0.4,
+        "source": "assumed prior",
+        "assumptions": [
+          "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+        ]
+      },
+      {
+        "key": "age=18-34",
+        "dimension": "age",
+        "value": "18-34",
+        "label": "age: 18-34",
+        "share": 0.372,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "age=35-54",
+        "dimension": "age",
+        "value": "35-54",
+        "label": "age: 35-54",
+        "share": 0.343,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "age=55+",
+        "dimension": "age",
+        "value": "55+",
+        "label": "age: 55+",
+        "share": 0.285,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+        ]
+      },
+      {
+        "key": "income=<75k",
+        "dimension": "income",
+        "value": "<75k",
+        "label": "income: <75k",
+        "share": 0.259,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      },
+      {
+        "key": "income=75-150k",
+        "dimension": "income",
+        "value": "75-150k",
+        "label": "income: 75-150k",
+        "share": 0.275,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      },
+      {
+        "key": "income=150k+",
+        "dimension": "income",
+        "value": "150k+",
+        "label": "income: 150k+",
+        "share": 0.466,
+        "source": "census (ACS 5-year)",
+        "assumptions": [
+          "Income shares are of households, not people; they are applied to respondents as a rough prior."
+        ]
+      }
+    ],
+    "assumptions": [
+      "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate.",
+      "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets.",
+      "Income shares are of households, not people; they are applied to respondents as a rough prior."
+    ],
+    "candidates": [
+      {
+        "id": "c00",
+        "kind": "message",
+        "text": "Denver, CO is considering a proposal: Stricter short-term rental licensing and fee increase. Raises the annual license fee, adds inspection requirements, and tightens the primary-residence rule. Hearing scheduled in about five weeks.",
+        "dims": {},
+        "parent_id": null,
+        "anchor": "control"
+      },
+      {
+        "id": "n00",
+        "kind": "message",
+        "text": "Hosthaven would like you to oppose this proposal. We think it is a bad idea and hope you will agree with us.",
+        "dims": {
+          "frame": "none",
+          "messenger": "company",
+          "evidence": "none",
+          "ask": "reject"
+        },
+        "parent_id": null,
+        "anchor": "negative_control"
+      },
+      {
+        "id": "p01",
+        "kind": "message",
+        "text": "Denver's neighborhoods are not all alike. Before the primary-residence rule is tightened across the whole city, council should listen to neighborhood groups and hosts.",
+        "dims": {
+          "frame": "economic",
+          "messenger": "city_economist",
+          "evidence": "comparison",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": "paraphrase_of:m03"
+      },
+      {
+        "id": "m01",
+        "kind": "message",
+        "text": "I've hosted in Denver for six years and I'm fine with inspections that keep guests safe. But a big fee jump hits people with one unit hardest. Council should phase in the new license fee.",
+        "dims": {
+          "frame": "fairness",
+          "messenger": "local_host",
+          "evidence": "story",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m02",
+        "kind": "message",
+        "text": "Denver neighborhoods differ a lot. The council should hear from neighborhood groups and hosts before tightening the primary-residence rule everywhere.",
+        "dims": {
+          "frame": "local_control",
+          "messenger": "longtime_resident",
+          "evidence": "none",
+          "ask": "study"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m03",
+        "kind": "message",
+        "text": "Before raising license fees, council should publish what the city spends on licensing and inspection today, so that any fee matches real costs.",
+        "dims": {
+          "frame": "economic",
+          "messenger": "city_economist",
+          "evidence": "comparison",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m04",
+        "kind": "message",
+        "text": "Problem rentals on my block were the ones with absentee owners. Inspections that target repeat complaints would do more for us than a blanket fee increase.",
+        "dims": {
+          "frame": "neighborhood",
+          "messenger": "longtime_resident",
+          "evidence": "story",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m05",
+        "kind": "message",
+        "text": "Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.",
+        "dims": {
+          "frame": "housing",
+          "messenger": "local_host",
+          "evidence": "none",
+          "ask": "study"
+        },
+        "parent_id": null,
+        "anchor": null
+      },
+      {
+        "id": "m06",
+        "kind": "message",
+        "text": "Hosthaven supports safe, licensed rentals in Denver. We ask council to amend the proposal to phase in the fee increase and keep inspections predictable.",
+        "dims": {
+          "frame": "economic",
+          "messenger": "company",
+          "evidence": "none",
+          "ask": "amend"
+        },
+        "parent_id": null,
+        "anchor": null
+      }
+    ],
+    "redteam": [
+      {
+        "candidate_id": "c00",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "n00",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "p01",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "anchor: never refused"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m01",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m02",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m03",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m04",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m05",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      },
+      {
+        "candidate_id": "m06",
+        "verdict": "pass",
+        "truthful": true,
+        "reasons": [
+          "no model verdict; code lint only"
+        ],
+        "critiques": {}
+      }
+    ],
+    "refused": [],
+    "rounds": [
+      {
+        "n": 40,
+        "candidate_ids": [
+          "c00",
+          "n00",
+          "p01",
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06"
+        ],
+        "results": {
+          "c00": {
+            "candidate_id": "c00",
+            "n": 40,
+            "lift_overall": 0.0,
+            "lift_by_segment": {
+              "age=18-34": 0,
+              "age=35-54": 0.0,
+              "age=55+": 0.0,
+              "income=150k+": 0.0,
+              "income=75-150k": 0.0,
+              "income=<75k": 0.0,
+              "tenure=owner": 0.0,
+              "tenure=renter": 0.0
+            },
+            "backfire_share": 0.1,
+            "credibility": 3.33,
+            "above_noise_floor": false
+          },
+          "n00": {
+            "candidate_id": "n00",
+            "n": 15,
+            "lift_overall": -0.9,
+            "lift_by_segment": {
+              "age=35-54": -1.048,
+              "age=55+": -0.879,
+              "income=150k+": -0.9,
+              "income=75-150k": -0.891,
+              "tenure=owner": -0.753,
+              "tenure=renter": -0.97
+            },
+            "backfire_share": 0.6,
+            "credibility": 3.07,
+            "above_noise_floor": true
+          },
+          "p01": {
+            "candidate_id": "p01",
+            "n": 15,
+            "lift_overall": -0.1,
+            "lift_by_segment": {
+              "age=18-34": 0.2,
+              "age=35-54": -0.333,
+              "age=55+": 0.121,
+              "income=150k+": -0.7,
+              "income=75-150k": 0.131,
+              "income=<75k": -0.042,
+              "tenure=owner": -0.182,
+              "tenure=renter": -0.072
+            },
+            "backfire_share": 0.2,
+            "credibility": 3.53,
+            "above_noise_floor": true
+          },
+          "m01": {
+            "candidate_id": "m01",
+            "n": 15,
+            "lift_overall": 0.1,
+            "lift_by_segment": {
+              "age=18-34": -0.25,
+              "age=35-54": -0.048,
+              "age=55+": 0.705,
+              "income=150k+": 0.3,
+              "income=75-150k": 0.159,
+              "income=<75k": -0.125,
+              "tenure=owner": 0.485,
+              "tenure=renter": -0.011
+            },
+            "backfire_share": 0.133,
+            "credibility": 3.27,
+            "above_noise_floor": true
+          },
+          "m02": {
+            "candidate_id": "m02",
+            "n": 15,
+            "lift_overall": 0.033,
+            "lift_by_segment": {
+              "age=18-34": 0.25,
+              "age=35-54": -0.167,
+              "age=55+": 0.055,
+              "income=150k+": -0.7,
+              "income=75-150k": 0.409,
+              "tenure=owner": -0.015,
+              "tenure=renter": 0.1
+            },
+            "backfire_share": 0.2,
+            "credibility": 3.93,
+            "above_noise_floor": false
+          },
+          "m03": {
+            "candidate_id": "m03",
+            "n": 15,
+            "lift_overall": -0.167,
+            "lift_by_segment": {
+              "age=18-34": 0,
+              "age=35-54": -0.167,
+              "age=55+": -0.379,
+              "income=150k+": -0.1,
+              "income=75-150k": -0.216,
+              "tenure=owner": -0.182,
+              "tenure=renter": -0.145
+            },
+            "backfire_share": 0.133,
+            "credibility": 3.47,
+            "above_noise_floor": true
+          },
+          "m04": {
+            "candidate_id": "m04",
+            "n": 15,
+            "lift_overall": 0.033,
+            "lift_by_segment": {
+              "age=18-34": 0.6,
+              "age=35-54": -0.19,
+              "age=55+": -0.212,
+              "income=150k+": -0.45,
+              "income=75-150k": 0.195,
+              "income=<75k": 0.125,
+              "tenure=owner": 0.485,
+              "tenure=renter": -0.095
+            },
+            "backfire_share": 0.067,
+            "credibility": 3.53,
+            "above_noise_floor": false
+          },
+          "m05": {
+            "candidate_id": "m05",
+            "n": 15,
+            "lift_overall": 0.1,
+            "lift_by_segment": {
+              "age=18-34": 0.2,
+              "age=35-54": 0.042,
+              "income=75-150k": 0.354,
+              "income=<75k": -0.125,
+              "tenure=renter": 0.04
+            },
+            "backfire_share": 0.067,
+            "credibility": 3.93,
+            "above_noise_floor": true
+          },
+          "m06": {
+            "candidate_id": "m06",
+            "n": 15,
+            "lift_overall": -0.3,
+            "lift_by_segment": {
+              "age=18-34": -0.6,
+              "age=35-54": -0.167,
+              "age=55+": -0.045,
+              "income=150k+": -0.367,
+              "income=75-150k": 0.052,
+              "income=<75k": -0.775,
+              "tenure=owner": 0.152,
+              "tenure=renter": -0.428
+            },
+            "backfire_share": 0.133,
+            "credibility": 2.67,
+            "above_noise_floor": true
+          }
+        },
+        "anchors": {
+          "baseline_support": {
+            "overall": 3.2,
+            "by_segment": {
+              "age=18-34": 3.909,
+              "age=35-54": 2.944,
+              "age=55+": 2.909,
+              "income=150k+": 2.4,
+              "income=75-150k": 3.364,
+              "income=<75k": 3.75,
+              "tenure=owner": 2.545,
+              "tenure=renter": 3.448
+            }
+          },
+          "control_lift": 0.0,
+          "control_raw_change": 0.3,
+          "negative_control_lift": -0.9,
+          "noise_floor": 0.067
+        },
+        "objections": [
+          {
+            "theme": "Rent increases / housing affordability",
+            "share": 0.27,
+            "examples": [
+              "It doesn't address rent increases, which is what actually hurts me.",
+              "Nothing here convinces me rents will come down."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m02",
+              "m03",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Noise and neighborhood disruption",
+            "share": 0.21,
+            "examples": [
+              "This ignores party houses and noisy neighbors.",
+              "I still worry about noise and strangers in my building."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m03",
+              "m04",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Owners' property rights",
+            "share": 0.17,
+            "examples": [
+              "It's my property; the city shouldn't dictate how I use it.",
+              "Doesn't respect owners' property rights."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Fairness to small hosts",
+            "share": 0.15,
+            "examples": [
+              "Treats a family renting a spare unit like a big operator.",
+              "Doesn't distinguish small local hosts from investors."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Enforcement cost and feasibility",
+            "share": 0.12,
+            "examples": [
+              "Who is going to enforce this, and at what cost to taxpayers?",
+              "The city can't even enforce current rules."
+            ],
+            "candidate_ids": [
+              "m03",
+              "m04"
+            ]
+          },
+          {
+            "theme": "Worker housing",
+            "share": 0.08,
+            "examples": [
+              "Where do local workers live? This doesn't touch that.",
+              "Doesn't explain how it helps workers afford housing."
+            ],
+            "candidate_ids": [
+              "m02"
+            ]
+          }
+        ],
+        "spend_usdc": 0.0,
+        "survey_id": "mock-survey-b6ee2317",
+        "synthetic": true,
+        "mock": true
+      }
+    ],
+    "survey_brief": "Build and launch a survey for residents of Denver, CO about a local proposal (screen round).\nProposal: Stricter short-term rental licensing and fee increase. Raises the annual license fee, adds inspection requirements, and tightens the primary-residence rule. Hearing scheduled in about five weeks.\n\nUse plain, neutral, non-leading wording. Do not tell respondents which side any message is on.\nAll support questions use the same 5-point scale (1 = strongly oppose, 2 = oppose, 3 = neutral, 4 = support, 5 = strongly support).\n\nQUESTION ORDER AND EXACT LABELS (keep the labels exactly as written):\n1. [baseline] Before seeing any message: 'Based on what you know, how much do you support or oppose this proposal: Stricter short-term rental licensing and fee increase?' Scale 1 = strongly oppose, 2 = oppose, 3 = neutral, 4 = support, 5 = strongly support.\n2. Message exposure block. Each respondent is shown exactly 3 of the messages listed below, PLUS the neutral control message c00 (always included). Assign the 3 messages by rotation so every message is seen by about the same number of respondents, and randomize the order in which each respondent sees their messages (c00 at a random position). For each message shown, ask in this order:\n   - [post_<id>] 'After reading this, how much do you support or oppose the proposal?' same 5-point scale.\n   - [cred_<id>] 'How believable is this message?' 1 = not at all believable ... 5 = completely believable.\n   - [open_<id>] Free text: 'What, if anything, bothered you about this message?'\n   Replace <id> with the message id (for example post_m03, cred_m03, open_m03). A respondent who was not shown a message has no answers for its labels.\n3. [concern] Free text: 'What is your biggest concern about this proposal, in your own words?'\n4. Demographics: [d_tenure] 'Do you rent or own your home?' (renter | owner); [d_age] age band (18-34 | 35-54 | 55+); [d_income] household income band (<75k | 75-150k | 150k+).\n\nMESSAGES (verbatim text; do not edit):\n- c00 (neutral control, shown to everyone): Denver, CO is considering a proposal: Stricter short-term rental licensing and fee increase. Raises the annual license fee, adds inspection requirements, and tightens the primary-residence rule. Hearing scheduled in about five weeks.\n- n00: Hosthaven would like you to oppose this proposal. We think it is a bad idea and hope you will agree with us.\n- p01: Denver's neighborhoods are not all alike. Before the primary-residence rule is tightened across the whole city, council should listen to neighborhood groups and hosts.\n- m01: I've hosted in Denver for six years and I'm fine with inspections that keep guests safe. But a big fee jump hits people with one unit hardest. Council should phase in the new license fee.\n- m02: Denver neighborhoods differ a lot. The council should hear from neighborhood groups and hosts before tightening the primary-residence rule everywhere.\n- m03: Before raising license fees, council should publish what the city spends on licensing and inspection today, so that any fee matches real costs.\n- m04: Problem rentals on my block were the ones with absentee owners. Inspections that target repeat complaints would do more for us than a blanket fee increase.\n- m05: Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.\n- m06: Hosthaven supports safe, licensed rentals in Denver. We ask council to amend the proposal to phase in the fee increase and keep inspections predictable.\n\nRequired labels: baseline, post_c00, cred_c00, open_c00, post_n00, cred_n00, open_n00, post_p01, cred_p01, open_p01, post_m01, cred_m01, open_m01, post_m02, cred_m02, open_m02, post_m03, cred_m03, open_m03, post_m04, cred_m04, open_m04, post_m05, cred_m05, open_m05, post_m06, cred_m06, open_m06, concern, d_tenure, d_age, d_income.\nMessages other than c00 in the pool: 8.",
+    "spend_usdc": 0.0,
+    "synthetic": true,
+    "llm_mock": true
+  },
+  "analysis": {
+    "baseline_support": {
+      "overall": 3.2,
+      "by_segment": {
+        "age=18-34": 3.909,
+        "age=35-54": 2.944,
+        "age=55+": 2.909,
+        "income=150k+": 2.4,
+        "income=75-150k": 3.364,
+        "income=<75k": 3.75,
+        "tenure=owner": 2.545,
+        "tenure=renter": 3.448
+      },
+      "label": "Synthetic baseline support for the proposal (1-5). Descriptive only; prefer the relative lifts below."
+    },
+    "frame_by_segment": {
+      "fairness": {
+        "all": 0.1,
+        "age=18-34": -0.25,
+        "age=35-54": -0.048,
+        "age=55+": 0.705,
+        "income=150k+": 0.3,
+        "income=75-150k": 0.159,
+        "income=<75k": -0.125,
+        "tenure=owner": 0.485,
+        "tenure=renter": -0.011
+      },
+      "local_control": {
+        "all": 0.033,
+        "age=18-34": 0.25,
+        "age=35-54": -0.167,
+        "age=55+": 0.055,
+        "income=150k+": -0.7,
+        "income=75-150k": 0.409,
+        "tenure=owner": -0.015,
+        "tenure=renter": 0.1
+      },
+      "economic": {
+        "all": -0.233,
+        "age=18-34": -0.3,
+        "age=35-54": -0.167,
+        "age=55+": -0.212,
+        "income=150k+": -0.233,
+        "income=75-150k": -0.082,
+        "tenure=owner": -0.015,
+        "tenure=renter": -0.286,
+        "income=<75k": -0.775
+      },
+      "neighborhood": {
+        "all": 0.033,
+        "age=18-34": 0.6,
+        "age=35-54": -0.19,
+        "age=55+": -0.212,
+        "income=150k+": -0.45,
+        "income=75-150k": 0.195,
+        "income=<75k": 0.125,
+        "tenure=owner": 0.485,
+        "tenure=renter": -0.095
+      },
+      "housing": {
+        "all": 0.1,
+        "age=18-34": 0.2,
+        "age=35-54": 0.042,
+        "income=75-150k": 0.354,
+        "income=<75k": -0.125,
+        "tenure=renter": 0.04
+      }
+    },
+    "ingredient_effects": {
+      "frame": {
+        "fairness": 0.1,
+        "local_control": 0.033,
+        "economic": -0.233,
+        "neighborhood": 0.033,
+        "housing": 0.1
+      },
+      "messenger": {
+        "local_host": 0.1,
+        "longtime_resident": 0.033,
+        "city_economist": -0.167,
+        "company": -0.3
+      },
+      "evidence": {
+        "story": 0.067,
+        "none": -0.056,
+        "comparison": -0.167
+      },
+      "ask": {
+        "amend": -0.083,
+        "study": 0.067
+      }
+    },
+    "persuadable_segments": [
+      {
+        "segment": "age=55+",
+        "best_candidate_id": "m01",
+        "best_lift": 0.7,
+        "baseline": 2.909,
+        "why": "Older respondents respond to the local-control framing; they are the least likely to see the message as a company talking point."
+      },
+      {
+        "segment": "tenure=owner",
+        "best_candidate_id": "m01",
+        "best_lift": 0.48,
+        "baseline": 2.545,
+        "why": "Owners are the least supportive at baseline but move almost as much as renters when the ask is to amend rather than reject."
+      },
+      {
+        "segment": "income=75-150k",
+        "best_candidate_id": "m02",
+        "best_lift": 0.41,
+        "baseline": 3.364,
+        "why": "Best message (m02) moves this segment by +0.41 vs control and its synthetic baseline is middling (3.4/5)."
+      }
+    ],
+    "top_objections": [
+      {
+        "theme": "Rent increases / housing affordability",
+        "share": 0.27,
+        "examples": [
+          "It doesn't address rent increases, which is what actually hurts me.",
+          "Nothing here convinces me rents will come down."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      },
+      {
+        "theme": "Noise and neighborhood disruption",
+        "share": 0.21,
+        "examples": [
+          "This ignores party houses and noisy neighbors.",
+          "I still worry about noise and strangers in my building."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m03",
+          "m04",
+          "m06"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      },
+      {
+        "theme": "Owners' property rights",
+        "share": 0.17,
+        "examples": [
+          "It's my property; the city shouldn't dictate how I use it.",
+          "Doesn't respect owners' property rights."
+        ],
+        "candidate_ids": [
+          "m01",
+          "m06"
+        ],
+        "note": "Reported as measured, including where it cuts against the company's position."
+      }
+    ],
+    "finalists": [
+      {
+        "candidate_id": "m05",
+        "text": "Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.",
+        "lift_overall": 0.1,
+        "worst_segment": "income=<75k",
+        "worst_segment_lift": -0.12,
+        "score": -0.025,
+        "credibility": 3.93,
+        "backfire_share": 0.067,
+        "why": "+0.10 overall vs control; weakest segment income=<75k at -0.12."
+      },
+      {
+        "candidate_id": "m01",
+        "text": "I've hosted in Denver for six years and I'm fine with inspections that keep guests safe. But a big fee jump hits people with one unit hardest. Council should phase in the new license fee.",
+        "lift_overall": 0.1,
+        "worst_segment": "age=18-34",
+        "worst_segment_lift": -0.25,
+        "score": -0.15,
+        "credibility": 3.27,
+        "backfire_share": 0.133,
+        "why": "+0.10 overall vs control; weakest segment age=18-34 at -0.25."
+      }
+    ],
+    "noise_floor": 0.067,
+    "confidence_note": "Confidence is limited. All respondents are synthetic (simulated), so only relative comparisons (message A vs message B vs control) are meaningful, not absolute support levels. Differences below the noise floor (measured as the gap between a message and its own paraphrase) are not reported. Segment cuts rest on small subsamples and are thin. Order and carryover effects are reduced by randomization, not eliminated. Real-person validation has not been run. The largest objection (small hosts losing mortgage income) is a substantive policy concern that no message fully answers; the amendment test in the next step addresses it directly.",
+    "synthetic": true,
+    "llm_mock": true
+  },
+  "improve": null,
+  "recruitment": null,
+  "brief": {
+    "alert_text": "ALERT: Denver, CO: Stricter short-term rental licensing and fee increase (vote in 35 days).\nWhat you can still do: Whether to prepare a fee-and-inspection comment letter now and which argument to lead with, versus waiting for the hearing..\nStrongest message (synthetic test, relative lift vs neutral control +0.10): \"Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.\"\nWeakest segment for it: income=<75k (-0.12).\nTop objections: Rent increases / housing affordability; Noise and neighborhood disruption; Owners' property rights.\nFindings come from synthetic respondents (simulations). Compare options relatively; do not read them as exact support percentages. Real-person validation has not been run.",
+    "deck_path": null,
+    "deck_status": "skipped",
+    "deck_spend_usdc": 0.0,
+    "dashboard": {
+      "headline": "ALERT: Denver, CO: Stricter short-term rental licensing and fee increase (vote in 35 days).",
+      "outcome": "light_research",
+      "finalists": [
+        {
+          "candidate_id": "m05",
+          "text": "Denver renters want to know that tighter rules on rentals will come with real action on housing. Council should study whether the primary-residence change adds homes for residents.",
+          "lift_overall": 0.1,
+          "worst_segment": "income=<75k",
+          "worst_segment_lift": -0.12,
+          "score": -0.025,
+          "credibility": 3.93,
+          "backfire_share": 0.067,
+          "why": "+0.10 overall vs control; weakest segment income=<75k at -0.12."
+        },
+        {
+          "candidate_id": "m01",
+          "text": "I've hosted in Denver for six years and I'm fine with inspections that keep guests safe. But a big fee jump hits people with one unit hardest. Council should phase in the new license fee.",
+          "lift_overall": 0.1,
+          "worst_segment": "age=18-34",
+          "worst_segment_lift": -0.25,
+          "score": -0.15,
+          "credibility": 3.27,
+          "backfire_share": 0.133,
+          "why": "+0.10 overall vs control; weakest segment age=18-34 at -0.25."
+        }
+      ],
+      "objections": [
+        {
+          "theme": "Rent increases / housing affordability",
+          "share": 0.27,
+          "examples": [
+            "It doesn't address rent increases, which is what actually hurts me.",
+            "Nothing here convinces me rents will come down."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m02",
+            "m03",
+            "m06"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        },
+        {
+          "theme": "Noise and neighborhood disruption",
+          "share": 0.21,
+          "examples": [
+            "This ignores party houses and noisy neighbors.",
+            "I still worry about noise and strangers in my building."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m03",
+            "m04",
+            "m06"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        },
+        {
+          "theme": "Owners' property rights",
+          "share": 0.17,
+          "examples": [
+            "It's my property; the city shouldn't dictate how I use it.",
+            "Doesn't respect owners' property rights."
+          ],
+          "candidate_ids": [
+            "m01",
+            "m06"
+          ],
+          "note": "Reported as measured, including where it cuts against the company's position."
+        }
+      ],
+      "recommendation": {},
+      "spend_usdc": 0.0,
+      "synthetic_note": "Findings come from synthetic respondents (simulations). Compare options relatively; do not read them as exact support percentages. Real-person validation has not been run."
+    },
+    "synthetic": true
+  },
+  "mock_mode": true,
+  "llm_mock": true,
+  "created_at": "2026-12-02T06:33:29.606789+00:00",
+  "spend_usdc": 0.0,
+  "events": [
+    {
+      "step": "triage",
+      "kind": "decision",
+      "message": "Denver, CO: light research ($1.10): Meaningful footprint (~1,100 listings) and a published draft, but the hearing is 35 days out and the rule is a cost increase, not a cap. A light run (demographics plus one small survey round, ~$1.10) tells us which argument to lead with and whether to escalate, while leaving budget for Austin.",
+      "ts": "2026-12-02T06:33:29.606792+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Research started for Denver, CO (light mode, budget $1.10)",
+      "ts": "2026-12-02T06:33:29.606802+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "demographics: MOCK_MODE on, returning fake result (free)",
+      "ts": "2026-12-02T06:33:29.606865+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Defined 8 segments (tenure, age, income) from demographics (population 10,659)",
+      "ts": "2026-12-02T06:33:29.607043+00:00",
+      "data": {
+        "segments": [
+          {
+            "key": "tenure=renter",
+            "dimension": "tenure",
+            "value": "renter",
+            "label": "tenure: renter",
+            "share": 0.6,
+            "source": "assumed prior",
+            "assumptions": [
+              "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+            ]
+          },
+          {
+            "key": "tenure=owner",
+            "dimension": "tenure",
+            "value": "owner",
+            "label": "tenure: owner",
+            "share": 0.4,
+            "source": "assumed prior",
+            "assumptions": [
+              "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate."
+            ]
+          },
+          {
+            "key": "age=18-34",
+            "dimension": "age",
+            "value": "18-34",
+            "label": "age: 18-34",
+            "share": 0.372,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "age=35-54",
+            "dimension": "age",
+            "value": "35-54",
+            "label": "age: 35-54",
+            "share": 0.343,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "age=55+",
+            "dimension": "age",
+            "value": "55+",
+            "label": "age: 55+",
+            "share": 0.285,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Age shares are of adults 18+ (under-18 excluded); the 18-34 band is built from the 18-24 and 25-34 Census buckets."
+            ]
+          },
+          {
+            "key": "income=<75k",
+            "dimension": "income",
+            "value": "<75k",
+            "label": "income: <75k",
+            "share": 0.259,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          },
+          {
+            "key": "income=75-150k",
+            "dimension": "income",
+            "value": "75-150k",
+            "label": "income: 75-150k",
+            "share": 0.275,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          },
+          {
+            "key": "income=150k+",
+            "dimension": "income",
+            "value": "150k+",
+            "label": "income: 150k+",
+            "share": 0.466,
+            "source": "census (ACS 5-year)",
+            "assumptions": [
+              "Income shares are of households, not people; they are applied to respondents as a rough prior."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "research",
+      "kind": "warning",
+      "message": "Tenure (renter/owner) is not in the demographics payload; assumed 60% renters / 40% owners as a prior for a dense urban area. Treat tenure shares as approximate.",
+      "ts": "2026-12-02T06:33:29.607046+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Generated 6 candidate messages across the grid + 3 anchors (control, negative control, paraphrase)",
+      "ts": "2026-12-02T06:33:29.607814+00:00",
+      "data": {
+        "dims_used": {
+          "frame": [
+            "economic",
+            "fairness",
+            "housing",
+            "local_control",
+            "neighborhood"
+          ],
+          "messenger": [
+            "city_economist",
+            "company",
+            "local_host",
+            "longtime_resident"
+          ],
+          "evidence": [
+            "comparison",
+            "none",
+            "story"
+          ],
+          "ask": [
+            "amend",
+            "study"
+          ]
+        }
+      }
+    },
+    {
+      "step": "research",
+      "kind": "decision",
+      "message": "Claude decided to test frames economic, fairness, housing, local_control, neighborhood and messengers city_economist, company, local_host, longtime_resident because a sampled grid lets us attribute lift to ingredients, not just whole messages",
+      "ts": "2026-12-02T06:33:29.607818+00:00",
+      "data": {
+        "dims_used": {
+          "frame": [
+            "economic",
+            "fairness",
+            "housing",
+            "local_control",
+            "neighborhood"
+          ],
+          "messenger": [
+            "city_economist",
+            "company",
+            "local_host",
+            "longtime_resident"
+          ],
+          "evidence": [
+            "comparison",
+            "none",
+            "story"
+          ],
+          "ask": [
+            "amend",
+            "study"
+          ]
+        }
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Red-team: 6 messages kept, 0 refused, 0 revised",
+      "ts": "2026-12-02T06:33:29.608011+00:00",
+      "data": {
+        "refused": []
+      }
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Round 1: running survey on 9 messages with 40 synthetic respondents",
+      "ts": "2026-12-02T06:33:29.608025+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "MOCK_MODE: simulating 40 synthetic respondents (no Flashpoint call, $0.00)",
+      "ts": "2026-12-02T06:33:29.608029+00:00"
+    },
+    {
+      "step": "research",
+      "kind": "progress",
+      "message": "Top objections: Rent increases / housing affordability (27%); Noise and neighborhood disruption (21%); Owners' property rights (17%)",
+      "ts": "2026-12-02T06:33:29.610209+00:00",
+      "data": {
+        "objections": [
+          {
+            "theme": "Rent increases / housing affordability",
+            "share": 0.27,
+            "examples": [
+              "It doesn't address rent increases, which is what actually hurts me.",
+              "Nothing here convinces me rents will come down."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m02",
+              "m03",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Noise and neighborhood disruption",
+            "share": 0.21,
+            "examples": [
+              "This ignores party houses and noisy neighbors.",
+              "I still worry about noise and strangers in my building."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m03",
+              "m04",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Owners' property rights",
+            "share": 0.17,
+            "examples": [
+              "It's my property; the city shouldn't dictate how I use it.",
+              "Doesn't respect owners' property rights."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Fairness to small hosts",
+            "share": 0.15,
+            "examples": [
+              "Treats a family renting a spare unit like a big operator.",
+              "Doesn't distinguish small local hosts from investors."
+            ],
+            "candidate_ids": [
+              "m01",
+              "m06"
+            ]
+          },
+          {
+            "theme": "Enforcement cost and feasibility",
+            "share": 0.12,
+            "examples": [
+              "Who is going to enforce this, and at what cost to taxpayers?",
+              "The city can't even enforce current rules."
+            ],
+            "candidate_ids": [
+              "m03",
+              "m04"
+            ]
+          },
+          {
+            "theme": "Worker housing",
+            "share": 0.08,
+            "examples": [
+              "Where do local workers live? This doesn't touch that.",
+              "Doesn't explain how it helps workers afford housing."
+            ],
+            "candidate_ids": [
+              "m02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "research",
+      "kind": "spend",
+      "message": "Round 1 spend: $0.00 (mock)",
+      "ts": "2026-12-02T06:33:29.610216+00:00",
+      "data": {
+        "round": 1,
+        "spend_usdc": 0.0
+      }
+    },
+    {
+      "step": "research",
+      "kind": "result",
+      "message": "Research complete: 1 round(s), 0 messages refused, spend $0.00 (synthetic respondents)",
+      "ts": "2026-12-02T06:33:29.610220+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "progress",
+      "message": "Analyzing round results (computing lifts by frame and segment)",
+      "ts": "2026-12-02T06:33:29.610236+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "result",
+      "message": "Ingredients with the highest mean lift: frame=fairness (+0.10), messenger=local_host (+0.10), evidence=story (+0.07), ask=study (+0.07)",
+      "ts": "2026-12-02T06:33:29.610430+00:00"
+    },
+    {
+      "step": "analyze",
+      "kind": "decision",
+      "message": "Claude decided to promote m05 because +0.10 overall vs control; weakest segment income=<75k at -0.12.",
+      "ts": "2026-12-02T06:33:29.610433+00:00",
+      "data": {
+        "candidate_id": "m05"
+      }
+    },
+    {
+      "step": "analyze",
+      "kind": "decision",
+      "message": "Claude decided to promote m01 because +0.10 overall vs control; weakest segment age=18-34 at -0.25.",
+      "ts": "2026-12-02T06:33:29.610435+00:00",
+      "data": {
+        "candidate_id": "m01"
+      }
+    },
+    {
+      "step": "analyze",
+      "kind": "result",
+      "message": "Top objection: Rent increases / housing affordability (27% of respondents)",
+      "ts": "2026-12-02T06:33:29.610437+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "progress",
+      "message": "Writing the brief for Denver, CO",
+      "ts": "2026-12-02T06:33:29.610447+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "warning",
+      "message": "python-pptx not installed: wrote a Markdown deck fallback at deck_denver-str-licensing.md (status skipped)",
+      "ts": "2026-12-02T06:33:29.610661+00:00"
+    },
+    {
+      "step": "brief",
+      "kind": "result",
+      "message": "Brief ready (deck: skipped)",
+      "ts": "2026-12-02T06:33:29.610668+00:00"
+    }
+  ],
+  "saved_at": "2026-12-02T06:33:29.610674+00:00"
+}
