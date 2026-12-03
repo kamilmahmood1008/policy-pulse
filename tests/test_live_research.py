@@ -147,6 +147,22 @@ def test_fresh_checkout_seeds_live_from_committed_sweep():
             store.DB_PATH = old_db
 
 
+def test_fresh_demo_opens_on_dec2_and_reset_returns_to_dec1():
+    import os
+    with temp_results():
+        os.environ["PP_START_DAY2"] = "1"
+        try:
+            assert agent.ensure_demo_started()
+            assert agent.current_as_of() == "2026-12-02"
+            austin = next(r for r in agent.portfolio_risk() if r["item_id"] == "austin-str-cap")
+            assert austin["tier"] == "Critical" and agent.load_city_run("austin-str-cap")["analysis"]
+            assert not agent.ensure_demo_started()                          # once only
+            agent.reset_demo()
+            assert not agent.ensure_demo_started() and agent.current_as_of() == "2026-12-01"
+        finally:
+            os.environ["PP_START_DAY2"] = "0"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

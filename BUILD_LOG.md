@@ -109,3 +109,6 @@ Running log of the unattended build. Newest entries at the bottom. Read this fir
 
 ## 2026-12-03 — Committed live sweep for hosted demos
 - `demo/live_seed/` holds the real Dec 2–3 sweep (latest.json, alerts.json, state.json, signals.sqlite: 197 public Legistar/news documents, no emails; plus the researched Nashville outreach draft, role only). `agent.seed_live_if_empty()` copies it into results/live/ and data/live/ on a fresh checkout, so a hosted app opens on the real map (Nashville green, outreach card, San Diego investigable) instead of "No sweep yet". Later sweeps build on it. Tests set PP_SEED_LIVE=0. Test: test_live_research::test_fresh_checkout_seeds_live_from_committed_sweep.
+
+## 2026-12-03 — Hosted demo opens on Dec 2
+- `agent.ensure_demo_started()` (called once per session from `init_state`): on a fresh checkout in mock mode (no saved clock, never reset) it runs `start_on_vote_morning()`: reset, advance to Dec 2, finish the auto-investigations, so Austin opens Critical (80) and researched. Reset demo still returns to Dec 1 (its marker stops the auto-start). Tests set PP_START_DAY2=0. Verified on a fresh clone (first load ~1.3 s). Test: test_live_research::test_fresh_demo_opens_on_dec2_and_reset_returns_to_dec1.

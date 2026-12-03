@@ -233,6 +233,30 @@ def advance_time(days: int = 1, emit: Emit = noop_emit) -> dict:
     return {"as_of": new_as_of, "risk": risk, "alerts": new, "fired": fired, "triage": triage}
 
 
+def start_on_vote_morning() -> dict:
+    """Reset, advance to Dec 2 (Austin's cap lands on the agenda and turns Critical) and finish the investigations
+    the alerts ask for. Mock mode: $0. Returns the triage."""
+    reset_demo()
+    out = advance_time(1)
+    for a in list_alerts():
+        if a.get("status") == "auto_investigate":
+            update_alert(a["id"], status="investigating")
+            run_city(a["item_id"], triage=out["triage"])
+    return out["triage"]
+
+
+def ensure_demo_started() -> bool:
+    """A fresh checkout (e.g. the hosted demo) opens on the morning Austin turns Critical, already researched,
+    instead of the quiet Dec 1 start. Runs once: after it, or after any Reset demo, the saved clock is kept.
+    Off with PP_START_DAY2=0 (tests) or outside mock mode."""
+    if os.getenv("PP_START_DAY2", "1") == "0" or not fp.is_mock_mode():
+        return False
+    if learn.STATE_FILE.exists() or learn.load_reset_at():
+        return False
+    start_on_vote_morning()
+    return True
+
+
 def reset_demo() -> None:
     """Fresh demo: clear simulated time (results/state.json), the saved triage and the in-process watch
     cache. Saved city runs are kept (they may contain paid research); the next run_triage starts clean."""

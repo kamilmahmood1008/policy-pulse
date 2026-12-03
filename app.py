@@ -393,6 +393,13 @@ def fixture_feed() -> list[dict]:
 
 def init_state() -> None:
     ss = st.session_state
+    if agent is not None and hasattr(agent, "ensure_demo_started") and "started" not in ss:
+        ss["started"] = True
+        try:
+            with st.spinner("Starting the demo on Dec 2: Austin's cap is on the agenda; the agent is researching it..."):
+                agent.ensure_demo_started()
+        except Exception:  # noqa: BLE001 - the demo still opens on Dec 1
+            pass
     for k, v in (("notices", []), ("triage", None), ("feed", None), ("runs", {}), ("fired", []),
                  ("triage_source", None), ("used_fixture", agent is None), ("mode", ui_live.LIVE if live_enabled() else ui_live.SCENARIO)):
         ss.setdefault(k, v)
