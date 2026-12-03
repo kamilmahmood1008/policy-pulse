@@ -148,14 +148,15 @@ def trace(run: dict, item: dict, risk_row: dict | None) -> list[dict]:
     verdicts = [v.get("verdict") for v in res.get("redteam") or [] if v.get("candidate_id") in {c["id"] for c in drafted}]
     n_revised = sum(1 for v in verdicts if v == "revise")
     steps.append({"title": "Drafted messages",
-                  "headline": f"{len(drafted)} messages across frames and messengers, plus 3 reference messages",
+                  "headline": f"{len(drafted) + len(refused)} messages across frames and messengers, "
+                              "plus 3 reference messages",
                   "detail": ["Reference messages: a neutral description (defines zero), a deliberately weak "
                              "message (should backfire) and a reworded copy (measures noise)."]
                   + [f"{c['id']}: {_short(c.get('text', ''), 120)}" for c in drafted[:6]]
                   + ([f"…and {len(drafted) - 6} more"] if len(drafted) > 6 else [])})
     steps.append({"title": "Red-teamed for truthfulness",
                   "headline": f"{len(refused)} refused for misstating the policy, {n_revised} revised, "
-                              f"{max(0, len(drafted) - len(refused))} kept",
+                              f"{len(drafted)} kept",
                   "detail": [f"Refused “{_short(r.get('text', ''), 110)}”: {_short(r.get('reason', ''), 160)}"
                              for r in refused]})
 
@@ -169,7 +170,7 @@ def trace(run: dict, item: dict, risk_row: dict | None) -> list[dict]:
             promoted = [c for c in ids if c in r1]
             new = [c for c in ids if c not in r1]
             title = "Refined the best messages"
-            head = (f"Rewrote {', '.join(promoted)} against the top objections into {len(new)} new variants; "
+            head = (f"Rewrote the top {len(promoted)} messages against the top objections into {len(new)} new variants; "
                     f"re-tested on {rd.get('n')} respondents")
         best = sorted(((cid, v.get("lift_overall", 0)) for cid, v in (rd.get("results") or {}).items()
                        if cid not in ANCHORS), key=lambda x: -x[1])[:3]

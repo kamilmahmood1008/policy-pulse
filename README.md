@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 ### 1. Watch
-- Sweeps 8 real markets on a schedule (every 4 hours by default): council records through the Legistar API for Austin, Denver and Nashville, and local news for all 8.
+- Sweeps 8 real markets on a schedule (`sweep.py --loop`, every 4 hours by default; the hosted demo shows a saved sweep from Dec 2–3): council records through the Legistar API for Austin, Denver and Nashville, and local news for all 8.
 - Filters out noise in code before any AI runs: other cities with the same name, national stories, unrelated "rental" news.
 - Claude Haiku labels each remaining document: is it relevant, is it restrictive or permissive, and what stage is it at (floated, drafted, on the agenda, passed). A full sweep of 81 documents costs about half a cent.
 - Stores every document once in a local database, so the agent knows what is new since the last sweep and can track how much news a market normally gets.
@@ -77,7 +77,7 @@ A messaging funnel on Flashpoint's synthetic panel, designed so that its differe
 - A person edits and approves. Approved messages go to a local outbox; real sending needs an official address, mail settings and counsel's sign-off.
 - Markets with good news show as **green** on the live map, with the details on hover.
 
-The same loop runs on any market the live sweep finds: one click on **Investigate**, or automatically when a market reaches High risk (automatic runs are free simulations; real spend always waits for approval).
+The same loop runs on any live market with a short-term rental proposal or rule on record: one click on **Investigate**, or automatically when a market reaches High risk (automatic runs are free simulations; real spend always waits for approval).
 
 ## What makes it different
 
@@ -106,7 +106,7 @@ Any organisation whose business or mission depends on decisions made in many loc
 | Trade associations | The same signals across all members' markets, with one shared evidence base |
 | Advocacy groups and nonprofits | Tenant protections, transit, public health: which truthful message builds support before a vote |
 
-Adding a market is a configuration entry; any city that publishes through Legistar works the same way.
+Adding a market takes three configuration entries (`sources.json` for sources, `company_profile.json` for revenue exposure, `config.CITY_ZIP` for demographics); any city that publishes through Legistar works the same way.
 
 ## Flashpoint tools used
 
@@ -123,7 +123,9 @@ Every response is cached by request, so nothing is paid for twice. A failed call
 
 ## Try it
 
-**Hosted:** [policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app](https://policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app/). It runs in mock mode, so no clicks spend money. Live opens on a real sweep from Dec 2–3, 2026; Scenario opens on Dec 2, the morning Austin turns Critical.
+**Hosted:** [policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app](https://policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app/). It runs in mock mode, so no clicks spend money. Live opens on a real sweep from Dec 2–3, 2026 (**Sweep now** is off on the shared hosted app); Scenario opens on Dec 2, the morning Austin turns Critical.
+
+**Real vs simulated.** Live mode reads real Legistar records and news. Scenario mode's proposals, dates and the company (Hosthaven) are fictional, and its results come from a local simulated panel. A real Flashpoint synthetic run for Austin is saved in `results/real/`. The real-people cohort was quoted on Flashpoint (40 Texas adults) but not launched.
 
 **Locally** (free by default):
 
@@ -132,15 +134,15 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app.py
 ```
 
-- **Live** tab: the 8-market map (Nashville in green), the outreach card, and **Investigate** on any market.
-- **Scenario** tab: click **Advance 1 day**. Austin turns Critical, the agent researches it on its own, and the recommendation and real-people approval card appear.
+- **Live** tab: the 8-market map (Nashville in green), the outreach card, and **Investigate** on Austin, Nashville and San Diego (the markets with a short-term rental proposal or rule on record).
+- **Scenario** tab: opens on Dec 2 with Austin already Critical and researched. To watch it happen, open the sidebar, click **Reset demo** (back to Dec 1), then **Advance 1 day**: Austin turns Critical, the agent researches it on its own, and the recommendation and real-people approval card appear. The hosted app's clock is shared by all visitors; if it shows a later date, click **Reset demo**.
 
 Optional settings in `.env` (see `.env.example`):
 
 | Setting | Effect |
 |---|---|
 | `LLM_MOCK=0` + `ANTHROPIC_API_KEY` | Real Claude calls (Sonnet for reasoning, Haiku for labels) |
-| `CLASSIFY_LLM=1` | Haiku labels in live sweeps (about $0.005 a sweep) |
+| `CLASSIFY_LLM=1` | Haiku labels in live sweeps even with canned research (on by default when `LLM_MOCK=0`; about $0.005 for a first full sweep, less after) |
 | `MOCK_MODE=0 ALLOW_PAID=1` + wallet | Real paid Flashpoint calls, under the ceiling in `config.py` |
 
 Tests: `bash scripts/run_tests.sh` (20 test files plus a secret scan).

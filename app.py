@@ -510,8 +510,10 @@ def top_bar(run: dict | None, live: bool = False) -> None:
                 chips.append(chip(pretty_date(agent.current_as_of()), "acc"))
             except Exception:  # noqa: BLE001
                 pass
-    c1, c2, c3 = st.columns([2.2, 3, 4], vertical_alignment="center")
-    c1.markdown("<div class='pp-brand-lg'>Policy <b>Pulse</b></div>", unsafe_allow_html=True)
+    c1, c2, c3 = st.columns([3.6, 3.4, 2], vertical_alignment="center")
+    c1.markdown("<div class='pp-brand-lg'>Policy <b>Pulse</b></div>"
+                "<div class='pp-cap' style='margin-top:.15rem'>Watches city councils, tests arguments on a "
+                "synthetic panel, and recommends what to say before the vote.</div>", unsafe_allow_html=True)
     with c2:
         if live_enabled():
             mode_toggle()
@@ -644,6 +646,8 @@ def headline(item: dict) -> str:
     title = title[:1].lower() + title[1:] if title else title
     days = item.get("days_to_vote")
     hearing = "hearing" in str(g(item, "proposal", "status", default="")).lower()
+    if isinstance(days, int) and days < 0:
+        return f"{city}: the {'hearing' if hearing else 'vote'} on the {title} was {ui_v2.when_text(days)}"
     if isinstance(days, int):
         verb = f"has a hearing in {days} days" if hearing else f"votes in {days} day{'s' if days != 1 else ''}"
         return f"{city} {verb} on the {title}"
@@ -897,7 +901,7 @@ def market_cards(risk: list[dict]) -> None:
             with col:
                 _card(r, featured=True)
     if rest:
-        st.markdown("<div class='pp-group'>Watching</div>", unsafe_allow_html=True)
+        st.markdown("<div class='pp-group'>Other markets</div>", unsafe_allow_html=True)
         per_row = 4
         for i in range(0, len(rest), per_row):
             cols = st.columns(per_row)
@@ -937,8 +941,12 @@ def _alert_row(item_id: str | None, group: list[dict]) -> None:
     note = title + (f" · vote {_short_date(vote)}" + (f" ({ui_v2.when_text(days)})" if isinstance(days, int) else "")
                     if vote else "")
     types = {a.get("type") for a in group}
-    changes = ([f"Risk rose to {r.get('tier')} ({r.get('score')})"] if "tier_change" in types and r else []) \
+    moved = "rose to" if (r.get("delta") or 0) > 0 else "fell to" if (r.get("delta") or 0) < 0 else "now"
+    changes = ([f"Risk {moved} {r.get('tier')} ({r.get('score')})"] if "tier_change" in types and r else []) \
         + (["recommendation and action plan ready"] if "research_ready" in types else [])
+    if not changes:   # say what the agent decided, e.g. "No research spend: the stakes are small here"
+        do = next((a.get("do_now") for a in group if a.get("do_now")), "")
+        changes = [do.split(". ")[0].rstrip(".")] if do else []
     if changes:
         changes[0] = changes[0][:1].upper() + changes[0][1:]
     label, cls = _alert_status(group)
@@ -1147,7 +1155,7 @@ def _short_date(iso) -> str:
         d = datetime.strptime(str(iso)[:10], "%Y-%m-%d")
         return f"{d:%b} {d.day}"
     except Exception:  # noqa: BLE001
-        return "Anytime"
+        return ""
 
 
 def recommendations(item_id: str, run: dict) -> None:
@@ -1177,10 +1185,12 @@ def recommendations(item_id: str, run: dict) -> None:
                  "(simulated people: compare options, don't read the numbers as polls).</div></div>")
 
     # 2. lead message + fallback
-    where = " · ".join(f"{ui_market.CHANNEL.get(e.get('kind'), e.get('title', '')).capitalize()} ({_short_date(e.get('when'))})"
+    where = " · ".join(ui_market.CHANNEL.get(e.get('kind'), e.get('title', '')).capitalize()
+                       + (f" ({_short_date(e.get('when'))})" if _short_date(e.get('when')) else "")
                        for e in ui_market.channels(eps)) or "Public comment and meetings"
     best = top[0] if top else None
-    result = (f"<b>{esc(rec.get('lift_label', ''))}</b> support vs a neutral description of the proposal; "
+    result = (f"<b>{esc(rec.get('lift_label', ''))}</b> support (1–5 scale, synthetic panel) vs a neutral "
+              "description of the proposal; "
               f"best of {n_tested} tested" + (f"; strongest with {esc(best['label'].lower())} "
                                               f"({esc(ui.pts(best['best_lift']))})" if best else "") + ".")
     msg = (f"<div class='pp-panel pp-flex'><div class='pp-label'>Lead message</div>"
@@ -1492,12 +1502,21 @@ def _open_market(item_id: str) -> None:
     st.session_state["live_open"] = item_id
 
 
+def is_hosted() -> bool:
+    """Streamlit Community Cloud (shared by every visitor) or PP_HOSTED=1."""
+    return os.getenv("PP_HOSTED") == "1" or str(Path(__file__).resolve()).startswith("/mount/src/")
+
+
 def sweep_button(key: str, latest: dict | None) -> None:
     snap = bool(st.session_state.get("use_snapshot"))
     wait = ui_live.wait_minutes((latest or {}).get("sweep"))
-    st.button("Sweep now", key=key, type="primary", on_click=_queue_sweep, disabled=snap or wait > 0,
+    hosted = is_hosted()
+    st.button("Sweep now", key=key, type="primary", on_click=_queue_sweep, disabled=hosted or snap or wait > 0,
               width="stretch")
-    if snap:
+    if hosted:
+        cap("Sweeps are off on the shared hosted app, so every visitor sees the same real sweep. "
+            "Run the app locally to sweep.")
+    elif snap:
         cap("Turn off Use snapshot to sweep.")
     elif wait:
         cap(f"Next sweep available in {wait} min.")
@@ -1518,7 +1537,11 @@ def run_sweep_now() -> None:
 def live_indicator(sweep: dict, n_markets: int, snapshot: bool = False) -> str:
     """'Live' status card: what is being watched, when it last checked and that checks run on a schedule."""
     last = ui_live.relative_time(sweep.get("finished"))
-    dot = "<span class='pp-live-dot'></span>" if not snapshot else "<span class='pp-live-dot off'></span>"
+    age = ui_live._minutes_since(sweep.get("finished"))
+    stale = age is not None and age > 8 * 60
+    if stale:
+        last += " (" + ui_live.computed_at(sweep.get("finished")).replace("computed from public sources at", "sweep of") + ")"
+    dot = "<span class='pp-live-dot'></span>" if not (snapshot or stale) else "<span class='pp-live-dot off'></span>"
     head = "Live monitoring" if not snapshot else "Saved snapshot"
     return (f"<div class='pp-live'><div class='pp-live-h'>{dot}{head}</div>"
             f"<div class='pp-live-n'>{n_markets} markets</div>"
@@ -1608,7 +1631,8 @@ def live_investigate_controls(item: dict, r: dict) -> None:
     if run and run.get("analysis"):
         st.button("Open the research", key=f"liveopen_{iid}", on_click=_live_open_research, args=(iid, False),
                   type="primary")
-        cap(f"The agent researched {what}. Saved {pretty_date(run.get('saved_at'))}.")
+        cap(f"The agent researched {what}."
+            + (f" Saved {ui_live.relative_time(run.get('saved_at'))}." if run.get("saved_at") else ""))
         return
     try:
         fi = agent.live_feed_item(item)
@@ -1623,7 +1647,8 @@ def live_investigate_controls(item: dict, r: dict) -> None:
     st.button("Investigate" + (" (simulated, $0)" if is_mock() else f" (up to ${alloc['approved_usdc']:.2f})"),
               key=f"liveinv_{iid}", type="primary", disabled=not ok,
               on_click=_live_open_research, args=(iid, True))
-    cap(f"Runs the same agent loop as Scenario mode on {what}. {alloc['justification']}")
+    cap(f"Runs the same agent loop as Scenario mode on {what}. {alloc['justification']}"
+        + (" In paid mode this is one Flashpoint survey round (about $1.60)." if is_mock() else ""))
 
 
 def live_research_section(items: dict, risk: list[dict]) -> None:
@@ -1655,8 +1680,8 @@ def live_research_section(items: dict, risk: list[dict]) -> None:
             + (f" ({esc(pretty_date(src.get('published')))})" if src.get("published") else "")
             + f" · risk index {r.get('score', '?')} ({esc(r.get('tier', '?'))}) · "
             + esc(g(run, "allocation", "outcome", default="").replace("_", " "))
-            + (" · simulated run, $0" if run.get("mock_mode") else f" · spent {money(run.get('spend_usdc'))}")
-            + (" · canned AI text (LLM_MOCK)" if run.get("llm_mock") else "") + "</div>",
+            + (" · simulated run ($0)" if run.get("mock_mode") else f" · spent {money(run.get('spend_usdc'))}")
+            + (" · AI text pre-written (offline mode)" if run.get("llm_mock") else "") + "</div>",
             unsafe_allow_html=True)
     ss.setdefault("live_feed_items", {}).setdefault(iid, run.get("watch_item") or {})
     recommendations(iid, run)
@@ -1708,13 +1733,16 @@ def outreach_section(risk: list[dict]) -> None:
         return
     opps = om.opportunities(risk)
     records = [om.load(o["market"]) or om.prepare(o) for o in opps]
-    st.markdown("<div class='pp-sec'>Recommendations · proactive outreach</div>", unsafe_allow_html=True)
+    st.markdown("<div class='pp-sec'>Good news · thank-you outreach</div>", unsafe_allow_html=True)
     if not records:
         cap("No outreach recommended: no low-risk market passed a favourable short-term rental action in the last year.")
         return
-    cap("Quiet markets are where relationships get built. When one passes something that works for hosts and "
+    st.markdown("<div class='pp-cap'>" + esc(
+        "Quiet markets are where relationships get built. When one passes something that works for hosts and "
         "neighbours, the agent finds who acted in the public record and drafts a short, disclosed thank-you. "
-        f"Nothing is sent without approval. Rules: {om.PRINCIPLES_DOC}.")
+        "Nothing is sent without approval.")
+        + " <a href='https://github.com/kamilmahmood1008/policy-pulse/blob/main/" + esc(om.PRINCIPLES_DOC)
+        + "' target='_blank'>Outreach principles</a>.</div>", unsafe_allow_html=True)
     for o in records:
         outreach_card(om, o)
     if st.session_state.pop("pp_o_flash", None):
@@ -1820,12 +1848,12 @@ def live_page() -> None:
         with st.container(height=470 if len(alerts) > 2 else "content", border=False):
             for a in alerts[:12]:
                 live_alert_card(a)
-    live_research_section(items, risk)
     outreach_section(risk)
     st.markdown("<div class='pp-sec'>Markets and sources</div>", unsafe_allow_html=True)
     for r in risk:
         if r["item_id"] in items:
             live_market(items[r["item_id"]], r, sweep)
+    live_research_section(items, risk)
 
 
 # --------------------------------------------------------------------------- #
@@ -1859,7 +1887,9 @@ def constituency_section(item_id: str, run: dict) -> None:
                             unsafe_allow_html=True)
                 with st.popover("Best message", width="stretch"):
                     st.markdown(c["best_message"])
-                    cap(f"Top concern ({c['concern_basis']}): {c['top_concern']}")
+                    basis = "all respondents" if str(c.get("concern_basis", "")).startswith("overall") \
+                        else c.get("concern_basis", "")
+                    cap(f"Top concern ({basis}): {c['top_concern']}")
 
 
 def entrypoints_section(item_id: str, run: dict) -> None:
@@ -2141,7 +2171,8 @@ def detail_section(item_id: str, run: dict, cls: str = "pp-sec") -> None:
             st.download_button("Download deck (.pptx)", Path(dp).read_bytes(), file_name=Path(dp).name,
                                key="dl_deck")
         else:
-            cap(f"Deck status: {b.get('deck_status', 'not generated')}. No .pptx file is available for this run.")
+            cap("The .pptx deck is generated by Flashpoint's presentation tool in paid mode ($0.25). "
+                "This run includes the deck outline.")
             md = RESULTS / f"deck_{item_id}.md"
             if md.exists():
                 st.download_button("Download deck outline (Markdown)", md.read_bytes(), file_name=md.name,
@@ -2259,7 +2290,7 @@ def sidebar(run: dict | None) -> None:
                     ss["runs"] = {}
                     st.rerun()
             st.markdown("---")
-        if st.button("Simulate time passing", key="advance_btn"):
+        if (not V2_UI or agent is None) and st.button("Simulate time passing", key="advance_btn"):
             if agent is None or not hasattr(agent, "apply_later_events"):
                 st.warning("Time simulation is not available without the agent (sample data mode).")
             else:

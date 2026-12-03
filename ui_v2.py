@@ -213,4 +213,6 @@ def when_text(days: int | None) -> str:
         return "no fixed date"
     if days == 0:
         return "today"
+    if days < 0:
+        return "yesterday" if days == -1 else f"{-days} days ago"
     return "tomorrow" if days == 1 else f"in {days} days"

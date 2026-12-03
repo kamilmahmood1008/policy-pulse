@@ -139,7 +139,9 @@ def _drivers(item: dict, f: dict, comp: dict, days, sig: dict, city_prof: dict) 
         "stage": {"on_agenda": "on a council agenda", "hearing_scheduled": "hearing scheduled",
                   "drafted": "draft text circulating", "floated": "only floated, no text"}.get(
                       prop.get("stage", ""), "stage unknown"),
-        "timing": "no vote date" if days is None else f"vote in {days} day{'s' if days != 1 else ''}",
+        "timing": ("no vote date" if days is None
+                   else f"vote was {-days} day{'s' if days != -1 else ''} ago" if days < 0
+                   else f"vote in {days} day{'s' if days != 1 else ''}"),
         "momentum": (f"social {float((sig.get('social') or {}).get('volume_multiple') or 1.0):.1f}x normal, "
                      f"{int((sig.get('news') or {}).get('count') or 0)} news stories"),
     }

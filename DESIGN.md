@@ -1,5 +1,7 @@
 # Policy Pulse: Design Decisions
 
+> Running record from the Dec 1–2 build. Since then, Live mode (real Legistar and news sweeps), the real-people approval card and outreach were built; where this file says "mock feed only" or "planned", [README.md](README.md) describes the current system.
+
 Running record of big-picture design decisions. CLAUDE.md holds the stack, budget and security rules; this file holds the *why* and the agent's shape. Last updated 2026-12-02 (v2: risk map, alerts, constituencies, entry points; see section 9).
 
 Status key: **DECIDED**, **OPEN**, **UNVERIFIED** (an assumption to check against Flashpoint docs).
