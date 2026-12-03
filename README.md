@@ -4,7 +4,7 @@
 
 Built for the Flashpoint AI Hackathon, Amherst College, December 2026.
 
-**[Live demo](LINK_TBD)** · **[3-minute video](LINK_TBD)** · [Design notes](DESIGN.md) · [Outreach principles](docs/AGENT_OUTREACH_PRINCIPLES.md)
+**[Live demo](https://policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app/)** · **[3-minute video](LINK_TBD)** · [Design notes](DESIGN.md) · [Outreach principles](docs/AGENT_OUTREACH_PRINCIPLES.md)
 
 ---
 
@@ -123,7 +123,7 @@ Every response is cached by request, so nothing is paid for twice. A failed call
 
 ## Try it
 
-**Hosted:** [LINK_TBD](LINK_TBD). It runs in mock mode, so no clicks spend money. It opens on a real sweep from Dec 2–3, 2026.
+**Hosted:** [policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app](https://policy-pulse-kvdg7b5qyd2nkdwms6unow.streamlit.app/). It runs in mock mode, so no clicks spend money. Live opens on a real sweep from Dec 2–3, 2026; Scenario opens on Dec 2, the morning Austin turns Critical.
 
 **Locally** (free by default):
 
