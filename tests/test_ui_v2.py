@@ -126,8 +126,8 @@ def test_live_mode_and_back():
         t = texts(at)
         assert "Live monitoring" in t and "Last check" in t and "triage index, not a probability" in t
         assert "Live mode: real public sources" not in t and "Real public sources" not in t
-        assert "](https://" in t and "Social: not monitored" in t and ui_live.NO_RESEARCH in t
-        assert "keyword-classified" in t and "Simulated date" not in t and "simulated signals" not in t
+        assert "](https://" in t and ui_live.NO_RESEARCH in t
+        assert "Simulated date" not in t and "simulated signals" not in t
         assert not {"advance_main_btn", "advance_day_btn", "reset_btn"} & keys(at)
         assert all(b.disabled for b in at.button if str(b.key).startswith("liveinv_"))
         assert any(str(b.key).startswith("mkt_") for b in at.button)         # alert -> Open market

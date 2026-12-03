@@ -1590,10 +1590,6 @@ def live_market(item: dict, r: dict, sweep: dict) -> None:
         prop, lead = item.get("proposal") or {}, item.get("lead")
         st.markdown(f"**{ui_live.md_escape(prop.get('title'))}**")
         st.markdown(ui_live.md_escape(ui_live.process_line(item)))
-        chips = [chip(t, c) for t, c in ui_live.coverage_chips(item)]
-        if item.get("method"):
-            chips.append(chip(ui_live.METHOD.get(item["method"], item["method"])))
-        st.markdown(" ".join(chips), unsafe_allow_html=True)
         note = (item.get("coverage") or {}).get("agenda_note")
         if note:
             cap(note)
@@ -1603,8 +1599,6 @@ def live_market(item: dict, r: dict, sweep: dict) -> None:
         if item.get("evidence"):
             st.markdown("**Evidence**" + (" (summary above is from: " + ui_live.link(lead) + ")" if lead else ""))
             st.markdown("\n".join(ui_live.evidence_line(e) for e in item["evidence"]))
-            methods = sorted({ui_live.METHOD.get(e.get("method"), "unlabelled") for e in item["evidence"]})
-            cap("Relevance labels: " + ", ".join(methods) + ".")
         else:
             st.markdown("No relevant documents found.")
         live_investigate_controls(item, r)
