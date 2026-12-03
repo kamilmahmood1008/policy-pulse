@@ -1,0 +1,38 @@
+{
+  "risk_history": {
+    "2026-12-02": {
+      "live-denver": {
+        "score": 22,
+        "tier": "Low"
+      },
+      "live-nashville": {
+        "score": 20,
+        "tier": "Low"
+      },
+      "live-san-diego": {
+        "score": 19,
+        "tier": "Low"
+      },
+      "live-austin": {
+        "score": 4,
+        "tier": "Low"
+      },
+      "live-new-orleans": {
+        "score": 4,
+        "tier": "Low"
+      },
+      "live-portland": {
+        "score": 4,
+        "tier": "Low"
+      },
+      "live-asheville": {
+        "score": 3,
+        "tier": "Low"
+      },
+      "live-bar-harbor": {
+        "score": 2,
+        "tier": "Low"
+      }
+    }
+  }
+}

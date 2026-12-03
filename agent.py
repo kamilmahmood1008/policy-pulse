@@ -330,9 +330,35 @@ def _read_live(name: str, use_snapshot: bool | None):
     return json.loads(p.read_text()) if p and p.exists() else None
 
 
+LIVE_SEED = Path(__file__).resolve().parent / "demo" / "live_seed"
+
+
+def seed_live_if_empty() -> bool:
+    """A fresh checkout (e.g. a hosted demo) has no sweep: start it from the committed real sweep in
+    demo/live_seed/ (Dec 2-3, 2026) instead of an empty Live tab. Later sweeps add to it as usual.
+    Off with PP_SEED_LIVE=0 (tests)."""
+    if os.getenv("PP_SEED_LIVE", "1") == "0" or not (LIVE_SEED / "latest.json").exists():
+        return False
+    if (learn.live_dir() / "latest.json").exists():
+        return False
+    import shutil
+    from steps import store
+    learn.live_dir().mkdir(parents=True, exist_ok=True)
+    for name in ("latest.json", "alerts.json", "state.json"):
+        if (LIVE_SEED / name).exists():
+            shutil.copy(LIVE_SEED / name, learn.live_dir() / name)
+    db = Path(store.DB_PATH)
+    if not db.exists() and (LIVE_SEED / "signals.sqlite").exists():
+        db.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(LIVE_SEED / "signals.sqlite", db)
+    return True
+
+
 def live_state(use_snapshot: bool | None = None) -> dict | None:
     """The last live sweep for the UI. Never needs the network. None if there is no sweep yet.
     use_snapshot None means: only if LIVE_SNAPSHOT is set."""
+    if not use_snapshot:
+        seed_live_if_empty()
     return _read_live("latest.json", use_snapshot)
 
 

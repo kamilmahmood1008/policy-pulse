@@ -106,3 +106,6 @@ Running log of the unattended build. Newest entries at the bottom. Read this fir
 ## 2026-12-03 — Good news on the Live map
 - A market that passed a favourable STR rule in the last 12 months (same rule as outreach: passed + permissive Legistar action, any risk tier) gets a green dot, ring and halo on the Live map; the state keeps its risk shading. Hover adds "Good news: BL2026-1268 passed Mar 17, 2026: … Outreach drafted, awaiting approval." Legend line added. `outreach.good_news()`, `opportunities(low_risk_only=False)`, `ui_v2.map_frame(good=)`, `heat_map` layers, `heat_legend(good=)`.
 - Today: Nashville only. Test: tests/test_outreach.py::test_good_news_marks_the_map. All test files pass; no spend.
+
+## 2026-12-03 — Committed live sweep for hosted demos
+- `demo/live_seed/` holds the real Dec 2–3 sweep (latest.json, alerts.json, state.json, signals.sqlite: 197 public Legistar/news documents, no emails). `agent.seed_live_if_empty()` copies it into results/live/ and data/live/ on a fresh checkout, so a hosted app opens on the real map (Nashville green, outreach card, San Diego investigable) instead of "No sweep yet". Later sweeps build on it. Tests set PP_SEED_LIVE=0. Test: test_live_research::test_fresh_checkout_seeds_live_from_committed_sweep.

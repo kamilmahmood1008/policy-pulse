@@ -1,0 +1,788 @@
+{
+  "sweep": {
+    "sweep_id": "91f586f8632e",
+    "started": "2026-12-03T03:37:09.697459+00:00",
+    "finished": "2026-12-03T03:37:34.093837+00:00",
+    "markets": [
+      "austin",
+      "denver",
+      "nashville",
+      "bar-harbor",
+      "asheville",
+      "new-orleans",
+      "san-diego",
+      "portland"
+    ],
+    "new_docs": 18,
+    "classified": 6,
+    "errors": [],
+    "llm_cost_usd": 0.000454,
+    "as_of": "2026-12-02",
+    "labels": {
+      "llm": 6,
+      "keyword": 0,
+      "cost_usd": 0.000454
+    },
+    "n_docs": 75,
+    "n_relevant": 3
+  },
+  "items": [
+    {
+      "id": "live-austin",
+      "city": "Austin, TX",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "No active STR proposal found",
+        "type": "none",
+        "stage": "none",
+        "vote_date": null,
+        "process": {
+          "body": "Austin, TX city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": null,
+      "evidence": [
+        {
+          "title": "Authorize a contract for short-term rental licensing services for Austin Development Services with Deckard Technologies Inc. dba Deckard Technologies, for a term of three years with up to two 1-year extension options in an amount not to exceed $745,000. Funding: $115,000 is available in the Operatin",
+          "url": "https://austintexas.legistar.com/LegislationDetail.aspx?ID=27012&GUID=DEB29EFC-69EE-4584-813A-57E2B21BB599",
+          "publisher": "City Council",
+          "published": "2025-11-03",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Council consent item authorizes a $745,000 contract for short-term rental licensing services with Deckard Technologies.",
+          "method": "llm",
+          "history": true
+        },
+        {
+          "title": "Authorize a contract for short-term rental enforcement for Austin Development Services with Deckard Technologies Inc. dba Deckard Technologies, for an initial term of three years with up to two 1-year extension options in an amount not to exceed $1,715,000. Funding: $323,000 is available in the Oper",
+          "url": "https://austintexas.legistar.com/LegislationDetail.aspx?ID=27010&GUID=CBEF9319-03FA-4674-A2DD-2F531C564748",
+          "publisher": "City Council",
+          "published": "2025-11-03",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Council consent item authorizes a $1,715,000 contract for short-term rental enforcement with Deckard Technologies.",
+          "method": "llm",
+          "history": true
+        },
+        {
+          "title": "Approve an ordinance repealing and replacing City Code Chapter 4-23 to regulate short-term rental owners, operators, and platforms, creating offenses, and establishing penalties. Funding: This item has no impact on expenditures.",
+          "url": "https://austintexas.legistar.com/LegislationDetail.aspx?ID=26449&GUID=73C0DD35-9B8A-4C7A-881C-E13DDCD08AF7",
+          "publisher": "City Council",
+          "published": "2025-08-18",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Ordinance would repeal and replace Chapter 4-23 to regulate short-term rental owners, operators, and platforms, with penalties.",
+          "method": "llm",
+          "history": true
+        }
+      ],
+      "method": null,
+      "coverage": {
+        "legistar": true,
+        "news_rss": true,
+        "agenda_note": null
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-denver",
+      "city": "Denver, CO",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "Resolution approves a third amendment adding $97,252.70 and three years to a contract for short-term rental listing monitoring software.",
+        "type": "enforcement",
+        "stage": "passed",
+        "vote_date": null,
+        "process": {
+          "body": "Finance and Business",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "Resolution approves a third amendment adding $97,252.70 and three years to a contract for short-term rental listing monitoring software."
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": {
+        "title": "A resolution approving a proposed Third Amendatory Agreement between the City and County of Denver and Neumo Group, LLC formerly known as Avenu STR IP, LLC formerly known as Linebarger Analytics & Information Services, LLC for software to monitor short-term rental listings. Amends a contract with Ne",
+        "url": "https://denver.legistar.com/LegislationDetail.aspx?ID=57854&GUID=531AED8F-609E-4224-A335-06FD4E8140D4",
+        "publisher": "Finance and Business",
+        "published": "2026-11-02",
+        "source": "legistar",
+        "kind": "agenda",
+        "summary": "Resolution approves a third amendment adding $97,252.70 and three years to a contract for short-term rental listing monitoring software.",
+        "method": "llm",
+        "history": false
+      },
+      "evidence": [
+        {
+          "title": "A resolution approving a proposed Third Amendatory Agreement between the City and County of Denver and Neumo Group, LLC formerly known as Avenu STR IP, LLC formerly known as Linebarger Analytics & Information Services, LLC for software to monitor short-term rental listings. Amends a contract with Ne",
+          "url": "https://denver.legistar.com/LegislationDetail.aspx?ID=57854&GUID=531AED8F-609E-4224-A335-06FD4E8140D4",
+          "publisher": "Finance and Business",
+          "published": "2026-11-02",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Resolution approves a third amendment adding $97,252.70 and three years to a contract for short-term rental listing monitoring software.",
+          "method": "llm",
+          "history": false
+        }
+      ],
+      "method": "llm",
+      "coverage": {
+        "legistar": true,
+        "news_rss": true,
+        "agenda_note": null
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-nashville",
+      "city": "Nashville, TN",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "A deadly shooting exposed a permit violation and raised questions about Nashville rental oversight.",
+        "type": "enforcement",
+        "stage": "floated",
+        "vote_date": null,
+        "process": {
+          "body": "Nashville, TN city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 1,
+          "trend": 2.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "1 relevant local story in 7 days (2.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": {
+        "title": "Deadly shooting exposes permit violation, raises questions over Nashville rental oversight",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMVZEclgyUEVDNnhPYXFSeWNmcVJUdkpJZjkxYlAteHdhSzcyRUZEeHo0UXZyZEhGaFBfUVBpTHBsc3NCc0FkNkU1VE9sOHZlcTZJeGJlYjB0bmdFdjFMNnJlX3BjdFA2Q3RLblpNNkNRUHNFZWhHOEw2d2NJZGZPZUhrUVFoczMyTmdBT3R1R2lmQ1pBSHZQQ2tvNTU2cm5ncTk1SGZfWkRLYVp0ZWE4SlRrZTVsN3p5VjNtQ0JCUGlIQjJ0?oc=5",
+        "publisher": "WZTV",
+        "published": "2026-11-30",
+        "source": "news_rss",
+        "kind": "news",
+        "summary": "A deadly shooting exposed a permit violation and raised questions about Nashville rental oversight.",
+        "method": "llm",
+        "history": false
+      },
+      "evidence": [
+        {
+          "title": "Deadly shooting exposes permit violation, raises questions over Nashville rental oversight",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMVZEclgyUEVDNnhPYXFSeWNmcVJUdkpJZjkxYlAteHdhSzcyRUZEeHo0UXZyZEhGaFBfUVBpTHBsc3NCc0FkNkU1VE9sOHZlcTZJeGJlYjB0bmdFdjFMNnJlX3BjdFA2Q3RLblpNNkNRUHNFZWhHOEw2d2NJZGZPZUhrUVFoczMyTmdBT3R1R2lmQ1pBSHZQQ2tvNTU2cm5ncTk1SGZfWkRLYVp0ZWE4SlRrZTVsN3p5VjNtQ0JCUGlIQjJ0?oc=5",
+          "publisher": "WZTV",
+          "published": "2026-11-30",
+          "source": "news_rss",
+          "kind": "news",
+          "summary": "A deadly shooting exposed a permit violation and raised questions about Nashville rental oversight.",
+          "method": "llm",
+          "history": false
+        },
+        {
+          "title": "A resolution exempting 201 Lucy Lane, from the minimum distance requirements for obtaining a Short Term Rental Property - Not Owner-Occupied permit pursuant to Metropolitan Code of Laws Section 6.28.030(B)(2)(d).",
+          "url": "https://nashville.legistar.com/LegislationDetail.aspx?ID=20477&GUID=73D50A23-6F42-4D9C-97B2-D1453381F370",
+          "publisher": "Metropolitan Council",
+          "published": "2026-04-14",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Metro Council resolution exempts one Lucy Lane property from minimum distance rules for a short-term rental permit.",
+          "method": "llm",
+          "history": true
+        },
+        {
+          "title": "An ordinance to amend Title 17 of the Metropolitan Code of Laws, the Zoning Ordinance of The Metropolitan Government of Nashville and Davidson County, by changing from RM20-A to SP zoning for properties located at 3, 3B, 5, 7, 9, 11, 13A, 13B, 13C, 13D Fern Avenue, and 101, 103, 105, 107 Elmhurst Av",
+          "url": "https://nashville.legistar.com/LegislationDetail.aspx?ID=20149&GUID=52414BE9-44C3-4BD0-A708-F0C86FDD3C3F",
+          "publisher": "Planning and Zoning Committee",
+          "published": "2026-01-22",
+          "source": "legistar",
+          "kind": "agenda",
+          "summary": "Zoning bill rezones 0.61 acres on Fern and Elmhurst Avenues to permit not-owner-occupied short-term rentals.",
+          "method": "llm",
+          "history": true
+        }
+      ],
+      "method": "llm",
+      "coverage": {
+        "legistar": true,
+        "news_rss": true,
+        "agenda_note": null
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-bar-harbor",
+      "city": "Bar Harbor, ME",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "No active STR proposal found",
+        "type": "none",
+        "stage": "none",
+        "vote_date": null,
+        "process": {
+          "body": "Bar Harbor, ME city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": null,
+      "evidence": [],
+      "method": null,
+      "coverage": {
+        "legistar": false,
+        "news_rss": true,
+        "agenda_note": "Town council agendas: town website (no API)."
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-asheville",
+      "city": "Asheville, NC",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "No active STR proposal found",
+        "type": "none",
+        "stage": "none",
+        "vote_date": null,
+        "process": {
+          "body": "Asheville, NC city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": null,
+      "evidence": [],
+      "method": null,
+      "coverage": {
+        "legistar": false,
+        "news_rss": true,
+        "agenda_note": "City council agendas: city website (no Legistar client)."
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-new-orleans",
+      "city": "New Orleans, LA",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "No active STR proposal found",
+        "type": "none",
+        "stage": "none",
+        "vote_date": null,
+        "process": {
+          "body": "New Orleans, LA city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": null,
+      "evidence": [],
+      "method": null,
+      "coverage": {
+        "legistar": false,
+        "news_rss": true,
+        "agenda_note": "City council: council.nola.gov (no Legistar client found)."
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-san-diego",
+      "city": "San Diego, CA",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "Article links an Airbnb donation to an upcoming City Hall vacation rental vote, but the vote date is not stated.",
+        "type": "other",
+        "stage": "floated",
+        "vote_date": null,
+        "process": {
+          "body": "San Diego, CA city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 1,
+          "trend": 2.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "1 relevant local story in 7 days (2.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": {
+        "title": "Is Airbnb Buying Goodwill At San Diego City Hall? $250,000 Donation Arrives One Week Before Vacation Rental Vote",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOFdjQ01qUG9uWU5FYnp1c2pYUHR3RVhOUTR2WFh2dUk3SnF1Qy13dGZweU5tYTVyVTFXNUtTdmtFeDBUa3RHQXkyT0JyLS1EUW5DVzI5Ulc2Y1ZqVUI5UlE2M3Yyc3JxeU5FOUJfSkJMY2dwOVBFbGliMlRFUmV3RXVFLWd5Qmgt?oc=5",
+        "publisher": "SanDiegoVille",
+        "published": "2026-12-02",
+        "source": "news_rss",
+        "kind": "news",
+        "summary": "Article links an Airbnb donation to an upcoming City Hall vacation rental vote, but the vote date is not stated.",
+        "method": "llm",
+        "history": false
+      },
+      "evidence": [
+        {
+          "title": "Is Airbnb Buying Goodwill At San Diego City Hall? $250,000 Donation Arrives One Week Before Vacation Rental Vote",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOFdjQ01qUG9uWU5FYnp1c2pYUHR3RVhOUTR2WFh2dUk3SnF1Qy13dGZweU5tYTVyVTFXNUtTdmtFeDBUa3RHQXkyT0JyLS1EUW5DVzI5Ulc2Y1ZqVUI5UlE2M3Yyc3JxeU5FOUJfSkJMY2dwOVBFbGliMlRFUmV3RXVFLWd5Qmgt?oc=5",
+          "publisher": "SanDiegoVille",
+          "published": "2026-12-02",
+          "source": "news_rss",
+          "kind": "news",
+          "summary": "Article links an Airbnb donation to an upcoming City Hall vacation rental vote, but the vote date is not stated.",
+          "method": "llm",
+          "history": false
+        }
+      ],
+      "method": "llm",
+      "coverage": {
+        "legistar": false,
+        "news_rss": true,
+        "agenda_note": "No Legistar client found."
+      },
+      "watchlist_only": true
+    },
+    {
+      "id": "live-portland",
+      "city": "Portland, OR",
+      "live": true,
+      "source_mode": "live",
+      "proposal": {
+        "title": "No active STR proposal found",
+        "type": "none",
+        "stage": "none",
+        "vote_date": null,
+        "process": {
+          "body": "Portland, OR city council",
+          "disclosure": "Confirm lobbying registration rules with counsel."
+        }
+      },
+      "signals": {
+        "agenda": {
+          "summary": "No matching agenda items"
+        },
+        "news": {
+          "count": 0,
+          "trend": 0.0,
+          "baseline_week": 0.5,
+          "baseline_note": "baseline building (1 day of history)",
+          "summary": "0 relevant local stories in 7 days (0.0x usual)"
+        },
+        "social": {
+          "volume_multiple": 1.0,
+          "summary": "Social media not monitored"
+        }
+      },
+      "lead": null,
+      "evidence": [],
+      "method": null,
+      "coverage": {
+        "legistar": false,
+        "news_rss": true,
+        "agenda_note": "No Legistar client found."
+      },
+      "watchlist_only": true
+    }
+  ],
+  "risk": [
+    {
+      "item_id": "live-denver",
+      "city": "Denver, CO",
+      "as_of": "2026-12-02",
+      "score": 22,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 14.8,
+        "stage": 5.4,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.35,
+        "exposure": 0.77,
+        "stage": 0.3,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "enforcement proposal; about 1,100 listings ($20.4M revenue) exposed (+15)",
+        "already passed (+5)",
+        "no vote date (+2)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": "Why not Watch: 8 points short; mainly because news activity is still near normal.",
+      "investigable": false,
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "days_to_vote": null,
+      "title": "Resolution approves a third amendment adding $97,252.70 and three years to a contract for short-term rental listing monitoring software.",
+      "stage": "passed",
+      "policy_type": "enforcement",
+      "simulated": false
+    },
+    {
+      "item_id": "live-nashville",
+      "city": "Nashville, TN",
+      "as_of": "2026-12-02",
+      "score": 20,
+      "tier": "Low",
+      "delta": 16,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 14.2,
+        "stage": 3.6,
+        "timing": 1.8,
+        "momentum": 0.2
+      },
+      "factors": {
+        "severity": 0.35,
+        "exposure": 0.74,
+        "stage": 0.2,
+        "timing": 0.1,
+        "momentum": 0.027
+      },
+      "drivers": [
+        "enforcement proposal; about 900 listings ($16.6M revenue) exposed (+14)",
+        "only floated, no text (+4)",
+        "no vote date (+2)",
+        "1 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 36.1627,
+      "lon": -86.7816,
+      "days_to_vote": null,
+      "title": "A deadly shooting exposed a permit violation and raised questions about Nashville rental oversight.",
+      "stage": "floated",
+      "policy_type": "enforcement",
+      "simulated": false
+    },
+    {
+      "item_id": "live-san-diego",
+      "city": "San Diego, CA",
+      "as_of": "2026-12-02",
+      "score": 19,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 13.1,
+        "stage": 3.6,
+        "timing": 1.8,
+        "momentum": 0.2
+      },
+      "factors": {
+        "severity": 0.3,
+        "exposure": 0.794,
+        "stage": 0.2,
+        "timing": 0.1,
+        "momentum": 0.027
+      },
+      "drivers": [
+        "other proposal; about 1,300 listings ($24.1M revenue) exposed (+13)",
+        "only floated, no text (+4)",
+        "no vote date (+2)",
+        "1 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 32.7157,
+      "lon": -117.1611,
+      "days_to_vote": null,
+      "title": "Article links an Airbnb donation to an upcoming City Hall vacation rental vote, but the vote date is not stated.",
+      "stage": "floated",
+      "policy_type": "other",
+      "simulated": false
+    },
+    {
+      "item_id": "live-austin",
+      "city": "Austin, TX",
+      "as_of": "2026-12-02",
+      "score": 4,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 2.4,
+        "stage": 0.0,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.05,
+        "exposure": 0.882,
+        "stage": 0.0,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "no active proposal; about 2,400 listings ($44.4M revenue) exposed (+2)",
+        "no vote date (+2)",
+        "no active proposal (+0)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 30.2672,
+      "lon": -97.7431,
+      "days_to_vote": null,
+      "title": "No active STR proposal found",
+      "stage": "none",
+      "policy_type": "none",
+      "simulated": false
+    },
+    {
+      "item_id": "live-new-orleans",
+      "city": "New Orleans, LA",
+      "as_of": "2026-12-02",
+      "score": 4,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 2.2,
+        "stage": 0.0,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.05,
+        "exposure": 0.814,
+        "stage": 0.0,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "no active proposal; about 1,500 listings ($27.8M revenue) exposed (+2)",
+        "no vote date (+2)",
+        "no active proposal (+0)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "days_to_vote": null,
+      "title": "No active STR proposal found",
+      "stage": "none",
+      "policy_type": "none",
+      "simulated": false
+    },
+    {
+      "item_id": "live-portland",
+      "city": "Portland, OR",
+      "as_of": "2026-12-02",
+      "score": 4,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 1.9,
+        "stage": 0.0,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.05,
+        "exposure": 0.704,
+        "stage": 0.0,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "no active proposal; about 700 listings ($12.9M revenue) exposed (+2)",
+        "no vote date (+2)",
+        "no active proposal (+0)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 45.5152,
+      "lon": -122.6784,
+      "days_to_vote": null,
+      "title": "No active STR proposal found",
+      "stage": "none",
+      "policy_type": "none",
+      "simulated": false
+    },
+    {
+      "item_id": "live-asheville",
+      "city": "Asheville, NC",
+      "as_of": "2026-12-02",
+      "score": 3,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 1.0,
+        "stage": 0.0,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.05,
+        "exposure": 0.348,
+        "stage": 0.0,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "no vote date (+2)",
+        "no active proposal; about 60 listings ($1.1M revenue) exposed (+1)",
+        "no active proposal (+0)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 35.5951,
+      "lon": -82.5515,
+      "days_to_vote": null,
+      "title": "No active STR proposal found",
+      "stage": "none",
+      "policy_type": "none",
+      "simulated": false
+    },
+    {
+      "item_id": "live-bar-harbor",
+      "city": "Bar Harbor, ME",
+      "as_of": "2026-12-02",
+      "score": 2,
+      "tier": "Low",
+      "delta": 0,
+      "prev_tier": "Low",
+      "components": {
+        "stakes": 0.7,
+        "stage": 0.0,
+        "timing": 1.8,
+        "momentum": 0.0
+      },
+      "factors": {
+        "severity": 0.05,
+        "exposure": 0.27,
+        "stage": 0.0,
+        "timing": 0.1,
+        "momentum": 0.0
+      },
+      "drivers": [
+        "no vote date (+2)",
+        "no active proposal; about 35 listings ($0.6M revenue) exposed (+1)",
+        "no active proposal (+0)",
+        "0 relevant news stories in 7 days (+0)"
+      ],
+      "label": null,
+      "why_not_next": null,
+      "investigable": false,
+      "lat": 44.3876,
+      "lon": -68.2039,
+      "days_to_vote": null,
+      "title": "No active STR proposal found",
+      "stage": "none",
+      "policy_type": "none",
+      "simulated": false
+    }
+  ],
+  "alerts_new": []
+}

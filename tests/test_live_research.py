@@ -130,6 +130,22 @@ def test_live_page_investigate_button_renders_research():
     assert spend_log() == before
 
 
+def test_fresh_checkout_seeds_live_from_committed_sweep():
+    import os
+    from steps import store
+    with temp_results() as tmp:
+        old_db, store.DB_PATH = store.DB_PATH, tmp / "data" / "signals.sqlite"
+        os.environ["PP_SEED_LIVE"] = "1"
+        try:
+            st = agent.live_state()
+            assert st and len(st["risk"]) == 8 and (tmp / "live" / "latest.json").exists()
+            assert store.DB_PATH.exists()                                   # outreach + green dot need the store
+            assert not agent.seed_live_if_empty()                           # only once; sweeps take over
+        finally:
+            os.environ["PP_SEED_LIVE"] = "0"
+            store.DB_PATH = old_db
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
