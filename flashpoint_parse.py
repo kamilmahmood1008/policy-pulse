@@ -399,3 +399,83 @@ def parse_fetched_responses(result: Any, candidates: list[dict] | None = None,
                     "d_income 1=<75k 2=75-150k 3=150k+) is taken from our brief and NOT verified against "
                     "the built survey")
     return records
+
+
+# --------------------------------------------------------------------------- #
+# Real-respondent recruitment (panel `recruit`). The MCP return shape is UNDOCUMENTED; the REST quote
+# documents feasible, estimated_completes, estimated_days, cost_per_complete, total_cost, currency,
+# warnings. We read those keys anywhere in the result, then a JSON object in the reply text, then
+# fall back to regexes over the text. The raw reply is always kept by the caller.
+# --------------------------------------------------------------------------- #
+QUOTE_KEYS = ("feasible", "estimated_completes", "estimated_days", "cost_per_complete", "total_cost",
+              "currency", "warnings", "conversation_id", "sample_size")
+
+
+def _num(v: Any) -> float | None:
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    m = re.search(r"-?\d[\d,]*(?:\.\d+)?", str(v))
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+def _first_json_object(text: str) -> dict:
+    m = re.search(r"```(?:json)?\s*(\{)", text)
+    start = m.start(1) if m else text.find("{")
+    if start < 0:
+        return {}
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text, start)
+        return obj if isinstance(obj, dict) else {}
+    except json.JSONDecodeError:
+        return {}
+
+
+def parse_recruit_quote(raw: Any) -> dict:
+    """Quote fields from a panel `recruit` reply. Missing fields are None; `parsed` says how."""
+    inner = _inner(raw)
+    text = _final_text(raw) or (inner if isinstance(inner, str) else "")
+    found = {k: find_key(inner, (k,)) for k in QUOTE_KEYS} if isinstance(inner, (dict, list)) else {}
+    how = "fields"
+    if found.get("cost_per_complete") is None and found.get("total_cost") is None and text:
+        obj = _first_json_object(text)
+        found = {k: find_key(obj, (k,)) for k in QUOTE_KEYS}
+        how = "json_in_text"
+        if found.get("cost_per_complete") is None and found.get("total_cost") is None:
+            how = "text"
+            per = re.search(r"\$\s?(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:complete|respondent|response)", text, re.I)
+            tot = re.search(r"total(?:\s+cost)?[^$\d]{0,20}\$\s?(\d[\d,]*(?:\.\d+)?)", text, re.I)
+            days = re.search(r"(\d+(?:\.\d+)?)\s*(?:business\s+)?days?", text, re.I)
+            found = {"cost_per_complete": per.group(1) if per else None,
+                     "total_cost": tot.group(1) if tot else None,
+                     "estimated_days": days.group(1) if days else None}
+    conv = find_key(inner, ("conversation_id", "conversationId")) if isinstance(inner, (dict, list)) else None
+    warnings = found.get("warnings")
+    if isinstance(warnings, str):
+        warnings = [warnings]
+    feasible = found.get("feasible")
+    return {
+        "cost_per_complete": _num(found.get("cost_per_complete")),
+        "total_cost": _num(found.get("total_cost")),
+        "estimated_days": _num(found.get("estimated_days")),
+        "estimated_completes": _num(found.get("estimated_completes")),
+        "feasible": feasible if isinstance(feasible, bool) else None,
+        "currency": found.get("currency") or "USD",
+        "warnings": [str(w) for w in (warnings or [])][:5],
+        "conversation_id": found.get("conversation_id") or conv,
+        "parsed": how,
+        "reply_text": text[:1500],
+    }
+
+
+def parse_payment_intent(raw: Any) -> dict:
+    """intent_id and amount from a recruit confirmation (x402_payment_required). Undocumented shape."""
+    inner = _inner(raw)
+    text = _final_text(raw) or (inner if isinstance(inner, str) else "")
+    intent = find_key(inner, ("intent_id", "intentId", "payment_intent_id")) if isinstance(inner, (dict, list)) else None
+    amount = find_key(inner, ("amount_usdc", "amount", "total_cost")) if isinstance(inner, (dict, list)) else None
+    if not intent and text:
+        m = re.search(r"intent[_\s-]?id[\"'\s:=]+([A-Za-z0-9_\-]{6,})", text, re.I)
+        intent = m.group(1) if m else None
+    return {"intent_id": str(intent) if intent else None, "amount": _num(amount), "reply_text": text[:1500]}

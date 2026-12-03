@@ -30,7 +30,12 @@ def delta_text(r: dict) -> str:
     return f"▲ {d}" if d > 0 else f"▼ {-d}"
 
 
-def map_frame(risk: list[dict], profile: dict) -> pd.DataFrame:
+GOOD_GREEN = "#2fae6b"
+
+
+def map_frame(risk: list[dict], profile: dict, good: dict[str, str] | None = None) -> pd.DataFrame:
+    """`good`: {item_id: hover text} for markets with good news (a favourable rule passed); drawn green."""
+    good = good or {}
     rows = []
     for r in risk:
         if r.get("lat") is None:
@@ -42,7 +47,8 @@ def map_frame(risk: list[dict], profile: dict) -> pd.DataFrame:
                      "label": f"{short_city(r['city'])}  {r['score']}",
                      "watchlist": ("public sources" if not r.get("simulated", True) else
                                    "watchlist only" if not r.get("investigable", True) else "investigable"),
-                     "drivers": "; ".join(x.rsplit(' (+', 1)[0] for x in r.get("drivers", [])[:2])})
+                     "drivers": "; ".join(x.rsplit(' (+', 1)[0] for x in r.get("drivers", [])[:2]),
+                     "good": r.get("item_id") in good, "good_news": good.get(r.get("item_id"), "")})
     return pd.DataFrame(rows)
 
 
@@ -123,6 +129,16 @@ def heat_map(df: pd.DataFrame, height: int = 430):
                         legend=None),
         tooltip=[alt.Tooltip("full_city:N", title="Market"), alt.Tooltip("score:Q", title="Risk index"),
                  alt.Tooltip("tier:N", title="Tier"), alt.Tooltip("drivers:N", title="Drivers")]).project(**proj)
+    tip = [alt.Tooltip("full_city:N", title="Market"), alt.Tooltip("good_news:N", title="Good news"),
+           alt.Tooltip("score:Q", title="Risk index"), alt.Tooltip("tier:N", title="Tier"),
+           alt.Tooltip("drivers:N", title="Drivers")]
+    good = df[df["good"]] if "good" in df else df.iloc[0:0]
+    ring = alt.Chart(good).mark_circle(filled=False, stroke=GOOD_GREEN, strokeWidth=2.2, size=420, opacity=0.9
+                                       ).encode(longitude="lon:Q", latitude="lat:Q", tooltip=tip).project(**proj)
+    halo = alt.Chart(good).mark_circle(color=GOOD_GREEN, opacity=0.16, size=900).encode(
+        longitude="lon:Q", latitude="lat:Q").project(**proj)
+    gdot = alt.Chart(good).mark_circle(color=GOOD_GREEN, stroke="#ffffff", strokeWidth=1.2, opacity=1, size=110
+                                       ).encode(longitude="lon:Q", latitude="lat:Q", tooltip=tip).project(**proj)
     hot = df[df["score"] >= 55]
     glow = alt.Chart(hot).mark_circle(opacity=0.22).encode(
         longitude="lon:Q", latitude="lat:Q",
@@ -130,7 +146,8 @@ def heat_map(df: pd.DataFrame, height: int = 430):
         color=alt.Color("tier:N", scale=alt.Scale(domain=list(TIER_COLORS), range=list(TIER_COLORS.values())),
                         legend=None)).project(**proj)
     lab = _label_positions(df)
-    layers = [base, heat] + ([glow] if not hot.empty else []) + [pts]
+    layers = [base, heat] + ([glow] if not hot.empty else []) + [pts] + \
+        ([halo, ring, gdot] if not good.empty else [])
     for align in ("center", "left", "right"):
         sub = lab[lab["align"] == align]
         if sub.empty:
@@ -145,11 +162,13 @@ def heat_map(df: pd.DataFrame, height: int = 430):
         height=height).configure_view(stroke=None)
 
 
-def heat_legend() -> str:
-    """HTML legend for heat_map (tier thresholds from config.TIERS)."""
+def heat_legend(good: bool = False) -> str:
+    """HTML legend for heat_map (tier thresholds from config.TIERS); `good` adds the good-news marker."""
+    g = ("<span class='pp-legend-good'><i></i>Good news: a favourable rule passed (hover for what)</span>"
+         if good else "")
     return ("<div class='pp-legend'><span class='pp-legend-bar'></span>"
             "<span class='pp-legend-ticks'><span>Low</span><span>Watch 30</span><span>High 55</span>"
-            "<span>Critical 75</span></span></div>")
+            f"<span>Critical 75</span></span>{g}</div>")
 
 
 def altair_map(df: pd.DataFrame):

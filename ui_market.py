@@ -239,7 +239,7 @@ def strategy(run: dict, item: dict, view: dict, entry_points: list[dict], short_
     """One sentence: what to ask for, who makes which case, where and when, and what to hold back."""
     rec = (view or {}).get("recommended") or {}
     dims = candidate(run, rec.get("id")).get("dims") or {}
-    title = (_g(item, "proposal", "title", default="proposal") or "proposal")
+    title = (_g(item, "proposal", "name") or _g(item, "proposal", "title", default="proposal") or "proposal")
     title = title[0].lower() + title[1:] if title[:2] != title[:2].upper() else title
     ask = {"amend": f"Ask the council to amend the {title} rather than vote it down",
            "reject": f"Ask the council to vote no on the {title}",

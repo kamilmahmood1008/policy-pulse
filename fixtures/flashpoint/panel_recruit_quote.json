@@ -1,0 +1,12 @@
+{
+  "provider": "prolific",
+  "feasible": true,
+  "estimated_completes": 40,
+  "estimated_days": 1,
+  "cost_per_complete": "1.85",
+  "total_cost": "74.00",
+  "currency": "USD",
+  "warnings": ["Texas-only targeting narrows the eligible pool; fielding may take longer outside working hours."],
+  "conversation_id": "mock-conv-recruit",
+  "note": "MOCK quote for development: illustrative numbers, not a Flashpoint or Prolific price."
+}

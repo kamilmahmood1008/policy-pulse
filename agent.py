@@ -239,12 +239,19 @@ def reset_demo() -> None:
     learn.reset_state()
     learn.mark_reset()
     _WATCH_CACHE.clear()
+    from steps import validate
+    validate.clear_mock()   # mock approval cards start over; a real (possibly paid) launch record is kept
+    from steps import outreach
+    outreach.clear_mock()   # canned outreach drafts start over (re-drafted on the next Live view)
+    for iid, run in learn.live_runs().items():   # simulated live research starts over; paid runs are kept
+        if run.get("mock_mode") and not run.get("spend_usdc"):
+            (learn.live_dir() / "runs" / f"{iid}.json").unlink(missing_ok=True)
 
 
 # --------------------------------------------------------------------------- #
-# Live mode: real public sources (informational only; never researched, never any spend)
+# Live mode: real public sources (scored and alerted here; research runs through investigate_live)
 # --------------------------------------------------------------------------- #
-LIVE_LABEL = "Live signal. Research runs on the scenario market in this demo."
+LIVE_LABEL = "Live signal from public sources. Investigate the market to run the research loop on it."
 
 
 def live_portfolio_risk(items: list[dict], as_of: str) -> list[dict]:
@@ -341,6 +348,130 @@ def run_live_sweep(emit=print, use_llm: bool | None = None) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# Live -> research bridge: the same agent loop, run on a market the live sweep found
+# --------------------------------------------------------------------------- #
+INACTIVE_STAGES = ("none", "passed", "failed")
+
+
+_RULE_WORDS = ("ordinance", "regulat", "cap ", "ban", "moratorium", "permit", "zoning", "licens", "limit", "tax",
+               "repeal", "amend title", "code of laws", "city code")
+_ADMIN_WORDS = ("contract", "agreement", "amendatory", "vendor", "software", "appropriat")
+
+
+_LIVE_NAMES = {"cap": "short-term rental cap", "ban": "short-term rental ban", "moratorium": "short-term rental moratorium",
+               "enforcement": "short-term rental enforcement measures", "tax": "short-term rental tax",
+               "licensing": "short-term rental licensing rules", "zoning": "short-term rental zoning change"}
+
+
+def _rule_score(doc: dict) -> int:
+    """+ for documents that set rules residents can have a view on; - for procurement and admin items."""
+    t = f"{doc.get('title', '')} {doc.get('summary', '')}".lower()
+    return (2 if any(w in t for w in _RULE_WORDS) else 0) - (3 if any(w in t for w in _ADMIN_WORDS) else 0)
+
+
+def live_subject(item: dict) -> dict | None:
+    """What to research in a live market: its active proposal if the sweep found one, otherwise the newest
+    relevant public document (so a quiet market can still be studied before anything is filed)."""
+    prop = item.get("proposal") or {}
+    if prop.get("type") not in (None, "none") and prop.get("stage") not in INACTIVE_STAGES:
+        lead = item.get("lead") or {}
+        return {"title": prop.get("title"), "summary": prop.get("summary") or lead.get("summary") or prop.get("title"),
+                "url": lead.get("url"), "published": lead.get("published"), "active": True}
+    ranked = sorted(((_rule_score(e), e.get("published") or "", e) for e in item.get("evidence") or []),
+                    key=lambda x: (x[0], x[1]), reverse=True)
+    if not ranked or ranked[0][0] < 0:
+        return None          # only vendor contracts and the like: nothing residents would have a view on
+    d = ranked[0][2]
+    title = (d.get("title") or "").strip()
+    return {"title": title if len(title) <= 120 else title[:117].rsplit(" ", 1)[0] + "...",
+            "summary": d.get("summary") or title, "url": d.get("url"), "published": d.get("published"),
+            "active": False}
+
+
+def live_feed_item(item: dict) -> dict:
+    """A live sweep item in the shape the research loop expects (the scenario FeedItem)."""
+    subj = live_subject(item)
+    if subj is None:
+        raise ValueError(f"{item.get('city')}: the sweep found no public document to research")
+    prop = dict(item.get("proposal") or {})
+    if not subj["active"]:
+        prop.update({"title": subj["title"], "type": prop.get("type") if prop.get("type") != "none" else "regulation",
+                     "stage": "discussion"})
+    prop["summary"] = subj["summary"]
+    # live titles are document headlines or classifier summaries; sentences need a plain noun phrase
+    prop["name"] = ("short-term rental rules" if not subj["active"] else
+                    _LIVE_NAMES.get(prop.get("type"), "short-term rental proposal"))
+    prop.setdefault("process", {}).setdefault("body", f"{item['city']} city council")
+    out = {"id": item["id"], "city": item["city"], "proposal": prop, "signals": item.get("signals") or {},
+           "days_to_vote": None, "live": True,
+           "live_source": {"title": subj["title"], "url": subj["url"], "published": subj["published"],
+                           "active_proposal": subj["active"]}}
+    if prop.get("vote_date"):
+        from steps.watch import days_to_vote
+        out["days_to_vote"] = days_to_vote(prop["vote_date"], date.today().isoformat())
+    return out
+
+
+def live_allocation(feed_item: dict, risk_row: dict, requested: bool) -> dict:
+    """The triage decision for one live market, by the same risk rule the scenario uses. A market below
+    the research threshold is researched only when a person asks (requested=True), on the light budget."""
+    from steps.triage import _risk_triage
+    a = _risk_triage([feed_item], {feed_item["id"]: risk_row}, remaining_budget())[0]
+    if a["outcome"] == "keep_monitoring" and requested:
+        a.update({"outcome": "light_research", "approved_usdc": config.LIGHT_RESEARCH_BUDGET,
+                  "justification": f"Requested by the policy lead. Risk index {risk_row['score']} ({risk_row['tier']}) "
+                                   "would not trigger research on its own; approving one small survey round "
+                                   f"(${config.LIGHT_RESEARCH_BUDGET:.2f}) to learn which arguments land here early.",
+                  "recheck_trigger": None})
+    return a
+
+
+def investigate_live(item_id: str, emit: Emit = noop_emit, *, requested: bool = True,
+                     use_snapshot: bool | None = None, state: dict | None = None) -> dict:
+    """Run the full agent loop (triage -> research -> analyze -> improve -> brief -> learn) on a market from
+    the live sweep. Saved to results/live/runs/<item_id>.json. Mock mode costs nothing; real mode spends only
+    within the approved allocation and the global ceiling, like any scenario run."""
+    data = state or live_state(use_snapshot) or {}
+    item = next((i for i in data.get("items") or [] if i["id"] == item_id), None)
+    risk_row = next((r for r in data.get("risk") or [] if r["item_id"] == item_id), None)
+    if item is None or risk_row is None:
+        raise KeyError(f"{item_id} is not in the last live sweep")
+    feed_item = live_feed_item(item)
+    src = feed_item["live_source"]
+    emit(make_event("watch", "progress",
+                    f"Live sweep: {item['city']}, risk index {risk_row['score']} ({risk_row['tier']}). Researching "
+                    + ("its active proposal" if src["active_proposal"] else "its newest public STR document")
+                    + f": {src['title']}" + (f" ({src['published']})" if src.get("published") else "")))
+    alloc = live_allocation(feed_item, risk_row, requested)
+    if alloc["outcome"] == "keep_monitoring":
+        raise ValueError(f"{item['city']}: triage decided to keep monitoring; nothing to research")
+    return run_city(item_id, emit, item=feed_item, allocation=alloc)
+
+
+def auto_investigate_live(state: dict, emit=print) -> list[str]:
+    """After a sweep: investigate every live market at an auto tier with an active proposal that has no saved
+    research yet. Only in mock mode (no spend); in real mode the market waits for a person to approve."""
+    if not config.LIVE_AUTO_INVESTIGATE or not fp.is_mock_mode():
+        return []
+    done = learn.live_runs()
+    items = {i["id"]: i for i in state.get("items") or []}
+    ran: list[str] = []
+    for r in state.get("risk") or []:
+        item = items.get(r["item_id"])
+        if not item or r["tier"] not in config.LIVE_AUTO_TIERS or r["item_id"] in done:
+            continue
+        if not (live_subject(item) or {}).get("active"):
+            continue
+        try:
+            investigate_live(r["item_id"], lambda ev: None, requested=False, state=state)
+            ran.append(r["item_id"])
+            emit(f"Auto-investigated {item['city']} (risk {r['score']}, {r['tier']}): research saved.")
+        except Exception as e:  # noqa: BLE001 - a research failure never breaks the sweep
+            emit(f"Could not investigate {item['city']} ({type(e).__name__}: {str(e)[:120]}).")
+    return ran
+
+
+# --------------------------------------------------------------------------- #
 # One city, end to end
 # --------------------------------------------------------------------------- #
 def _planned(run: dict) -> float:
@@ -362,16 +493,18 @@ def _real_spend(run: dict) -> float:
     return round(float(r.get("spend_usdc", 0.0)) + float(retest.get("spend_usdc", 0.0)) + _deck_spend(run), 4)
 
 
-def run_city(item_id: str, emit: Emit = noop_emit, triage: dict | None = None) -> dict:
+def run_city(item_id: str, emit: Emit = noop_emit, triage: dict | None = None,
+             item: dict | None = None, allocation: dict | None = None) -> dict:
     """Run one city end to end. A failing step never loses earlier (possibly paid) work: the partial
-    CityRun is saved with an `error` field and returned. Paid steps are never retried."""
+    CityRun is saved with an `error` field and returned. Paid steps are never retried.
+    `item` + `allocation` run a market that is not in the scenario feed (a live market, see investigate_live)."""
     from steps.analyze import run_analysis
     from steps.brief import run_brief
     from steps.improve import run_improve
     from steps.recruit import make_plan
     from steps.research import run_research
 
-    replay = _replay_source(item_id)
+    replay = _replay_source(item_id) if item is None else None
     if replay is not None:
         return _replay_run(replay, emit)
 
@@ -381,13 +514,16 @@ def run_city(item_id: str, emit: Emit = noop_emit, triage: dict | None = None) -
         events.append(ev)
         emit(ev)
 
-    watch = _watch(_emit)
-    item = next((i for i in watch["items"] if i["id"] == item_id), None)
     if item is None:
-        raise KeyError(f"unknown feed item: {item_id}")
-
-    triage = triage or learn.load_triage() or run_triage(_emit)
-    alloc = next((a for a in triage["allocations"] if a["item_id"] == item_id), None)
+        watch = _watch(_emit)
+        item = next((i for i in watch["items"] if i["id"] == item_id), None)
+        if item is None:
+            raise KeyError(f"unknown feed item: {item_id}")
+    if allocation is not None:
+        alloc = allocation
+    else:
+        triage = triage or learn.load_triage() or run_triage(_emit)
+        alloc = next((a for a in triage["allocations"] if a["item_id"] == item_id), None)
     if alloc is None:
         raise KeyError(f"no triage allocation for {item_id}")
 
@@ -429,8 +565,12 @@ def run_city(item_id: str, emit: Emit = noop_emit, triage: dict | None = None) -
                          f"completed steps and any spend are kept. Paid steps are not retried automatically."))
 
     run["events"] = events
+    if item.get("live"):
+        run["live"] = True
+        run["live_source"] = item.get("live_source")
     learn.save_city_run(run)
-    _after_run_alerts(run)
+    if not item.get("live"):
+        _after_run_alerts(run)
     _emit(make_event("learn", "result",
                      f"Saved {'PARTIAL ' if run.get('error') else ''}results for {item['city']} "
                      f"(spend ${run['spend_usdc']:.2f}, planned ${run['spend_planned_usdc']:.2f})"))

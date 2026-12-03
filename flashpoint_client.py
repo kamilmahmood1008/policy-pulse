@@ -465,6 +465,11 @@ def _mock_response(tool: str, args: dict[str, Any]) -> dict:
             pass
     elif tool == "tool_survey":
         inner = {**_load_fixture("tool_survey"), "survey_id": f"mock-survey-{seed}"}
+    elif tool == "panel" and args.get("action") == "recruit":
+        inner = _mock_recruit(args, seed)
+    elif tool == "payment_confirmation":
+        inner = {"status": "paid", "intent_id": args.get("intent_id"),
+                 "note": "MOCK: no payment was made and no one was recruited"}
     elif tool == "panel":
         action = args.get("action", "create_and_run")
         inner = {**_load_fixture("panel_create_and_run"), "action": action,
@@ -477,6 +482,24 @@ def _mock_response(tool: str, args: dict[str, Any]) -> dict:
     resp = _wrap_mcp(inner, tool)
     resp["tool"], resp["args"] = tool, args
     return resp
+
+
+def _mock_recruit(args: dict[str, Any], seed: str) -> dict:
+    """Mock `panel recruit`: a quote (scaled to the requested sample size), or, for a confirmation in the
+    same conversation, an x402 payment intent. Never pays."""
+    import re
+    request = str(args.get("request", ""))
+    if args.get("conversation_id") and re.search(r"\bconfirm", request, re.I):
+        m = re.search(r"\$(\d+(?:\.\d+)?)", request)
+        return {"status": "x402_payment_required", "intent_id": f"mock-intent-{seed}",
+                "amount_usdc": float(m.group(1)) if m else None,
+                "note": "MOCK payment intent: nothing will be charged"}
+    q = _load_fixture("panel_recruit_quote")
+    m = re.search(r"sample_size\D{0,3}(\d+)", request)
+    n = int(m.group(1)) if m else int(q.get("estimated_completes", 40))
+    per = float(q.get("cost_per_complete", 1.85))
+    return {**q, "estimated_completes": n, "total_cost": f"{per * n:.2f}",
+            "conversation_id": f"mock-conv-{seed}", "survey_id": args.get("survey_id")}
 
 
 FAILED_STATUSES = {"failed", "error", "errored", "cancelled", "canceled"}
@@ -507,8 +530,14 @@ def call_tool(
     refresh: bool = False,
     allow_paid: bool = False,
     on_event: Callable[[str], None] | None = None,
+    max_cost: float | None = None,
 ) -> dict:
-    """Call a Flashpoint tool. Cache first; mock mode never pays; real calls need allow_paid."""
+    """Call a Flashpoint tool. Cache first; mock mode never pays; real calls need allow_paid.
+
+    max_cost: for dynamic-price calls (payment_confirmation), the most we will sign for: the amount a
+    person approved. It replaces the fixed price for the ceiling check and the payment cap, and the
+    spend log records the amount actually signed.
+    """
     emit = on_event or (lambda s: None)
 
     if not refresh:
@@ -526,7 +555,7 @@ def call_tool(
             f"{tool} would cost ~${expected_cost(tool, args):.2f}; pass allow_paid=True to confirm"
         )
 
-    cost = expected_cost(tool, args)
+    cost = float(max_cost) if max_cost is not None else expected_cost(tool, args)
     spent = total_spend()
     if spent + cost > config.TOTAL_SPEND_CEILING + 1e-9:
         raise SpendCeilingExceeded(
@@ -544,6 +573,8 @@ def call_tool(
             pay_headers, info = build_payment_headers(r, cost)
             # Count the payment as spent BEFORE the retry: if the call dies mid-way the money may
             # still have settled, so the pending entry stays counted until proven otherwise.
+            if max_cost is not None:
+                cost = round(float(info["amount_usdc"]), 6)   # dynamic price: log what was signed
             entry_id = log_spend(tool, args, cost, status="pending", pay_to=info.get("pay_to"))
             emit(f"{tool}: signed ${info['amount_usdc']:.2f} on {info['network']} to {info['pay_to']} (pending)")
             r = _post_mcp(http, tool, args, extra=pay_headers)

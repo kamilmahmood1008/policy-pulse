@@ -50,7 +50,7 @@ def parse_matters(rows: list[dict], market_key: str, client_name: str) -> list[d
             continue
         meta = {"matter_status": m.get("MatterStatusName"), "matter_type": m.get("MatterTypeName"),
                 "body": m.get("MatterBodyName"), "agenda_date": _day(m.get("MatterAgendaDate")),
-                "modified": modified}
+                "modified": modified, "file": m.get("MatterFile"), "passed": _day(m.get("MatterPassedDate"))}
         if _status_hint(meta["matter_status"]):
             meta["stage_hint"] = _status_hint(meta["matter_status"])
         out.append({"doc_id": doc_id(f"legistar:{client_name}:matter:{m['MatterId']}"), "market": market_key,
@@ -141,3 +141,54 @@ def fetch_live(market_key: str, cfg: dict, since: str, client: httpx.Client) -> 
         except Exception as e:  # noqa: BLE001 - one dead source must never stop a sweep
             store.log_error(market_key, "legistar", f"{label}: {type(e).__name__}: {e}")
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Outreach contacts (steps/outreach.py). PUBLIC RECORD ONLY, ROLE ONLY: the parsers below drop every name and
+# email address Legistar returns, so nothing personal is ever stored or shown.
+# --------------------------------------------------------------------------- #
+def parse_sponsors(rows: list[dict]) -> list[int]:
+    """Person ids of a matter's sponsors, lead sponsor first. Names are discarded."""
+    rows = sorted((r for r in rows or [] if r.get("MatterSponsorNameId")), key=lambda r: r.get("MatterSponsorSequence") or 0)
+    return [int(r["MatterSponsorNameId"]) for r in rows]
+
+
+def parse_office(rows: list[dict], as_of: str, body_hint: str = "Council") -> dict | None:
+    """The person's CURRENT seat on the legislative body, as a role: {title, body, term_end}. No names, no email."""
+    cur = [r for r in rows or [] if (r.get("OfficeRecordEndDate") or "9999")[:10] >= as_of
+           and (r.get("OfficeRecordStartDate") or "0000")[:10] <= as_of and body_hint in (r.get("OfficeRecordBodyName") or "")]
+    if not cur:
+        return None
+    main = next((r for r in cur if (r.get("OfficeRecordBodyName") or "").endswith("Council")), cur[0])
+    committees = sorted({r["OfficeRecordBodyName"] for r in rows or []
+                         if r.get("OfficeRecordBodyName") and "Committee" in r["OfficeRecordBodyName"]
+                         and (r.get("OfficeRecordEndDate") or "9999")[:10] >= as_of})
+    return {"title": main.get("OfficeRecordTitle") or "Member", "body": main.get("OfficeRecordBodyName"),
+            "term_end": _day(main.get("OfficeRecordEndDate")), "committees": committees}
+
+
+def fetch_sponsor_role(client_name: str, matter_id: int | str, as_of: str, client: httpx.Client) -> dict | None:
+    """Lead sponsor's current role on the council, from the public Legistar record. None on any failure."""
+    base = API.format(client=client_name)
+    try:
+        ids = parse_sponsors(_get(client, f"{base}/matters/{matter_id}/sponsors", {}))
+        if not ids:
+            return None
+        office = parse_office(_get(client, f"{base}/persons/{ids[0]}/officerecords", {}), as_of)
+        return office and {**office, "source": f"https://{client_name}.legistar.com/People.aspx"}
+    except Exception as e:  # noqa: BLE001 - never raise from an adapter
+        store.log_error(client_name, "legistar", f"sponsor lookup failed: {type(e).__name__}")
+        return None
+
+
+def fetch_matter_facts(client_name: str, matter_id: int | str, client: httpx.Client) -> dict:
+    """File number and passed date of one matter (public record). {} on any failure."""
+    try:
+        r = client.get(f"{API.format(client=client_name)}/matters/{matter_id}")
+        r.raise_for_status()
+        m = r.json()
+        return {"file": m.get("MatterFile"), "passed": _day(m.get("MatterPassedDate")),
+                "status": m.get("MatterStatusName")}
+    except Exception as e:  # noqa: BLE001
+        store.log_error(client_name, "legistar", f"matter lookup failed: {type(e).__name__}")
+        return {}

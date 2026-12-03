@@ -191,7 +191,94 @@ div[role="radiogroup"] {{gap:.2rem;}}
 .pp-legend {{display:flex; flex-direction:column; gap:.2rem; max-width:340px; margin:.1rem 0 0 .2rem;}}
 .pp-legend-bar {{height:7px; border-radius:99px;
   background:linear-gradient(90deg,#4f5866 0%,#6a717c 29.9%,#d9a521 30%,#e5672a 55%,#c62f2f 75%,#8f1d1d 100%);}}
+.pp-legend-good {{display:flex; align-items:center; gap:.45rem; margin-top:.35rem; font-size:.74rem;
+  color:rgba(128,128,128,1);}}
+.pp-legend-good i {{width:10px; height:10px; border-radius:50%; background:#2fae6b;
+  box-shadow:0 0 0 2px rgba(14,17,23,1), 0 0 0 3.5px #2fae6b;}}
 .pp-legend-ticks {{display:flex; justify-content:space-between; font-size:.72rem; color:rgba(128,128,128,1);}}
+/* real-people validation approval card */
+.st-key-pp_vcard {{border:1px solid rgba(59,116,196,.45); border-radius:16px; padding:1.45rem 1.6rem 1.2rem 1.6rem;
+  background:linear-gradient(180deg, rgba(59,116,196,.09) 0%, rgba(59,116,196,.02) 38%, rgba(0,0,0,0) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(59,116,196,.10); margin-top:1.6rem;}}
+.pp-v-top {{display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;}}
+.pp-v-eyebrow {{font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:{ACCENT}; font-weight:750;}}
+.pp-v-title {{font-size:1.35rem; font-weight:750; line-height:1.3; margin:.3rem 0 .35rem 0; max-width:60ch;}}
+.pp-v-sub {{font-size:.92rem; color:rgba(128,128,128,1); line-height:1.5; max-width:78ch;}}
+.pp-v-pill {{display:inline-flex; align-items:center; gap:.45rem; padding:5px 13px; border-radius:999px; font-size:.8rem;
+  font-weight:700; white-space:nowrap; border:1px solid;}}
+.pp-v-pill i {{width:8px; height:8px; border-radius:50%; display:inline-block; background:currentColor;}}
+.pp-v-pill.wait {{color:#b45309; border-color:rgba(180,83,9,.45); background:rgba(180,83,9,.09);}}
+.pp-v-pill.wait i {{animation:pp-pulse-amber 1.8s infinite;}}
+.pp-v-pill.go {{color:#2f8f62; border-color:rgba(47,143,98,.45); background:rgba(47,143,98,.10);}}
+.pp-v-pill.go i {{animation:pp-pulse 2s infinite;}}
+.pp-v-pill.bad {{color:#b91c1c; border-color:rgba(185,28,28,.45); background:rgba(185,28,28,.08);}}
+.pp-v-pill.idle {{color:rgba(128,128,128,1); border-color:rgba(128,128,128,.4);}}
+@keyframes pp-pulse-amber {{0% {{box-shadow:0 0 0 0 rgba(180,83,9,.5);}} 70% {{box-shadow:0 0 0 8px rgba(180,83,9,0);}}
+  100% {{box-shadow:0 0 0 0 rgba(180,83,9,0);}}}}
+.pp-v-grid {{display:grid; grid-template-columns:1.45fr 1fr; gap:1.1rem; margin:1.2rem 0 1rem 0; align-items:stretch;}}
+.pp-v-box {{border:1px solid rgba(128,128,128,.22); border-radius:12px; padding:1rem 1.15rem; background:rgba(128,128,128,.03);}}
+.pp-v-msg {{display:flex; gap:.8rem; padding:.6rem 0; border-top:1px solid rgba(128,128,128,.14);}}
+.pp-v-msg:first-of-type {{border-top:none; padding-top:.15rem;}}
+.pp-v-letter {{flex:0 0 1.75rem; height:1.75rem; border-radius:8px; background:rgba(59,116,196,.14); color:{ACCENT};
+  font-weight:800; display:flex; align-items:center; justify-content:center; font-size:.9rem;}}
+.pp-v-msg .t {{font-size:.92rem; line-height:1.5;}}
+.pp-v-msg .r {{font-size:.76rem; color:rgba(128,128,128,1); margin-top:.2rem;}}
+.pp-v-msg .r b {{color:{ACCENT};}}
+.pp-v-base {{font-size:.8rem; color:rgba(128,128,128,1); margin-top:.5rem; padding-top:.55rem;
+  border-top:1px dashed rgba(128,128,128,.25);}}
+.pp-v-price {{font-size:2.5rem; font-weight:800; line-height:1; letter-spacing:-.02em; margin:.35rem 0 .3rem 0;}}
+.pp-v-price small {{font-size:.9rem; font-weight:600; color:rgba(128,128,128,1); margin-left:.3rem; letter-spacing:0;}}
+.pp-v-calc {{font-size:.8rem; color:rgba(128,128,128,1); margin-bottom:.8rem;}}
+.pp-v-kv {{display:grid; grid-template-columns:5.6rem 1fr; gap:.42rem .7rem; font-size:.86rem; line-height:1.4;
+  border-top:1px solid rgba(128,128,128,.16); padding-top:.75rem;}}
+.pp-v-kv span {{color:rgba(128,128,128,1);}}
+.pp-v-kv b {{font-weight:600;}}
+.pp-v-steps {{display:grid; grid-template-columns:repeat(5, 1fr); gap:.4rem; margin:.3rem 0 1rem 0;}}
+.pp-v-step {{position:relative; font-size:.76rem; line-height:1.3; color:rgba(128,128,128,1); padding-top:.75rem;}}
+.pp-v-step:before {{content:""; position:absolute; top:0; left:0; right:.2rem; height:4px; border-radius:99px;
+  background:rgba(128,128,128,.2);}}
+.pp-v-step b {{display:block; font-size:.8rem; color:inherit;}}
+.pp-v-step.done {{color:inherit;}}
+.pp-v-step.done:before {{background:{ACCENT};}}
+.pp-v-step.now {{color:#b45309;}}
+.pp-v-step.now:before {{background:linear-gradient(90deg,#d9a521,#e5672a);}}
+.pp-v-step.live {{color:#2f8f62;}}
+.pp-v-step.live:before {{background:linear-gradient(90deg,{ACCENT},#3fb27f);}}
+.pp-v-pred {{display:flex; gap:.7rem; align-items:flex-start; font-size:.86rem; line-height:1.5; padding:.75rem .95rem;
+  border-radius:10px; background:rgba(128,128,128,.06); margin-bottom:1rem;}}
+.pp-v-pred .k {{font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; font-weight:750; color:rgba(128,128,128,1);
+  white-space:nowrap; padding-top:.15rem;}}
+.pp-v-foot {{font-size:.76rem; color:rgba(128,128,128,1); line-height:1.45; margin-top:.4rem;}}
+.pp-v-bar {{height:8px; border-radius:99px; background:rgba(128,128,128,.18); overflow:hidden; margin:.5rem 0 .3rem 0;}}
+.pp-v-bar span {{display:block; height:100%; background:linear-gradient(90deg,{ACCENT},#3fb27f);}}
+.pp-v-err {{font-size:.86rem; color:#b91c1c; margin:.2rem 0 .8rem 0;}}
+.st-key-pp_vcard [data-testid="stBaseButton-primary"] {{font-weight:700; min-height:2.75rem;}}
+[class*="st-key-pp_ocard_"] {{border:1px solid rgba(63,178,127,.45); border-radius:16px; padding:1.45rem 1.6rem 1.2rem 1.6rem;
+  background:linear-gradient(180deg, rgba(63,178,127,.08) 0%, rgba(63,178,127,.02) 38%, rgba(0,0,0,0) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(63,178,127,.10); margin:.6rem 0 1rem 0;}}
+[class*="st-key-pp_ocard_"] .pp-v-eyebrow {{color:#2f8f62;}}
+[class*="st-key-pp_ocard_"] .pp-v-letter {{background:rgba(63,178,127,.16); color:#2f8f62;}}
+.pp-o-grid {{grid-template-columns:1fr 1.25fr;}}
+.pp-o-hdr {{display:grid; grid-template-columns:4.2rem 1fr; gap:.35rem .7rem; font-size:.85rem; padding-bottom:.7rem;
+  border-bottom:1px solid rgba(128,128,128,.16); margin-bottom:.8rem;}}
+.pp-o-hdr span {{color:rgba(128,128,128,1);}}
+.pp-o-body {{font-size:.9rem; line-height:1.6; max-height:22rem; overflow:auto;}}
+.pp-o-chks {{display:flex; flex-wrap:wrap; gap:.45rem; margin:.1rem 0 1rem 0;}}
+.pp-o-chk {{font-size:.78rem; font-weight:650; padding:4px 11px; border-radius:999px; border:1px solid;}}
+.pp-o-chk.ok {{color:#2f8f62; border-color:rgba(47,143,98,.4); background:rgba(47,143,98,.08);}}
+.pp-o-chk.no {{color:#b91c1c; border-color:rgba(185,28,28,.4); background:rgba(185,28,28,.08);}}
+[class*="st-key-pp_ocard_"] [data-testid="stBaseButton-primary"] {{font-weight:700; min-height:2.75rem;}}
+.pp-v-top {{flex-wrap:wrap;}}
+.pp-v-top > div:first-child {{flex:1 1 22rem; min-width:0;}}
+@media (max-width: 900px) {{
+  .st-key-pp_vcard {{padding:1.1rem 1rem 1rem 1rem;}}
+  .pp-v-grid {{grid-template-columns:1fr;}}
+  .pp-v-steps {{grid-template-columns:repeat(3, 1fr); row-gap:.8rem;}}
+  .pp-v-title {{font-size:1.15rem;}}
+  .pp-v-pred {{flex-direction:column; gap:.3rem;}}
+}}
+.st-key-pp_vcard [data-testid="stButtonGroup"] button[aria-checked="true"] {{border-color:{ACCENT} !important;
+  color:{ACCENT} !important; background:rgba(59,116,196,.16) !important; font-weight:700;}}
 </style>
 """
 
@@ -357,7 +444,8 @@ def get_run(item_id: str | None) -> dict | None:
             run = agent.load_city_run(item_id)
         except Exception:  # noqa: BLE001
             run = None
-        if run and V2_UI and _before_reset(run) and item_id not in ss.setdefault("show_prev", set()):
+        if run and V2_UI and not run.get("live") and _before_reset(run) \
+                and item_id not in ss.setdefault("show_prev", set()):
             ss.setdefault("hidden_prev", {})[item_id] = run.get("saved_at")
             return None   # a fresh demo starts clean; the saved (possibly paid) result is kept on disk
     if not run and (agent is None or not V2_UI):   # v2 + live agent: no answer until the agent investigates
@@ -380,16 +468,22 @@ def _before_reset(run: dict) -> bool:
 
 
 def alloc_for(item_id: str | None) -> dict:
-    for a in (st.session_state.get("triage") or {}).get("allocations", []):
+    ss = st.session_state
+    for a in (ss.get("triage") or {}).get("allocations", []):
         if a.get("item_id") == item_id:
             return a
+    if item_id and item_id.startswith("live-"):   # live markets: the bridge's own triage decision
+        return (ss.get("live_allocs") or {}).get(item_id) or g(ss.get("runs") or {}, item_id, "allocation", default={})
     return {}
 
 
 def item_for(item_id: str | None) -> dict:
-    for i in st.session_state.get("feed") or []:
+    ss = st.session_state
+    for i in ss.get("feed") or []:
         if i.get("id") == item_id:
             return i
+    if item_id and item_id.startswith("live-"):
+        return (ss.get("live_feed_items") or {}).get(item_id) or g(ss.get("runs") or {}, item_id, "watch_item", default={})
     return {}
 
 
@@ -468,8 +562,9 @@ def latest_decision(events: list[dict]) -> str:
     return str((events or [{}])[-1].get("message", "")) if events else ""
 
 
-def stream_run(item_id: str) -> None:
-    """Run the agent for one city with a live stepper; then rerun so the answer renders by itself."""
+def stream_run(item_id: str, runner=None) -> None:
+    """Run the agent for one city with a live stepper; then rerun so the answer renders by itself.
+    `runner(emit)` replaces the scenario run (used for live markets)."""
     ss = st.session_state
     if agent is None:
         st.warning("Agent not available: showing the bundled sample result instead (sample data).")
@@ -501,8 +596,11 @@ def stream_run(item_id: str) -> None:
         log_ph.markdown(log_text(events))
 
     try:
-        tri = ss.get("triage") if ss.get("triage_source") == "agent" else None
-        run = agent.run_city(item_id, emit, triage=tri)
+        if runner is not None:
+            run = runner(emit)
+        else:
+            tri = ss.get("triage") if ss.get("triage_source") == "agent" else None
+            run = agent.run_city(item_id, emit, triage=tri)
         if run:
             ss["runs"][item_id] = run
     except Exception as e:  # noqa: BLE001
@@ -712,14 +810,14 @@ def _dismiss(alert_id: str) -> None:
         pass
 
 
-def risk_map(risk: list[dict], height: int = 330) -> None:
-    df = ui_v2.map_frame(risk, company_profile())
+def risk_map(risk: list[dict], height: int = 330, good: dict[str, str] | None = None) -> None:
+    df = ui_v2.map_frame(risk, company_profile(), good)
     if df.empty:
         st.markdown("No market coordinates available.")
         return
     try:
         st.altair_chart(ui_v2.heat_map(df, height), width="stretch")
-        st.markdown(ui_v2.heat_legend(), unsafe_allow_html=True)
+        st.markdown(ui_v2.heat_legend(good=bool(good)), unsafe_allow_html=True)
     except Exception as e:  # noqa: BLE001 - never let the map break the demo
         st.caption(f"Map unavailable ({type(e).__name__}).")
 
@@ -1096,6 +1194,7 @@ def recommendations(item_id: str, run: dict) -> None:
                 + f"<div class='pp-grid g2'>{msg}{fb}</div>"
                 + "<div class='pp-note'>Speakers must be real people who hold this view and say who they are; the "
                   "message is a talking point, not a script.</div>", unsafe_allow_html=True)
+    validation_approval(item_id, run)
 
     # 3. action plan
     if eps:
@@ -1121,6 +1220,209 @@ def recommendations(item_id: str, run: dict) -> None:
                     f"<div class='pp-note'>{esc(CONSTITUENCY_NOTE)}</div>", unsafe_allow_html=True)
         with st.expander("All audience segments"):
             constituency_section(item_id, run)
+
+
+# --------------------------------------------------------------------------- #
+# Real-people validation: the approval card in Recommendations
+# --------------------------------------------------------------------------- #
+APPROVER = "Policy lead (approved in Policy Pulse)"
+
+
+def _validate_mod():
+    try:
+        from steps import validate  # type: ignore
+        return validate
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _v_resize(item_id: str, key: str) -> None:
+    vm, run = _validate_mod(), get_run(item_id)
+    size = st.session_state.get(key)
+    if vm and run and size:
+        vm.prepare(run, size=int(size))
+
+
+def _v_quote(item_id: str) -> None:
+    vm = _validate_mod()
+    if vm:
+        vm.get_quote(item_id)
+
+
+def _v_approve(item_id: str) -> None:
+    vm = _validate_mod()
+    if not vm:
+        return
+    v = vm.approve_and_launch(item_id, APPROVER)
+    st.session_state["pp_v_flash"] = v.get("status")
+
+
+def _v_letters(v: dict) -> dict:
+    return {f["id"]: chr(65 + i) for i, f in enumerate(v.get("finalists") or [])}
+
+
+def _v_steps(status: str, quoted: bool) -> str:
+    names = [("Survey written", "for real people"), ("Quote", "from Prolific"), ("Your approval", "nothing sent before"),
+             ("Real people answer", "about 1 day"), ("Agent compares", "real vs its predictions")]
+    if status == "launched":
+        states = ["done", "done", "done", "live", ""]
+    elif status == "failed":
+        states = ["done", "done" if quoted else "", "", "", ""]
+    elif quoted:
+        states = ["done", "done", "now", "", ""]
+    else:
+        states = ["done", "now", "", "", ""]
+    return "<div class='pp-v-steps'>" + "".join(
+        f"<div class='pp-v-step {c}'><b>{esc(n)}</b>{esc(d)}</div>" for (n, d), c in zip(names, states)) + "</div>"
+
+
+def _v_pred(v: dict, canned: bool = True) -> str:
+    preds = sorted([p for p in (v.get("predictions") or []) if isinstance(p, dict)],
+                   key=lambda p: p.get("predicted_rank", 99))
+    if not preds:
+        return ""
+    p, letters = preds[0], _v_letters(v)
+    who = f"Statement {letters.get(p.get('candidate_id'), p.get('candidate_id'))}"
+    # canned (LLM_MOCK) rationales were written for other message text, so show them only for real Claude output
+    why = "" if canned else esc(p.get("rationale", ""))
+    return (f"<div class='pp-v-pred'><div class='k'>Agent's bet</div><div>Locked in before any real answers: "
+            f"<b>{esc(who)} will rank first</b> ({esc(p.get('confidence', '?'))} confidence). "
+            f"{why} Real answers will show whether the synthetic panel got the order right.</div></div>")
+
+
+def validation_approval(item_id: str, run: dict) -> None:
+    """The approval card: which finalist messages go to real people, who, what it costs, and one button."""
+    vm = _validate_mod()
+    if vm is None or not (run.get("analysis") or {}).get("finalists"):
+        return
+    v = vm.load(item_id)
+    if v is None:
+        try:
+            v = vm.prepare(run)
+        except Exception as e:  # noqa: BLE001
+            st.caption(f"Real-people validation could not be drafted ({type(e).__name__}).")
+            return
+    status, q, c = v.get("status"), v.get("quote") or {}, v.get("cohort") or {}
+    mock = v.get("mode") == "mock"
+    n, state_name = c.get("size", 40), c.get("us_state", "the state")
+    total = vm.launch_total(v)
+    budget = vm.budget(v)
+
+    pill = {"quoted": ("wait", "Awaiting your approval"), "launched": ("go", "Sent · recruiting"),
+            "failed": ("bad", "Needs attention"), "draft": ("idle", "Quote needed")}[status]
+    if status == "launched" and mock:
+        pill = ("go", "Approved · simulated send")
+        title = f"Approved: {n} people in {state_name}"
+        sub = ("Simulated, so nothing went out. With live payments on, Prolific would now be recruiting, and the agent "
+               "would score the answers with the same analysis and check them against the bet it locked in below.")
+    elif status == "launched":
+        title = f"Sent to {n} real people in {state_name}"
+        sub = ("Prolific is recruiting. When answers arrive, the agent scores them with the same analysis and checks "
+               "them against the bet it locked in below.")
+    else:
+        title = f"Test the top {len(v['finalists'])} messages on {n} real people in {state_name} before anyone says them in public"
+        n_tested = len([x for x in (g(run, 'research', 'rounds', 0, 'candidate_ids', default=[]) or [])
+                        if x not in ('c00', 'n00', 'p01')])
+        sub = (f"These beat the other {max(0, n_tested - len(v['finalists']))} messages tested "
+               "on the synthetic panel.")
+
+    letters = _v_letters(v)
+    msgs = "".join(
+        f"<div class='pp-v-msg'><div class='pp-v-letter'>{letters[f['id']]}</div><div><div class='t'>{esc(f['text'])}</div>"
+        f"<div class='r'>Synthetic panel: <b>{esc(ui.pts(f.get('synthetic_lift'), '–'))}</b> vs a neutral description"
+        + (f" · weakest with {esc(str(f.get('worst_segment', '')).split('=')[-1])}" if f.get("worst_segment") else "")
+        + "</div></div></div>" for f in v["finalists"])
+    msgs_box = (f"<div class='pp-v-box'><div class='pp-label'>What real people will read</div>{msgs}"
+                "<div class='pp-v-base'>Plus a neutral description of the proposal first, as the baseline. Statement "
+                "order is shuffled for each person.</div></div>")
+
+    if total is not None:
+        paid = (v.get("launch") or {}).get("paid_usdc")
+        price = f"${total:,.2f}<small>{'paid' if status == 'launched' and not mock else 'total'}</small>"
+        per = float(q.get("cost_per_complete") or 0)
+        extra = round(float(q["total_cost"]) - per * n, 2)
+        calc = (f"{n} completes × ${per:,.2f}"
+                + (f" + ${extra:,.2f} fraud and quality screening" if extra > 0.01 else "")
+                + f" + ${config_fee():.2f} Flashpoint fee" + (f" · paid ${paid:,.2f}" if paid else ""))
+    else:
+        price, calc = "<span style='opacity:.5'>—</span>", "A real quote needs the survey built on Flashpoint first."
+    days = q.get("estimated_days")
+    eta = (f"about {int(days)} day{'s' if days and days >= 2 else ''}" if days else "hours to days")
+    kv = (f"<span>Who</span><b>Adults 18+ in {esc(state_name)}, via {esc(str(c.get('provider', '')).capitalize())}</b>"
+          f"<span>Survey</span><b>{v['survey']['minutes']} min · {sum(x['type'] != 'info' for x in v['survey']['questions'])} "
+          "questions · attention check</b>"
+          f"<span>Results</span><b>{esc(eta)}</b>"
+          f"<span>Paid from</span><b>{esc(budget['label'])} · ${budget['available']:,.2f} left</b>")
+    qlabel = "Mock quote" if mock and q else (f"Live quote from Flashpoint · {pretty_date(q.get('quoted_at'))}" if q else "Quote")
+    quote_box = (f"<div class='pp-v-box'><div class='pp-label'>{esc(qlabel)}</div>"
+                 f"<div class='pp-v-price'>{price}</div><div class='pp-v-calc'>{esc(calc)}</div>"
+                 f"<div class='pp-v-kv'>{kv}</div></div>")
+
+    with st.container(key="pp_vcard"):
+        st.markdown(
+            f"<div class='pp-v-top'><div><div class='pp-v-eyebrow'>Next step · Check with real people</div>"
+            f"<div class='pp-v-title'>{esc(title)}</div><div class='pp-v-sub'>{esc(sub)}</div></div>"
+            f"<div class='pp-v-pill {pill[0]}'><i></i>{esc(pill[1])}</div></div>"
+            f"<div class='pp-v-grid'>{msgs_box}{quote_box}</div>"
+            + _v_steps(status, bool(q)) + _v_pred(v, canned=bool(run.get('llm_mock', True))), unsafe_allow_html=True)
+
+        if status == "failed":
+            st.markdown(f"<div class='pp-v-err'>{esc(v.get('error', 'Something failed.'))} Nothing further was "
+                        "sent or paid.</div>", unsafe_allow_html=True)
+
+        if status == "launched":
+            got, target = (v.get("launch") or {}).get("completes", 0), (v.get("launch") or {}).get("target", n)
+            st.markdown(f"<div class='pp-v-bar'><span style='width:{100 * got / max(1, target):.0f}%'></span></div>"
+                        f"<div class='pp-v-calc'>{got} of {target} responses so far · approved "
+                        f"{esc(pretty_date((v.get('approval') or {}).get('approved_at')))} by "
+                        f"{esc((v.get('approval') or {}).get('approved_by', ''))}</div>", unsafe_allow_html=True)
+        else:
+            ok, why = vm.can_launch(v)
+            cols = st.columns([1.25, 1.35, 0.9], vertical_alignment="bottom")
+            sizes = [s for s in getattr(vm.config, "VALIDATION_SIZES", (20, 30, 40, 50))]
+            skey = f"pp_v_size_{item_id}"
+            if st.session_state.get(skey) != n:
+                st.session_state[skey] = n
+            cols[0].segmented_control("Cohort size (people)", sizes, key=skey, on_change=_v_resize,
+                                      args=(item_id, skey), disabled=vm.is_locked(v))
+            if status in ("draft", "failed") and not q:
+                fee = getattr(vm.config, "VALIDATION_PREP_FEES", 1.0)
+                confirm = True if mock else cols[1].checkbox(f"Spend ~${fee:.2f} in Flashpoint fees for a real quote",
+                                                              key=f"pp_v_qc_{item_id}")
+                cols[1].button(f"Get a real quote · ~${fee:.2f} in fees", key=f"pp_v_quote_{item_id}", type="primary",
+                               use_container_width=True, disabled=not confirm, on_click=_v_quote, args=(item_id,))
+            else:
+                confirm = True
+                if not mock and ok:
+                    confirm = cols[1].checkbox(f"I approve spending ${total:,.2f} USDC of real money", key=f"pp_v_ok_{item_id}")
+                cols[1].button(f"Approve & send to {n} people · ${total:,.2f}" if total is not None else "Approve & send",
+                               key=f"pp_v_approve_{item_id}", type="primary", use_container_width=True,
+                               disabled=not (ok and confirm), on_click=_v_approve, args=(item_id,))
+            with cols[2].popover("Preview the survey", use_container_width=True):
+                for i, x in enumerate([x for x in v["survey"]["questions"]], 1):
+                    opts = f"  \n*{' · '.join(x['options'])}*" if x.get("options") else ""
+                    st.markdown(f"**{x['label']}** · {esc(x['text'])}{opts}")
+            if not ok and status == "quoted":
+                st.markdown(f"<div class='pp-v-err'>{esc(why)}</div>", unsafe_allow_html=True)
+
+        foot = ("Nothing is sent or paid until you approve. Respondents are told the statements were written for "
+                "research and who sponsors it. City-level targeting isn't available, so the survey asks where people live.")
+        if mock:
+            foot = ("Simulated: the quote is illustrative, and approving sends nothing, recruits no one and moves no "
+                    "money. " + foot)
+        st.markdown(f"<div class='pp-v-foot'>{esc(foot)}</div>", unsafe_allow_html=True)
+
+    flash = st.session_state.pop("pp_v_flash", None)
+    if flash == "launched":
+        st.toast("Approved. Survey sent for recruitment." if not mock else "Approved (simulated: nothing was actually sent).")
+
+
+def config_fee() -> float:
+    try:
+        import config as _c  # type: ignore
+        return float(_c.VALIDATION_LAUNCH_FEE)
+    except Exception:  # noqa: BLE001
+        return 0.50
 
 
 def agent_trace(item_id: str, run: dict, risk_row: dict | None) -> None:
@@ -1165,8 +1467,14 @@ def live_enabled() -> bool:
     return V2_UI and agent is not None and hasattr(agent, "live_state")
 
 
+def _on_mode_change() -> None:
+    """Switching modes always lands on the overview, never on a market page left open earlier."""
+    st.session_state["view"] = "portfolio"
+
+
 def mode_toggle() -> None:
-    st.radio("Mode", [ui_live.LIVE, ui_live.SCENARIO], key="mode", horizontal=True, label_visibility="collapsed")
+    st.radio("Mode", [ui_live.LIVE, ui_live.SCENARIO], key="mode", horizontal=True, label_visibility="collapsed",
+             on_change=_on_mode_change)
 
 
 def _queue_sweep() -> None:
@@ -1269,8 +1577,204 @@ def live_market(item: dict, r: dict, sweep: dict) -> None:
             cap("Relevance labels: " + ", ".join(methods) + ".")
         else:
             st.markdown("No relevant documents found.")
-        st.button("Investigate", key=f"liveinv_{item['id']}", disabled=True)
+        live_investigate_controls(item, r)
+
+
+def _live_open_research(item_id: str, start: bool) -> None:
+    ss = st.session_state
+    ss["live_research"] = item_id
+    ss["runs"].pop(item_id, None)
+    if start:
+        ss["live_investigate"] = item_id
+
+
+def live_investigate_controls(item: dict, r: dict) -> None:
+    """The bridge from a live market into the research loop: what the agent would research, and the button."""
+    iid = item["id"]
+    subj = agent.live_subject(item) if agent is not None and hasattr(agent, "live_subject") else None
+    if not subj:
+        st.button("Investigate", key=f"liveinv_{iid}", disabled=True)
         cap(ui_live.NO_RESEARCH)
+        return
+    run = get_run(iid)
+    what = ("its active proposal" if subj["active"] else "its newest STR rule on record") + f": {subj['title'].rstrip('.')}"
+    if run and run.get("analysis"):
+        st.button("Open the research", key=f"liveopen_{iid}", on_click=_live_open_research, args=(iid, False),
+                  type="primary")
+        cap(f"The agent researched {what}. Saved {pretty_date(run.get('saved_at'))}.")
+        return
+    try:
+        fi = agent.live_feed_item(item)
+        alloc = agent.live_allocation(fi, r, requested=True)
+        st.session_state.setdefault("live_feed_items", {})[iid] = fi
+        st.session_state.setdefault("live_allocs", {})[iid] = alloc
+    except Exception as e:  # noqa: BLE001
+        st.button("Investigate", key=f"liveinv_{iid}", disabled=True)
+        cap(f"Could not prepare the research ({type(e).__name__}).")
+        return
+    ok = paid_gate(iid, key=f"liveconfirm_{iid}")
+    st.button("Investigate" + (" (simulated, $0)" if is_mock() else f" (up to ${alloc['approved_usdc']:.2f})"),
+              key=f"liveinv_{iid}", type="primary", disabled=not ok,
+              on_click=_live_open_research, args=(iid, True))
+    cap(f"Runs the same agent loop as Scenario mode on {what}. {alloc['justification']}")
+
+
+def live_research_section(items: dict, risk: list[dict]) -> None:
+    """The research for one live market, rendered with the same components as a Scenario market page."""
+    ss = st.session_state
+    iid = ss.get("live_research")
+    if not iid or iid not in items:
+        return
+    item = items[iid]
+    r = next((x for x in risk if x["item_id"] == iid), {})
+    st.markdown(f"<div class='pp-sec'>Agent research · {esc(item['city'])}</div>", unsafe_allow_html=True)
+    c1, c2 = st.columns([5, 1])
+    with c2:
+        st.button("Close", key="live_research_close", on_click=lambda: ss.pop("live_research", None))
+    if ss.pop("live_investigate", None) == iid:
+        stream_run(iid, runner=lambda emit: agent.investigate_live(iid, emit, requested=True,
+                                                                   use_snapshot=bool(ss.get("use_snapshot"))))
+    run = get_run(iid)
+    if not run or not run.get("analysis"):
+        if run and run.get("error"):
+            st.warning(f"The research stopped at the {run['error'].get('step')} step: {run['error'].get('message')}")
+        return
+    src = run.get("live_source") or {}
+    with c1:
+        link = f"<a href='{esc(src.get('url'))}' target='_blank'>{esc(src.get('title'))}</a>" if src.get("url") \
+            else esc(src.get("title") or "")
+        st.markdown(
+            f"<div class='pp-cap'>Found by the live sweep: {link}"
+            + (f" ({esc(pretty_date(src.get('published')))})" if src.get("published") else "")
+            + f" · risk index {r.get('score', '?')} ({esc(r.get('tier', '?'))}) · "
+            + esc(g(run, "allocation", "outcome", default="").replace("_", " "))
+            + (" · simulated run, $0" if run.get("mock_mode") else f" · spent {money(run.get('spend_usdc'))}")
+            + (" · canned AI text (LLM_MOCK)" if run.get("llm_mock") else "") + "</div>",
+            unsafe_allow_html=True)
+    ss.setdefault("live_feed_items", {}).setdefault(iid, run.get("watch_item") or {})
+    recommendations(iid, run)
+    with st.expander("How the agent got here"):
+        support_section(iid, run, title="What the panel said", cls="pp-subh")
+        for i, s in enumerate(ui_market.trace(run, item_for(iid), r or None), 1):
+            st.markdown(f"**{i}. {esc(s['title'])}** · {esc(s['headline'])}")
+
+
+# --------------------------------------------------------------------------- #
+# Live mode: proactive outreach in low-risk markets (steps/outreach.py, docs/AGENT_OUTREACH_PRINCIPLES.md)
+# --------------------------------------------------------------------------- #
+OUTREACH_APPROVER = "Policy lead (approved in Policy Pulse)"
+
+
+def _outreach_mod():
+    try:
+        from steps import outreach  # type: ignore
+        return outreach
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _o_save(market: str) -> None:
+    om, ss = _outreach_mod(), st.session_state
+    if om:
+        om.update(market, subject=ss.get(f"pp_o_subj_{market}"), body=ss.get(f"pp_o_body_{market}"),
+                  recipient=ss.get(f"pp_o_to_{market}", ""))
+
+
+def _o_approve(market: str) -> None:
+    om = _outreach_mod()
+    if om:
+        om.approve(market, OUTREACH_APPROVER)
+        st.session_state["pp_o_flash"] = market
+
+
+def live_good_news(risk: list[dict]) -> dict[str, str]:
+    om = _outreach_mod()
+    try:
+        return om.good_news(risk) if om else {}
+    except Exception:  # noqa: BLE001 - the map must never break on this
+        return {}
+
+
+def outreach_section(risk: list[dict]) -> None:
+    om = _outreach_mod()
+    if om is None:
+        return
+    opps = om.opportunities(risk)
+    records = [om.load(o["market"]) or om.prepare(o) for o in opps]
+    st.markdown("<div class='pp-sec'>Recommendations · proactive outreach</div>", unsafe_allow_html=True)
+    if not records:
+        cap("No outreach recommended: no low-risk market passed a favourable short-term rental action in the last year.")
+        return
+    cap("Quiet markets are where relationships get built. When one passes something that works for hosts and "
+        "neighbours, the agent finds who acted in the public record and drafts a short, disclosed thank-you. "
+        f"Nothing is sent without approval. Rules: {om.PRINCIPLES_DOC}.")
+    for o in records:
+        outreach_card(om, o)
+    if st.session_state.pop("pp_o_flash", None):
+        st.toast("Approved and saved to the local outbox. Nothing was sent.")
+
+
+def outreach_card(om, o: dict) -> None:
+    m, opp, ct, d = o["market"], o["opportunity"], o["contact"], o["draft"]
+    status = o.get("status")
+    pill = {"draft": ("wait", "Awaiting your approval"), "queued": ("go", "Approved · in outbox, not sent"),
+            "sent": ("go", "Sent"), "failed": ("bad", "Needs attention")}.get(status, ("idle", status))
+    city = o["city"].split(",")[0]
+    what = opp.get("file") or "a recent action"
+    title = f"Thank the sponsor of {what} in {city}"
+    passed = pretty_date(opp.get("passed")) if opp.get("passed") else "recently"
+    news = (f"<div class='pp-v-box'><div class='pp-label'>The good news · public record</div>"
+            f"<div class='pp-v-msg'><div class='pp-v-letter'>✓</div><div><div class='t'>{esc(opp.get('summary') or opp.get('title'))}</div>"
+            f"<div class='r'>{esc(what)} · passed {esc(passed)} · <a href='{esc(opp.get('url'))}' target='_blank'>Legistar record</a>"
+            f" · risk {esc(opp.get('risk_score'))} ({esc(opp.get('risk_tier'))})</div></div></div>"
+            f"<div class='pp-label' style='margin-top:1rem'>Who the agent found</div>"
+            f"<div class='pp-v-kv'><span>Contact</span><b>{esc(ct['role'])}</b>"
+            f"<span>Body</span><b>{esc(ct.get('body') or '')}</b>"
+            + (f"<span>Term</span><b>through {esc(pretty_date(ct['term_end']))}</b>" if ct.get("term_end") else "")
+            + (f"<span>Committees</span><b>{esc(', '.join(ct['committees']))}</b>" if ct.get("committees") else "")
+            + f"<span>Source</span><b><a href='{esc(ct.get('source'))}' target='_blank'>public council roster</a>"
+              " · role only, no names stored</b></div></div>")
+    body_html = esc(d.get("body", "")).replace("\n", "<br>")
+    email = (f"<div class='pp-v-box'><div class='pp-label'>Draft email</div>"
+             f"<div class='pp-o-hdr'><span>To</span><b>{esc(o.get('recipient') or ct['role'] + ' (add official office address)')}</b>"
+             f"<span>Subject</span><b>{esc(d.get('subject', ''))}</b></div>"
+             f"<div class='pp-o-body'>{body_html}</div></div>")
+    failed = [c for c in o.get("checks") or [] if not c["ok"]]
+    checks = ("<div class='pp-label'>Fix before approving</div><div class='pp-o-chks'>"
+              + "".join(f"<span class='pp-o-chk no' title='{esc(c['note'])}'>✕ {esc(c['rule'])}</span>" for c in failed)
+              + "</div>") if failed else ""
+    with st.container(key=f"pp_ocard_{m}"):
+        st.markdown(
+            f"<div class='pp-v-top'><div><div class='pp-v-eyebrow'>Proactive outreach · {esc(o['city'])} · low risk</div>"
+            f"<div class='pp-v-title'>{esc(title)}</div><div class='pp-v-sub'>{esc(city)} passed something that works "
+            "for hosts and neighbours. A short, specific thank-you builds the relationship before the next fight.</div></div>"
+            f"<div class='pp-v-pill {pill[0]}'><i></i>{esc(pill[1])}</div></div>"
+            f"<div class='pp-v-grid pp-o-grid'>{news}{email}</div>"
+            f"{checks}",
+            unsafe_allow_html=True)
+        if status == "draft":
+            with st.expander("Edit the email or add the recipient"):
+                st.text_input("To (official office address from the public roster)", value=o.get("recipient") or "",
+                              key=f"pp_o_to_{m}", placeholder="Not added yet")
+                st.text_input("Subject", value=d.get("subject", ""), key=f"pp_o_subj_{m}")
+                st.text_area("Body", value=d.get("body", ""), key=f"pp_o_body_{m}", height=300)
+                st.button("Save and re-check", key=f"pp_o_save_{m}", on_click=_o_save, args=(m,))
+            ok = om.all_ok(o)
+            c1, c2 = st.columns([1.4, 2], vertical_alignment="center")
+            c1.button("Approve & queue", key=f"pp_o_approve_{m}", type="primary", use_container_width=True,
+                      disabled=not ok, on_click=_o_approve, args=(m,))
+            ready, why = om.SMTPTransport().ready(o)
+            c2.markdown(f"<div class='pp-v-calc'>Approving saves the message to the local outbox. "
+                        f"Real sending: {esc('ready' if ready else why)}</div>", unsafe_allow_html=True)
+        elif status == "queued":
+            q, a = o.get("queued") or {}, o.get("approval") or {}
+            ready, why = om.SMTPTransport().ready(o)
+            st.markdown(f"<div class='pp-v-calc'>Approved {esc(pretty_date(a.get('approved_at')))} by "
+                        f"{esc(a.get('approved_by', ''))} · saved to <code>{esc(Path(q.get('path', '')).name)}</code> in "
+                        f"results/outbox · real sending: {esc('ready' if ready else why)}</div>", unsafe_allow_html=True)
+        st.markdown("<div class='pp-v-foot'>Paid advocacy may require registering as a lobbyist in this "
+                    "jurisdiction; confirm with counsel before any real send. Emails to officials about public business "
+                    "are usually public records.</div>", unsafe_allow_html=True)
 
 
 def live_page() -> None:
@@ -1292,7 +1796,7 @@ def live_page() -> None:
     left, right = st.columns([1.55, 1])
     with left:
         st.markdown(f"<div class='pp-eyebrow'>Portfolio risk · {len(risk)} markets</div>", unsafe_allow_html=True)
-        risk_map(risk, height=400)
+        risk_map(risk, height=400, good=live_good_news(risk))
         with st.expander("Ranked markets and why", expanded=True):
             ranked_list(risk, live=True)
         with st.expander("What drives each score", expanded=False):
@@ -1309,6 +1813,8 @@ def live_page() -> None:
         with st.container(height=470 if len(alerts) > 2 else "content", border=False):
             for a in alerts[:12]:
                 live_alert_card(a)
+    live_research_section(items, risk)
+    outreach_section(risk)
     st.markdown("<div class='pp-sec'>Markets and sources</div>", unsafe_allow_html=True)
     for r in risk:
         if r["item_id"] in items:

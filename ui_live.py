@@ -11,11 +11,13 @@ SCENARIO = "Scenario"
 LIVE = "Live"
 SWEEP_MIN_GAP_MIN = 30          # at most one button sweep per half hour
 NO_SWEEP = "No sweep yet. Run `python sweep.py --once` or click Sweep now."
-NO_RESEARCH = "Deep research (message and amendment testing) runs from Scenario mode."
+NO_RESEARCH = ("Nothing to research yet: the sweep found no proposal or rule here that residents would have a "
+               "view on (vendor contracts and admin items are skipped).")
 DISCLOSURE = ("Live mode reads real public sources: council records through the Legistar API (Austin, Denver, "
               "Nashville) and Google News headlines for all 8 markets. Social media is not monitored. Documents "
               "are labelled by Claude Haiku or by keyword rules, and either can be wrong: open the source before "
-              "acting. The company profile (listings and revenue) is fictional. No Flashpoint research is run here.")
+              "acting. The company profile (listings and revenue) is fictional. Investigating a market runs the same "
+              "research loop as Scenario mode on its public record; synthetic panel results are simulations.")
 METHOD = {"llm": "AI-classified (Haiku)", "keyword": "keyword-classified"}
 SOURCE = {"legistar": "Legistar", "news_rss": "News"}
 

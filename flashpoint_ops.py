@@ -229,6 +229,89 @@ def _run_survey_round_real(brief: str, candidates: list[dict], n: int, context: 
 
 
 # --------------------------------------------------------------------------- #
+# Real-people validation (panel `recruit` through Prolific). Every call here is gated by a person's
+# approval in the UI; steps/validate.py holds the state machine. Mock mode never spends or sends.
+# --------------------------------------------------------------------------- #
+def build_survey(brief: str, emit: Emit = noop_emit, allow_paid: bool | None = None, step: str = "validate") -> dict:
+    """Build a survey from a brief ($0.50). Returns {"survey_id", "reply_text", "spend_usdc"}."""
+    allow = _allow(allow_paid) and not fp.is_mock_mode()
+    before = fp.total_spend()
+    raw = fp.call_tool("tool_survey", {"brief": brief}, allow_paid=allow,
+                       on_event=lambda s: emit(make_event(step, "progress", s)))
+    spent = _spend_event(emit, step, "tool_survey", before) if fp.total_spend() > before else 0.0
+    sid = flashpoint_parse.find_key(fp.unwrap(raw), ("survey_id", "surveyId"))
+    if not sid:
+        raise fp.FlashpointError("tool_survey returned no survey_id; stopping before any recruitment call")
+    return {"survey_id": str(sid), "reply_text": flashpoint_parse._final_text(raw)[:1500], "spend_usdc": spent}
+
+
+def quote_request(size: int, us_state: str, minutes: int, provider: str) -> str:
+    return (f"QUOTE ONLY. Do not launch, publish, pay, email or charge anything. Quote a {provider} sample for this "
+            f"survey: sample_size {int(size)} completes, country US, targeting us_state {us_state}, age_min 18. "
+            f"Estimated length of interview about {int(minutes)} minutes. Report the quote as one JSON object with "
+            "feasible, estimated_completes, estimated_days, cost_per_complete, total_cost, currency, warnings and "
+            "conversation_id.")
+
+
+def recruit_quote(*, survey_id: str, size: int, us_state: str, minutes: int, provider: str = "prolific",
+                  emit: Emit = noop_emit, allow_paid: bool | None = None) -> dict:
+    """Ask Flashpoint for a real-respondent quote (recruit fee $0.50; nothing is launched)."""
+    allow = _allow(allow_paid) and not fp.is_mock_mode()
+    args = {"action": "recruit", "survey_id": survey_id, "provider": provider,
+            "request": quote_request(size, us_state, minutes, provider)}
+    before = fp.total_spend()
+    raw = fp.call_tool("panel", args, allow_paid=allow,
+                       on_event=lambda s: emit(make_event("validate", "progress", s)))
+    spent = _spend_event(emit, "validate", "panel recruit (quote)", before) if fp.total_spend() > before else 0.0
+    q = flashpoint_parse.parse_recruit_quote(raw)
+    if q["total_cost"] is None and q["cost_per_complete"] is not None:
+        q["total_cost"] = round(q["cost_per_complete"] * size, 2)
+    q.update({"provider": provider, "size": int(size), "spend_usdc": spent,
+              "mock": bool(fp.unwrap(raw).get("_mock")) if isinstance(fp.unwrap(raw), dict) else False})
+    return q
+
+
+def recruit_launch(*, survey_id: str, conversation_id: str | None, size: int, approved_total: float,
+                   provider: str = "prolific", emit: Emit = noop_emit, allow_paid: bool | None = None) -> dict:
+    """Confirm the quoted recruitment, then pay the payment intent, capped at the approved total.
+
+    Two calls: panel `recruit` confirm (fee $0.50) -> x402 payment intent -> payment_confirmation(intent_id)
+    for at most `approved_total`. Stops at the first problem; nothing is retried.
+    """
+    allow = _allow(allow_paid) and not fp.is_mock_mode()
+    if not fp.is_mock_mode() and not allow:
+        raise fp.PaidCallNotAllowed("launching a real cohort needs allow_paid")
+    if not conversation_id:
+        raise fp.FlashpointError("the quote has no conversation_id, so it cannot be confirmed; get a new quote")
+    progress = lambda s: emit(make_event("validate", "progress", s))  # noqa: E731
+    args = {"action": "recruit", "survey_id": survey_id, "provider": provider, "conversation_id": conversation_id,
+            "request": (f"confirm: launch exactly as quoted ({int(size)} completes), total ${approved_total:.2f}. "
+                        "Do not change the sample or the price.")}
+    before = fp.total_spend()
+    raw = fp.call_tool("panel", args, allow_paid=allow, refresh=True, on_event=progress)
+    if fp.total_spend() > before:
+        _spend_event(emit, "validate", "panel recruit (confirm)", before)
+    intent = flashpoint_parse.parse_payment_intent(raw)
+    if not intent["intent_id"]:
+        raise fp.FlashpointError("the confirmation returned no payment intent_id; nothing was paid for the cohort. "
+                                 f"Reply: {intent['reply_text'][:200]}")
+    if intent["amount"] is not None and intent["amount"] > approved_total + 0.01:
+        raise fp.FlashpointError(f"the payment intent asks ${intent['amount']:.2f}, above the approved "
+                                 f"${approved_total:.2f}; not paying")
+    before = fp.total_spend()
+    paid_raw = fp.call_tool("payment_confirmation", {"intent_id": intent["intent_id"]}, allow_paid=allow,
+                            refresh=True, max_cost=approved_total, on_event=progress)
+    paid = round(fp.total_spend() - before, 4)
+    if paid:
+        _spend_event(emit, "validate", "payment_confirmation", before)
+    inner = fp.unwrap(paid_raw)
+    return {"intent_id": intent["intent_id"], "paid_usdc": paid,
+            "status": (inner.get("status") if isinstance(inner, dict) else None) or "launched",
+            "reply_text": flashpoint_parse._final_text(paid_raw)[:1500],
+            "mock": fp.is_mock_mode()}
+
+
+# --------------------------------------------------------------------------- #
 # Deck
 # --------------------------------------------------------------------------- #
 def _split_slides(data_context: str, instructions: str, max_content: int) -> list[tuple[str, list[str]]]:

@@ -1,0 +1,17 @@
+{
+  "_by_key": {
+    "nashville": {
+      "subject": "Thank you for BL2026-1268 (Fern and Elmhurst Avenues)",
+      "body": "Dear Council Member,\n\nI'm writing from Hosthaven, a short-term rental platform with about 900 registered listings in Nashville, to thank you for sponsoring BL2026-1268, which the Metro Council passed on March 17, 2026.\n\nThe rezoning of the Fern Avenue and Elmhurst Avenue properties sets clear, site-specific rules for not-owner-occupied short-term rentals. Predictable, property-by-property decisions like this one are what hosts and their neighbours can plan around.\n\nIf it would be useful as the Council considers short-term rental rules elsewhere in the county, we would be glad to share anonymized data on registered stays and local spending in Nashville.\n\nThank you for your work on this.\n\n[Your name]\nLocal Policy Lead, Hosthaven\n\nDisclosure: Hosthaven operates short-term rentals in Nashville; this message is sent on the company's behalf.",
+      "ask": "Offer anonymized data on registered stays and local spending.",
+      "notes": "Canned draft (LLM_MOCK). Confirm the listing count and that the sender is registered as a Metro lobbyist if required."
+    },
+    "_default_note": "Other markets fall back to _default."
+  },
+  "_default": {
+    "subject": "Thank you for your work on short-term rental rules",
+    "body": "Dear Council Members,\n\nI'm writing from Hosthaven, which operates short-term rentals in your city, to thank the Council for its recent action on short-term rental rules.\n\nIf useful, we would be glad to share anonymized data on registered stays and local spending.\n\n[Your name]\nLocal Policy Lead, Hosthaven\n\nDisclosure: Hosthaven operates short-term rentals in this city; this message is sent on the company's behalf.",
+    "ask": "Offer anonymized data.",
+    "notes": "Generic canned draft (LLM_MOCK)."
+  }
+}

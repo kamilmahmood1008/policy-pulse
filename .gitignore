@@ -29,3 +29,6 @@ results/**/*.log
 /data/*
 !/data/geo/
 results/live/
+results/validation_*.json
+results/outreach_*.json
+results/outbox/

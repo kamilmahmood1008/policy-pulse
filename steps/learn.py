@@ -29,15 +29,29 @@ def _write(p: Path, data) -> None:
     p.write_text(json.dumps(data, indent=2, default=str))
 
 
+def _run_path(item_id: str) -> Path:
+    """Scenario runs: results/<item_id>.json. Live-market runs (ids "live-..."): results/live/runs/."""
+    if item_id.startswith("live-"):
+        return live_dir() / "runs" / f"{item_id}.json"
+    return RESULTS / f"{item_id}.json"
+
+
 def save_city_run(run: dict) -> Path:
-    p = RESULTS / f"{run['item_id']}.json"
+    p = _run_path(run["item_id"])
+    p.parent.mkdir(parents=True, exist_ok=True)
     run = {**run, "saved_at": datetime.now(timezone.utc).isoformat()}
     _write(p, run)
     return p
 
 
 def load_city_run(item_id: str) -> dict | None:
-    return _read(RESULTS / f"{item_id}.json")
+    return _read(_run_path(item_id))
+
+
+def live_runs() -> dict[str, dict]:
+    """Every saved live-market research run, by item id."""
+    folder = live_dir() / "runs"
+    return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("live-*.json"))} if folder.exists() else {}
 
 
 def save_triage(triage: dict) -> None:

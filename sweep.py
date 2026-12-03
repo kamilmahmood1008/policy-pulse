@@ -111,6 +111,7 @@ def _sweep(markets, use_llm, emit: Callable, since, db_path) -> dict:
     latest = {"sweep": info, "items": items, "risk": risk, "alerts_new": alerts_new}
     learn.save_live_latest(latest)
     emit(f"Scored {len(risk)} markets, {len(alerts_new)} new alerts. Haiku cost ${labels['cost_usd']:.4f}.")
+    latest["investigated"] = agent.auto_investigate_live(latest, emit)
     return latest
 
 

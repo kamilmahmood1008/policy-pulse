@@ -35,6 +35,19 @@ LIGHT_RESEARCH_BUDGET = ROUND_COST  # demographics (cached) + one small survey r
 # Real mode (MOCK_MODE=0) always uses TOTAL_SPEND_CEILING minus actual spend.
 MOCK_VIRTUAL_BUDGET = 6.00
 
+# Real-people validation (steps/validate.py). A real cohort is bought through Flashpoint `panel recruit`
+# (Prolific) only after a person approves the quote in the UI.
+VALIDATION_PROVIDER = "prolific"
+VALIDATION_SIZES = (20, 30, 40, 50)      # cohort sizes offered on the approval card
+VALIDATION_DEFAULT_SIZE = 40             # docs suggest 30-50 respondents for a calibration cohort
+VALIDATION_MINUTES = 4                   # estimated survey length for real people
+# Flashpoint fees around the cohort itself: survey build + recruit quote (prepare) and recruit confirm (launch).
+VALIDATION_PREP_FEES = 1.00
+VALIDATION_LAUNCH_FEE = 0.50
+# Mock mode only: a simulated team validation budget, so the approval card can be demoed for $0.
+# Real mode always uses TOTAL_SPEND_CEILING minus actual spend (the hackathon wallet).
+MOCK_VALIDATION_BUDGET = 250.00
+
 # Funnel defaults
 N_CANDIDATES = 14             # messages generated per full run (12-16)
 PANEL_SIZE = 100              # synthetic respondents per run (1-200 allowed)
@@ -42,7 +55,15 @@ MESSAGES_PER_RESPONDENT = 4   # each respondent sees this many messages
 MAX_REFINE_ROUNDS = 1         # hackathon: one refine round
 
 CITY_ZIP = {"Austin, TX": "78701", "Denver, CO": "80202",
-            "Bar Harbor, ME": "04609", "Asheville, NC": "28801"}
+            "Bar Harbor, ME": "04609", "Asheville, NC": "28801",
+            # live-sweep markets (downtown ZIPs; demographics are fetched for the ZIP, not the whole city)
+            "Nashville, TN": "37203", "New Orleans, LA": "70112", "San Diego, CA": "92101",
+            "Portland, OR": "97204"}
+
+# Live -> research bridge: a live market at one of these tiers, with an active proposal, is investigated
+# automatically after a sweep when it costs nothing (mock mode). Real spend always waits for approval.
+LIVE_AUTO_TIERS = ("High", "Critical")
+LIVE_AUTO_INVESTIGATE = os.getenv("LIVE_AUTO_INVESTIGATE", "1") != "0"
 
 # Re-check trigger condition types (Watch evaluates these automatically)
 TRIGGER_TYPES = ("vote_date_set", "vote_within_days", "draft_text_published",
