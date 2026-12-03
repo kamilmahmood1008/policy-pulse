@@ -1,0 +1,85 @@
+{
+  "market": "nashville",
+  "city": "Nashville, TN",
+  "mode": "mock",
+  "created_at": "2026-12-03T09:27:22.581137+00:00",
+  "opportunity": {
+    "market": "nashville",
+    "city": "Nashville, TN",
+    "legistar": "nashville",
+    "risk_score": 20,
+    "risk_tier": "Low",
+    "doc_id": "8bee9db002248e2a",
+    "title": "An ordinance to amend Title 17 of the Metropolitan Code of Laws, the Zoning Ordinance of The Metropolitan Government of Nashville and Davidson County, by changing from RM20-A to SP zoning for properties located at 3, 3B, 5, 7, 9, 11, 13A, 13B, 13C, 13D Fern Avenue, and 101, 103, 105, 107 Elmhurst Av",
+    "summary": "Zoning bill rezones 0.61 acres on Fern and Elmhurst Avenues to permit not-owner-occupied short-term rentals.",
+    "url": "https://nashville.legistar.com/LegislationDetail.aspx?ID=20149&GUID=52414BE9-44C3-4BD0-A708-F0C86FDD3C3F",
+    "matter_id": "20149",
+    "matter_type": "Bill",
+    "passed": "2026-03-17",
+    "body": "Planning and Zoning Committee",
+    "file": "BL2026-1268",
+    "classified_by": "llm"
+  },
+  "contact": {
+    "role": "Metro Council member, lead sponsor of this bill",
+    "salutation": "Dear Council Member,",
+    "body": "Metropolitan Council",
+    "term_end": "2027-08-31",
+    "committees": [
+      "Ad-Hoc East Bank Committee",
+      "Budget and Finance Committee",
+      "Charter Revision Committee",
+      "Rules, Confirmations, and Public Elections Committee"
+    ],
+    "source": "https://nashville.legistar.com/People.aspx",
+    "found_by": "legistar_sponsor"
+  },
+  "draft": {
+    "subject": "Thank you for BL2026-1268 (Fern and Elmhurst Avenues)",
+    "body": "Dear Council Member,\n\nI'm writing from Hosthaven, a short-term rental platform with about 900 registered listings in Nashville, to thank you for sponsoring BL2026-1268, which the Metro Council passed on March 17, 2026.\n\nThe rezoning of the Fern Avenue and Elmhurst Avenue properties sets clear, site-specific rules for not-owner-occupied short-term rentals. Predictable, property-by-property decisions like this one are what hosts and their neighbours can plan around.\n\nIf it would be useful as the Council considers short-term rental rules elsewhere in the county, we would be glad to share anonymized data on registered stays and local spending in Nashville.\n\nThank you for your work on this.\n\n[Your name]\nLocal Policy Lead, Hosthaven\n\nDisclosure: Hosthaven operates short-term rentals in Nashville; this message is sent on the company's behalf.",
+    "ask": "Offer anonymized data on registered stays and local spending.",
+    "notes": "Canned draft (LLM_MOCK). Confirm the listing count and that the sender is registered as a Metro lobbyist if required."
+  },
+  "recipient": null,
+  "principles": "docs/AGENT_OUTREACH_PRINCIPLES.md",
+  "history": [
+    {
+      "at": "2026-12-03T09:27:22.582420+00:00",
+      "status": "draft",
+      "note": "Drafted a note to Metro Council member, lead sponsor of this bill about BL2026-1268."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "Says who we are",
+      "ok": true,
+      "note": "Company named, and that it operates short-term rentals here."
+    },
+    {
+      "rule": "Cites the public record",
+      "ok": true,
+      "note": "Names the action by number or date; source link kept."
+    },
+    {
+      "rule": "Under 200 words",
+      "ok": true,
+      "note": "138 words."
+    },
+    {
+      "rule": "One soft ask",
+      "ok": true,
+      "note": "At most one offer or question."
+    },
+    {
+      "rule": "No gifts, pressure or campaign talk",
+      "ok": true,
+      "note": "Clean."
+    },
+    {
+      "rule": "Role, not a person",
+      "ok": true,
+      "note": "Addressed to the office; no names stored."
+    }
+  ],
+  "status": "draft"
+}

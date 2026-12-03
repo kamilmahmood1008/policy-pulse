@@ -347,6 +347,9 @@ def seed_live_if_empty() -> bool:
     for name in ("latest.json", "alerts.json", "state.json"):
         if (LIVE_SEED / name).exists():
             shutil.copy(LIVE_SEED / name, learn.live_dir() / name)
+    for p in LIVE_SEED.glob("outreach_*.json"):         # researched contact + draft (no network needed)
+        if not (learn.RESULTS / p.name).exists():
+            shutil.copy(p, learn.RESULTS / p.name)
     db = Path(store.DB_PATH)
     if not db.exists() and (LIVE_SEED / "signals.sqlite").exists():
         db.parent.mkdir(parents=True, exist_ok=True)

@@ -140,6 +140,7 @@ def test_fresh_checkout_seeds_live_from_committed_sweep():
             st = agent.live_state()
             assert st and len(st["risk"]) == 8 and (tmp / "live" / "latest.json").exists()
             assert store.DB_PATH.exists()                                   # outreach + green dot need the store
+            assert (tmp / "outreach_nashville.json").exists()
             assert not agent.seed_live_if_empty()                           # only once; sweeps take over
         finally:
             os.environ["PP_SEED_LIVE"] = "0"
